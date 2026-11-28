@@ -1987,6 +1987,42 @@
         </div>
     </div>
 
+    <!-- MODAL EDITAR CLIENTE NEQUI -->
+    <div id="modal-editar-cliente-nequi" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[13550] p-4 hidden flex items-center justify-center overflow-y-auto">
+        <div class="bg-neutral-900 border border-neutral-800 w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex justify-between items-center border-b border-neutral-800 pb-2.5">
+                <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider text-purple-400 flex items-center gap-2">
+                    <i class="fa-solid fa-user-pen text-purple-400"></i> Editar Cliente Nequi
+                </h3>
+                <button type="button" onclick="document.getElementById('modal-editar-cliente-nequi').classList.add('hidden')" class="text-slate-400 hover:text-white bg-neutral-950 border border-neutral-800 w-7 h-7 rounded-xl flex items-center justify-center btn-interactive">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <form onsubmit="event.preventDefault(); window.guardarCambiosClienteNequi();" class="space-y-3 text-xs font-bold text-slate-300">
+                <input type="hidden" id="nq-edit-id">
+                <div>
+                    <label class="text-[8.5px] text-purple-300 font-black uppercase mb-1 block">Nombre Completo / Titular / Comercio *</label>
+                    <input type="text" id="nq-edit-nombre" required placeholder="Ej: JAIRO / PANADERÍA EL PARQUE" class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2.5 rounded-xl uppercase focus:outline-none focus:border-purple-500 font-bold">
+                </div>
+
+                <div>
+                    <label class="text-[8.5px] text-purple-300 font-black uppercase mb-1 block">Nuevo WhatsApp (Con código de país) *</label>
+                    <input type="text" id="nq-edit-tlf" required placeholder="Ej: 584141234567 o 573101234567" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono px-3.5 py-2.5 rounded-xl focus:outline-none focus:border-purple-500">
+                </div>
+
+                <div class="bg-neutral-950/80 border border-purple-500/30 p-2.5 rounded-xl text-center">
+                    <p class="text-[9px] text-slate-400">El saldo consolidado y todo el historial de movimientos se conservarán intactos.</p>
+                </div>
+
+                <div class="pt-2 grid grid-cols-2 gap-2">
+                    <button type="button" onclick="document.getElementById('modal-editar-cliente-nequi').classList.add('hidden')" class="w-full bg-neutral-950 border border-neutral-800 text-slate-400 font-bold py-2.5 rounded-xl uppercase text-xs btn-interactive">Cancelar</button>
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-black py-2.5 rounded-xl uppercase text-xs shadow-lg btn-interactive">Guardar Cambios 💾</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL OPERACIÓN NEQUI (INGRESO / RETIRO) -->
     <div id="modal-operacion-nequi" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[13600] p-4 hidden flex items-center justify-center overflow-y-auto">
         <div class="bg-neutral-900 border border-neutral-800 w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
@@ -3549,8 +3585,8 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 }
             };
 
-            // 1. Fondo OLED profundo con iluminación radial ambiental
-            ctx.fillStyle = '#04070f';
+            // 1. Fondo azul ejecutivo luminoso con iluminación radial ambiental
+            ctx.fillStyle = '#081021';
             ctx.fillRect(0, 0, W, H);
 
             const glowTop = ctx.createRadialGradient(360, 120, 20, 360, 120, 460);
@@ -3568,9 +3604,9 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
             // 2. Contenedor principal con margen inferior anti-Filtros WhatsApp (y=18 hasta y=1186, dejando 94px libres abajo)
             const cardGrad = ctx.createLinearGradient(0, 18, 0, 1186);
-            cardGrad.addColorStop(0, '#0d1526');
-            cardGrad.addColorStop(0.5, '#090e1a');
-            cardGrad.addColorStop(1, '#060911');
+            cardGrad.addColorStop(0, '#14223d');
+            cardGrad.addColorStop(0.5, '#0f192e');
+            cardGrad.addColorStop(1, '#0b1324');
             ctx.fillStyle = cardGrad;
             ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
             ctx.lineWidth = 2.5;
@@ -3685,8 +3721,8 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             // Helper para tarjetas estilo cristal oscuro con números grandes
             const dibujarTarjetaCristal = (x, y, w, h, accentColor, glowColor, titulo, items) => {
                 const boxGrad = ctx.createLinearGradient(x, y, x, y + h);
-                boxGrad.addColorStop(0, '#172236');
-                boxGrad.addColorStop(1, '#0f1624');
+                boxGrad.addColorStop(0, '#1f304d');
+                boxGrad.addColorStop(1, '#152238');
                 ctx.fillStyle = boxGrad;
                 ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
                 ctx.lineWidth = 1.8;
@@ -3764,8 +3800,8 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
             // FILA 2: CASAS DE CAMBIO CÚCUTA / LA PARADA — TEXTO LIMPIO
             const frontGrad = ctx.createLinearGradient(42, 510, 42, 682);
-            frontGrad.addColorStop(0, '#182438');
-            frontGrad.addColorStop(1, '#0f1624');
+            frontGrad.addColorStop(0, '#203252');
+            frontGrad.addColorStop(1, '#152238');
             ctx.fillStyle = frontGrad;
             ctx.strokeStyle = 'rgba(234, 179, 8, 0.65)';
             ctx.lineWidth = 2;
@@ -3840,8 +3876,8 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
             // FILA 3: MERCADO CRIPTO & GLOBAL (2 Columnas Simétricas) — TEXTO LIMPIO
             const cripGrad = ctx.createLinearGradient(42, 700, 42, 864);
-            cripGrad.addColorStop(0, '#172236');
-            cripGrad.addColorStop(1, '#0f1624');
+            cripGrad.addColorStop(0, '#1f304d');
+            cripGrad.addColorStop(1, '#152238');
             ctx.fillStyle = cripGrad;
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
             ctx.lineWidth = 1.8;
@@ -3967,33 +4003,33 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.textAlign = 'center';
             ctx.fillText(precioPlanTxt, 537, 994);
 
-            // FILA 5: SELLO INSTITUCIONAL DE TUCOCEL C.A. CLONADO EXACTO Y PROTEGIDO
-            const footGrad = ctx.createLinearGradient(42, 1044, 42, 1172);
-            footGrad.addColorStop(0, '#0c1322');
-            footGrad.addColorStop(1, '#060911');
+            // FILA 5: SELLO INSTITUCIONAL DE TUCOCEL C.A. CON MÁXIMO PROTAGONISMO Y LUMINOSIDAD
+            const footGrad = ctx.createLinearGradient(42, 1040, 42, 1176);
+            footGrad.addColorStop(0, '#16294a');
+            footGrad.addColorStop(1, '#0d1930');
             ctx.fillStyle = footGrad;
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.38)';
-            ctx.lineWidth = 1.8;
-            drawRoundRect(42, 1044, 636, 128, 18);
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.72)';
+            ctx.lineWidth = 2.2;
+            drawRoundRect(42, 1040, 636, 136, 18);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = '#facc15';
-            ctx.font = '900 23px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 24px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('CON EL RESPALDO ABSOLUTO', 360, 1084);
+            ctx.fillText('CON EL RESPALDO ABSOLUTO', 360, 1082);
 
             ctx.save();
-            ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
-            ctx.shadowBlur = 16;
+            ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
+            ctx.shadowBlur = 18;
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 44px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 46px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.fillText('DE TUCOCEL C.A.', 360, 1132);
             ctx.restore();
 
-            ctx.fillStyle = '#38bdf8';
-            ctx.font = '800 15px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText('Desarrollado corporativamente por @publionlinemk', 360, 1162);
+            ctx.fillStyle = '#7dd3fc';
+            ctx.font = '900 16.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('Desarrollado corporativamente por @publionlinemk', 360, 1164);
 
             canvas.toBlob(async (blob) => {
                 const nombreArchivo = esApertura ? 'Reporte_Apertura_PubliTasa.png' : 'Reporte_Cierre_PubliTasa.png';
@@ -7658,6 +7694,34 @@ window.recalcularTasasBolivaresAdmin = function() {
             alert(`✅ Cliente Nequi [${nom}] registrado exitosamente.`);
         };
 
+        window.abrirModalEditarClienteNequi = function(cliId) {
+            const cli = localNequiClientesArr.find(c => c.id === cliId);
+            if(!cli) return;
+            document.getElementById('nq-edit-id').value = cli.id;
+            document.getElementById('nq-edit-nombre').value = cli.nombre || '';
+            document.getElementById('nq-edit-tlf').value = cli.telefono || '';
+            document.getElementById('modal-editar-cliente-nequi').classList.remove('hidden');
+        };
+
+        window.guardarCambiosClienteNequi = async function() {
+            const cliId = document.getElementById('nq-edit-id').value;
+            const nom = document.getElementById('nq-edit-nombre').value.trim().toUpperCase();
+            const tlf = document.getElementById('nq-edit-tlf').value.trim();
+
+            if(!nom || !tlf) return alert("Por favor completa el nombre y número de WhatsApp.");
+
+            const cli = localNequiClientesArr.find(c => c.id === cliId);
+            if(!cli) return;
+
+            cli.nombre = nom;
+            cli.telefono = tlf;
+
+            await window.sincronizarNequiNube();
+            document.getElementById('modal-editar-cliente-nequi').classList.add('hidden');
+            window.renderizarCajaNequiAdmin();
+            alert(`✅ Datos de [${nom}] actualizados correctamente.`);
+        };
+
         window.renderizarCajaNequiAdmin = function() {
             const mosaico = document.getElementById('nq-mosaico-clientes');
             const lblTotalFondos = document.getElementById('nq-lbl-total-fondos');
@@ -7737,6 +7801,9 @@ window.recalcularTasasBolivaresAdmin = function() {
                                 <i class="fa-solid fa-clock-rotate-left"></i> Ver Historial (${cli.movimientos ? cli.movimientos.length : 0})
                             </button>
                             <div class="flex items-center gap-2.5">
+                                <button onclick="window.abrirModalEditarClienteNequi('${cli.id}')" class="text-slate-300 hover:text-amber-400 font-bold flex items-center gap-1 btn-interactive" title="Editar nombre o teléfono del cliente">
+                                    <i class="fa-solid fa-pen-to-square text-amber-400"></i> Editar
+                                </button>
                                 <button onclick="window.eliminarClienteNequi('${cli.id}')" class="text-slate-400 hover:text-red-500 font-bold flex items-center gap-1 btn-interactive" title="Eliminar cliente de Nequi">
                                     <i class="fa-solid fa-trash-can text-red-500"></i> Eliminar
                                 </button>
