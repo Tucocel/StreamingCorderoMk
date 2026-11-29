@@ -216,7 +216,12 @@
                 </div>
                 <div class="space-y-3 text-xs">
                     <input type="text" id="master-user-field" placeholder="Usuario ID" class="w-full bg-neutral-950 border border-neutral-800 text-white px-4 py-3 rounded-xl font-bold font-mono focus:outline-none focus:border-red-600 uppercase">
-                    <input type="password" id="master-pass-field" placeholder="Clave Maestra" class="w-full bg-neutral-950 border border-neutral-800 text-white px-4 py-3 rounded-xl font-bold font-mono focus:outline-none focus:border-red-600">
+                    <div class="relative w-full">
+                        <input type="password" id="master-pass-field" placeholder="Clave Maestra" class="w-full bg-neutral-950 border border-neutral-800 text-white pl-4 pr-11 py-3 rounded-xl font-bold font-mono focus:outline-none focus:border-red-600">
+                        <button type="button" onclick="window.toggleVisibilidadClaveInput('master-pass-field', this)" title="Mostrar / Ocultar Clave" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-white transition-colors btn-interactive">
+                            <i class="fa-solid fa-eye text-sm"></i>
+                        </button>
+                    </div>
                     <button onclick="window.validarCredencialesMasterStreaming()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3 rounded-xl uppercase tracking-wider transition-all shadow-lg btn-interactive">Desbloquear Servidor</button>
                     <button onclick="document.getElementById('streaming-modal-login-raiz').classList.add('hidden')" class="w-full bg-neutral-950 border border-neutral-800 text-slate-400 font-bold py-2 rounded-xl uppercase tracking-wide btn-interactive">Cancelar</button>
                 </div>
@@ -720,9 +725,29 @@
             <div id="wrapper-login-monitor-pro" class="bg-neutral-900 border border-neutral-800 p-4 sm:p-5 rounded-3xl space-y-3.5 text-center max-w-sm mx-auto shadow-2xl w-full">
                 <div class="space-y-2">
                     <h3 class="text-white font-black uppercase text-xs tracking-wider">Validar Acceso Pro</h3>
-                    <input type="password" id="pt-token-input" placeholder="INGRESE LICENCIA O CLAVE MÁSTER" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 font-mono text-center text-xs px-3.5 py-2.5 rounded-xl uppercase focus:outline-none focus:border-amber-500">
+                    <div class="relative w-full">
+                        <input type="password" id="pt-token-input" placeholder="INGRESE LICENCIA O CLAVE MÁSTER" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 font-mono text-center text-xs pl-10 pr-10 py-2.5 rounded-xl uppercase focus:outline-none focus:border-amber-500">
+                        <button type="button" onclick="window.toggleVisibilidadClaveInput('pt-token-input', this)" title="Mostrar / Ocultar Licencia" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-amber-400 transition-colors btn-interactive">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
                     <button onclick="window.autenticarClienteMonitorPro()" class="w-full bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black py-2.5 rounded-xl uppercase text-xs tracking-wider shadow-md btn-interactive">
                         Desbloquear Indicadores 🔓
+                    </button>
+                </div>
+
+                <!-- AVISO SUTIL DE MEMBRESÍA VENCIDA + CÁPSULA WHATSAPP RENOVACIÓN (PUBLITASA PRO) -->
+                <div id="pt-aviso-vencimiento-box" class="hidden bg-gradient-to-b from-[#071936] to-[#0a1326] border border-amber-500/60 rounded-2xl p-3.5 space-y-2.5 text-center shadow-lg">
+                    <div class="flex items-center justify-center gap-1.5 text-amber-400 font-black text-[10px] uppercase tracking-wider">
+                        <i class="fa-solid fa-hourglass-end animate-pulse"></i>
+                        <span>Membresía Vencida</span>
+                    </div>
+                    <p id="pt-aviso-vencimiento-texto" class="text-[10.5px] text-slate-200 font-medium leading-relaxed">
+                        Tu membresía ha vencido. Si deseas renovar tu acceso, contacta al Máster Administrador de la cuenta:
+                    </p>
+                    <button type="button" id="pt-btn-renovar-wa-capsula" class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-amber-400 text-neutral-950 font-black py-2.5 px-4 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition-all btn-interactive">
+                        <i class="fa-brands fa-whatsapp text-base text-neutral-950"></i>
+                        <span>Renovar • 0414-7357549</span>
                     </button>
                 </div>
 
@@ -937,9 +962,29 @@
             <div id="wrapper-login-calculadora-master" class="bg-neutral-900 border border-neutral-800 p-4 sm:p-5 rounded-3xl space-y-3.5 text-center max-w-sm mx-auto shadow-2xl w-full">
                 <div class="space-y-2">
                     <h3 class="text-white font-black uppercase text-xs tracking-wider">Validar Acceso Calculadora Master</h3>
-                    <input type="password" id="cm-token-input" placeholder="INGRESE LICENCIA O CLAVE MÁSTER" class="w-full bg-neutral-950 border border-neutral-800 text-emerald-400 font-mono text-center text-xs px-3.5 py-2.5 rounded-xl uppercase focus:outline-none focus:border-emerald-500">
+                    <div class="relative w-full">
+                        <input type="password" id="cm-token-input" placeholder="INGRESE LICENCIA O CLAVE MÁSTER" class="w-full bg-neutral-950 border border-neutral-800 text-emerald-400 font-mono text-center text-xs pl-10 pr-10 py-2.5 rounded-xl uppercase focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="window.toggleVisibilidadClaveInput('cm-token-input', this)" title="Mostrar / Ocultar Licencia" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-emerald-400 transition-colors btn-interactive">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
                     <button onclick="window.autenticarClienteCalculadoraMaster()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black py-2.5 rounded-xl uppercase text-xs tracking-wider shadow-md btn-interactive">
                         Desbloquear Calculadora 🔓
+                    </button>
+                </div>
+
+                <!-- AVISO SUTIL DE MEMBRESÍA VENCIDA + CÁPSULA WHATSAPP RENOVACIÓN (CALCULADORA MASTER) -->
+                <div id="cm-aviso-vencimiento-box" class="hidden bg-gradient-to-b from-[#071936] to-[#0a1326] border border-amber-500/60 rounded-2xl p-3.5 space-y-2.5 text-center shadow-lg">
+                    <div class="flex items-center justify-center gap-1.5 text-amber-400 font-black text-[10px] uppercase tracking-wider">
+                        <i class="fa-solid fa-hourglass-end animate-pulse"></i>
+                        <span>Membresía Vencida</span>
+                    </div>
+                    <p id="cm-aviso-vencimiento-texto" class="text-[10.5px] text-slate-200 font-medium leading-relaxed">
+                        Tu membresía ha vencido. Si deseas renovar tu acceso, contacta al Máster Administrador de la cuenta:
+                    </p>
+                    <button type="button" id="cm-btn-renovar-wa-capsula" class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-amber-400 text-neutral-950 font-black py-2.5 px-4 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition-all btn-interactive">
+                        <i class="fa-brands fa-whatsapp text-base text-neutral-950"></i>
+                        <span>Renovar • 0414-7357549</span>
                     </button>
                 </div>
 
@@ -4171,19 +4216,104 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             }
         };
 
+        window.toggleVisibilidadClaveInput = function(inputId, btnEl) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const icon = btnEl ? btnEl.querySelector('i') : null;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                if (icon) {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            } else {
+                inp.type = 'password';
+                if (icon) {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+        };
+
+        async function esTokenMasterAutorizado(tokenStr) {
+            if (!tokenStr) return false;
+            const tUp = tokenStr.trim().toUpperCase();
+            const tHash = await calcularHashSHA256(tUp);
+            return (masterClaveDinamica && tUp === masterClaveDinamica.toUpperCase()) ||
+                   (masterUsuarioIdDinamico && tUp === masterUsuarioIdDinamico.toUpperCase()) ||
+                   (tHash === HASH_MASTER_USER_DEF) ||
+                   (tHash === "3c5691fa2d034b589d2cee674b1f7314adc7d66e71b5a0b9fd8e624bad4b8376") ||
+                   (tHash === HASH_MASTER_PASS_DEF);
+        }
+
+        function esLicenciaVencidaOInactiva(cliObj) {
+            if (!cliObj) return true;
+            if ((cliObj.estado || 'ACTIVO') === 'INACTIVO') return true;
+            if (cliObj.fechaActivacion) {
+                const difDias = calcularDiferenciaDiasVencimiento(cliObj.fechaActivacion, cliObj.meses || 1);
+                if (difDias < 0) return true;
+            }
+            return false;
+        }
+
+        window.mostrarAvisoVencimientoLicencia = function(modulo, cliObj) {
+            const esPT = (modulo === 'PUBLITASA');
+            const box = document.getElementById(esPT ? 'pt-aviso-vencimiento-box' : 'cm-aviso-vencimiento-box');
+            const txtEl = document.getElementById(esPT ? 'pt-aviso-vencimiento-texto' : 'cm-aviso-vencimiento-texto');
+            const btnWa = document.getElementById(esPT ? 'pt-btn-renovar-wa-capsula' : 'cm-btn-renovar-wa-capsula');
+            if (!box || !btnWa) return;
+
+            const nombreServicio = esPT ? 'PubliTasaMK Pro (Indicadores)' : 'PubliTasaMK Calculadora Master';
+            const nombreCliente = (cliObj && cliObj.cliente) ? cliObj.cliente : 'Cliente';
+            const tokenLic = (cliObj && cliObj.tokenLicencia) ? cliObj.tokenLicencia : '';
+
+            if (txtEl) {
+                txtEl.innerHTML = `Hola <strong class="text-white">${nombreCliente}</strong>, tu membresía de <strong>${nombreServicio}</strong> ha vencido. Si deseas renovar tu suscripción, contacta al Máster Administrador de la cuenta:`;
+            }
+
+            btnWa.onclick = function() {
+                const msgRenovar = `👋 ¡Hola! Soy *${nombreCliente}*` +
+                    (tokenLic ? ` (Licencia: *${tokenLic}*)` : ``) +
+                    `.\n\n⏳ Mi membresía de *${nombreServicio}* acaba de vencer y deseo renovarla para reactivar mi acceso. 📲`;
+                abrirWhatsAppPersonal(MI_NUMERO_CELULAR_UNICO, msgRenovar);
+            };
+
+            box.classList.remove('hidden');
+        };
+
+        window.ocultarAvisoVencimientoLicencia = function(modulo) {
+            const box = document.getElementById(modulo === 'PUBLITASA' ? 'pt-aviso-vencimiento-box' : 'cm-aviso-vencimiento-box');
+            if (box) box.classList.add('hidden');
+        };
+
         window.abrirVistaMonitorDirecto = function() {
             window.location.hash = 'publitasa';
             window.mostrarVistaUnica('vista-publitasa-monitor');
 
-            window.descargarBasePubliTasaFirebaseCompleta().then(() => {
+            window.descargarBasePubliTasaFirebaseCompleta().then(async () => {
                 const tokenGuardado = localStorage.getItem('tcl_pt_active_token');
                 if(tokenGuardado) {
+                    if (await esTokenMasterAutorizado(tokenGuardado)) {
+                        window.ocultarAvisoVencimientoLicencia('PUBLITASA');
+                        document.getElementById('wrapper-login-monitor-pro').classList.add('hidden');
+                        document.getElementById('wrapper-indicadores-pantalla').classList.remove('hidden');
+                        return;
+                    }
                     const matchActual = localPubliTasaClientesArr.find(x => x.tokenLicencia === tokenGuardado);
-                    if(!matchActual || matchActual.estado === 'INACTIVO') {
+                    if(!matchActual) {
                         localStorage.removeItem('tcl_pt_active_token');
+                        window.ocultarAvisoVencimientoLicencia('PUBLITASA');
                         document.getElementById('wrapper-login-monitor-pro').classList.remove('hidden');
                         document.getElementById('wrapper-indicadores-pantalla').classList.add('hidden');
+                    } else if (esLicenciaVencidaOInactiva(matchActual)) {
+                        localStorage.removeItem('tcl_pt_active_token');
+                        const inpPt = document.getElementById('pt-token-input');
+                        if (inpPt && !inpPt.value) inpPt.value = matchActual.tokenLicencia;
+                        document.getElementById('wrapper-login-monitor-pro').classList.remove('hidden');
+                        document.getElementById('wrapper-indicadores-pantalla').classList.add('hidden');
+                        window.mostrarAvisoVencimientoLicencia('PUBLITASA', matchActual);
                     } else {
+                        window.ocultarAvisoVencimientoLicencia('PUBLITASA');
                         document.getElementById('wrapper-login-monitor-pro').classList.add('hidden');
                         document.getElementById('wrapper-indicadores-pantalla').classList.remove('hidden');
                     }
@@ -4198,15 +4328,30 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
             window.cargarTasasCalculadoraEnGUI();
 
-            window.descargarBaseCalculadoraFirebaseCompleta().then(() => {
+            window.descargarBaseCalculadoraFirebaseCompleta().then(async () => {
                 const tokenGuardado = localStorage.getItem('tcl_cm_active_token');
                 if(tokenGuardado) {
+                    if (await esTokenMasterAutorizado(tokenGuardado)) {
+                        window.ocultarAvisoVencimientoLicencia('CALCULADORA');
+                        document.getElementById('wrapper-login-calculadora-master').classList.add('hidden');
+                        document.getElementById('wrapper-cuerpo-calculadora-master').classList.remove('hidden');
+                        return;
+                    }
                     const matchActual = localCalculadoraClientesArr.find(x => x.tokenLicencia === tokenGuardado);
-                    if(!matchActual || matchActual.estado === 'INACTIVO') {
+                    if(!matchActual) {
                         localStorage.removeItem('tcl_cm_active_token');
+                        window.ocultarAvisoVencimientoLicencia('CALCULADORA');
                         document.getElementById('wrapper-login-calculadora-master').classList.remove('hidden');
                         document.getElementById('wrapper-cuerpo-calculadora-master').classList.add('hidden');
+                    } else if (esLicenciaVencidaOInactiva(matchActual)) {
+                        localStorage.removeItem('tcl_cm_active_token');
+                        const inpCm = document.getElementById('cm-token-input');
+                        if (inpCm && !inpCm.value) inpCm.value = matchActual.tokenLicencia;
+                        document.getElementById('wrapper-login-calculadora-master').classList.remove('hidden');
+                        document.getElementById('wrapper-cuerpo-calculadora-master').classList.add('hidden');
+                        window.mostrarAvisoVencimientoLicencia('CALCULADORA', matchActual);
                     } else {
+                        window.ocultarAvisoVencimientoLicencia('CALCULADORA');
                         document.getElementById('wrapper-login-calculadora-master').classList.add('hidden');
                         document.getElementById('wrapper-cuerpo-calculadora-master').classList.remove('hidden');
                     }
@@ -4236,14 +4381,10 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
         window.autenticarClienteMonitorPro = async function() {
             const token = document.getElementById('pt-token-input').value.trim().toUpperCase();
-            const tokenHash = await calcularHashSHA256(token);
-            const esClaveMaster = (masterClaveDinamica && token === masterClaveDinamica.toUpperCase()) || 
-                                  (masterUsuarioIdDinamico && token === masterUsuarioIdDinamico.toUpperCase()) ||
-                                  (tokenHash === HASH_MASTER_USER_DEF) || 
-                                  (tokenHash === "3c5691fa2d034b589d2cee674b1f7314adc7d66e71b5a0b9fd8e624bad4b8376") ||
-                                  (tokenHash === HASH_MASTER_PASS_DEF);
-            
-            if(esClaveMaster) {
+            if (!token) return alert("⚠️ Por favor ingresa tu licencia o clave de acceso.");
+
+            if(await esTokenMasterAutorizado(token)) {
+                window.ocultarAvisoVencimientoLicencia('PUBLITASA');
                 localStorage.setItem('tcl_pt_active_token', token);
                 document.getElementById('wrapper-login-monitor-pro').classList.add('hidden');
                 document.getElementById('wrapper-indicadores-pantalla').classList.remove('hidden');
@@ -4251,14 +4392,25 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 return;
             }
 
-            const docCliPT = await getDoc(doc(db, "tcl_publitasa_pro", "clientes_activos"));
-            if(docCliPT.exists()) {
-                localPubliTasaClientesArr = docCliPT.data().lista || [];
-            }
+            try {
+                const docCliPT = await getDoc(doc(db, "tcl_publitasa_pro", "clientes_activos"));
+                if(docCliPT.exists()) {
+                    localPubliTasaClientesArr = docCliPT.data().lista || [];
+                }
+            } catch(e) {}
 
-            const clienteEncontrado = localPubliTasaClientesArr.find(x => x.tokenLicencia === token && (x.estado || 'ACTIVO') === 'ACTIVO');
+            const clienteEncontrado = localPubliTasaClientesArr.find(x => x.tokenLicencia === token);
 
             if(clienteEncontrado) {
+                if (esLicenciaVencidaOInactiva(clienteEncontrado)) {
+                    localStorage.removeItem('tcl_pt_active_token');
+                    document.getElementById('wrapper-login-monitor-pro').classList.remove('hidden');
+                    document.getElementById('wrapper-indicadores-pantalla').classList.add('hidden');
+                    window.mostrarAvisoVencimientoLicencia('PUBLITASA', clienteEncontrado);
+                    return;
+                }
+
+                window.ocultarAvisoVencimientoLicencia('PUBLITASA');
                 const myUUID = obtenerOClonarBrowserUUID();
                 if(!clienteEncontrado.equiposRegistrados) clienteEncontrado.equiposRegistrados = [];
 
@@ -4277,7 +4429,8 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 document.getElementById('wrapper-indicadores-pantalla').classList.remove('hidden');
                 sincronizarIndicadoresMercadoEnVivo();
             } else {
-                alert("❌ Licencia no válida o servicio inactivo.");
+                window.ocultarAvisoVencimientoLicencia('PUBLITASA');
+                alert("❌ Licencia no válida. Verifica el código ingresado.");
             }
         };
 
@@ -7120,28 +7273,35 @@ window.recalcularTasasBolivaresAdmin = function() {
 
         window.autenticarClienteCalculadoraMaster = async function() {
             const token = document.getElementById('cm-token-input').value.trim().toUpperCase();
-            const tokenHash = await calcularHashSHA256(token);
-            const esClaveMaster = (masterClaveDinamica && token === masterClaveDinamica.toUpperCase()) || 
-                                  (masterUsuarioIdDinamico && token === masterUsuarioIdDinamico.toUpperCase()) ||
-                                  (tokenHash === HASH_MASTER_USER_DEF) || 
-                                  (tokenHash === "3c5691fa2d034b589d2cee674b1f7314adc7d66e71b5a0b9fd8e624bad4b8376") ||
-                                  (tokenHash === HASH_MASTER_PASS_DEF);
-            
-            if(esClaveMaster) {
+            if (!token) return alert("⚠️ Por favor ingresa tu licencia o clave de acceso.");
+
+            if(await esTokenMasterAutorizado(token)) {
+                window.ocultarAvisoVencimientoLicencia('CALCULADORA');
                 localStorage.setItem('tcl_cm_active_token', token);
                 document.getElementById('wrapper-login-calculadora-master').classList.add('hidden');
                 document.getElementById('wrapper-cuerpo-calculadora-master').classList.remove('hidden');
                 return;
             }
 
-            const docCliCM = await getDoc(doc(db, "tcl_calc_master", "clientes_activos"));
-            if(docCliCM.exists()) {
-                localCalculadoraClientesArr = docCliCM.data().lista || [];
-            }
+            try {
+                const docCliCM = await getDoc(doc(db, "tcl_calc_master", "clientes_activos"));
+                if(docCliCM.exists()) {
+                    localCalculadoraClientesArr = docCliCM.data().lista || [];
+                }
+            } catch(e) {}
 
-            const clienteEncontrado = localCalculadoraClientesArr.find(x => x.tokenLicencia === token && (x.estado || 'ACTIVO') === 'ACTIVO');
+            const clienteEncontrado = localCalculadoraClientesArr.find(x => x.tokenLicencia === token);
 
             if(clienteEncontrado) {
+                if (esLicenciaVencidaOInactiva(clienteEncontrado)) {
+                    localStorage.removeItem('tcl_cm_active_token');
+                    document.getElementById('wrapper-login-calculadora-master').classList.remove('hidden');
+                    document.getElementById('wrapper-cuerpo-calculadora-master').classList.add('hidden');
+                    window.mostrarAvisoVencimientoLicencia('CALCULADORA', clienteEncontrado);
+                    return;
+                }
+
+                window.ocultarAvisoVencimientoLicencia('CALCULADORA');
                 const myUUID = obtenerOClonarBrowserUUID();
                 if(!clienteEncontrado.equiposRegistrados) clienteEncontrado.equiposRegistrados = [];
 
@@ -7159,7 +7319,8 @@ window.recalcularTasasBolivaresAdmin = function() {
                 document.getElementById('wrapper-login-calculadora-master').classList.add('hidden');
                 document.getElementById('wrapper-cuerpo-calculadora-master').classList.remove('hidden');
             } else {
-                alert("❌ Licencia no válida o servicio inactivo.");
+                window.ocultarAvisoVencimientoLicencia('CALCULADORA');
+                alert("❌ Licencia no válida. Verifica el código ingresado.");
             }
         };
 
@@ -7921,7 +8082,7 @@ window.recalcularTasasBolivaresAdmin = function() {
 ` +
                           `━━━━━━━━━━━━━━━━
 ` +
-                          `✅ *Depósito registrado y conciliado en sistema.*`;
+                          `✅ *Depósito registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
                 } else {
                     msg = `📤 *CAJA NEQUI — COMPROBANTE DE RETIRO*
 ` +
@@ -7939,7 +8100,7 @@ window.recalcularTasasBolivaresAdmin = function() {
 ` +
                           `━━━━━━━━━━━━━━━━
 ` +
-                          `✅ *Retiro registrado y conciliado en sistema.*`;
+                          `✅ *Retiro registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
                 }
                 abrirWhatsAppPersonal(cli.telefono, msg);
             } else {
@@ -7987,7 +8148,7 @@ ${lineasMovs}
 ` +
                         `━━━━━━━━━━━━━━━━
 ` +
-                        `📌 *Resumen conciliado al día de hoy. Cualquier consulta estamos a la orden.*`;
+                        `📌 *Resumen conciliado al día de hoy. Cualquier consulta estamos a la orden.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
 
             abrirWhatsAppPersonal(cli.telefono, msg);
         };
@@ -8088,7 +8249,7 @@ ${lineasMovs}
                             `━━━━━━━━━━━━━━━━\n` +
                             `💰 *SALDO RESTANTE EN CUENTA:* *$0 COP*\n` +
                             `━━━━━━━━━━━━━━━━\n` +
-                            `✅ *Saldo liquidado con éxito. Su cuenta continúa activa para nuevos depósitos.*`;
+                            `✅ *Saldo liquidado con éxito. Su cuenta continúa activa para nuevos depósitos.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
                 abrirWhatsAppPersonal(cli.telefono, msg);
             } else {
                 alert(`✅ Saldo de ${cli.nombre} liquidado con éxito.`);
@@ -8376,7 +8537,7 @@ ${lineasMovs}
                       `━━━━━━━━━━━━━━━━\n` +
                       `💰 *SALDO TRAS OPERACIÓN:* *$${(m.saldoPosterior || 0).toLocaleString('es-CO')} COP*\n` +
                       `━━━━━━━━━━━━━━━━\n` +
-                      `✅ *Comprobante de depósito conciliado.*`;
+                      `✅ *Comprobante de depósito conciliado.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
             } else if (m.tipo === 'RETIRO') {
                 msg = `📤 *CAJA NEQUI — COMPROBANTE DE RETIRO*\n` +
                       `👤 *Titular:* ${cli.nombre}\n` +
@@ -8386,7 +8547,7 @@ ${lineasMovs}
                       `━━━━━━━━━━━━━━━━\n` +
                       `💰 *SALDO TRAS OPERACIÓN:* *$${(m.saldoPosterior || 0).toLocaleString('es-CO')} COP*\n` +
                       `━━━━━━━━━━━━━━━━\n` +
-                      `✅ *Comprobante de retiro conciliado.*`;
+                      `✅ *Comprobante de retiro conciliado.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
             } else {
                 const deps = obtenerDepositosDeLiquidacion(cli, m);
                 let lineasDeps = '';
@@ -8405,7 +8566,7 @@ ${lineasMovs}
                       `━━━━━━━━━━━━━━━━\n` +
                       `💰 *SALDO TRAS LIQUIDACIÓN:* *$0 COP*\n` +
                       `━━━━━━━━━━━━━━━━\n` +
-                      `✅ *Saldo liquidado con éxito. Su cuenta continúa activa para nuevos depósitos.*`;
+                      `✅ *Saldo liquidado con éxito. Su cuenta continúa activa para nuevos depósitos.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
             }
 
             abrirWhatsAppPersonal(cli.telefono, msg);
