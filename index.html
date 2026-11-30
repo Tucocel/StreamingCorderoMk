@@ -2492,21 +2492,27 @@
 
         function abrirWhatsAppPersonal(phoneTarget, mensajeTexto) {
             const textoCodificado = encodeURIComponent(mensajeTexto);
-            let cleanTlf = phoneTarget ? phoneTarget.replace(/\D/g, '') : '';
+            let cleanTlf = phoneTarget ? String(phoneTarget).replace(/\D/g, '') : '';
             if (cleanTlf && !cleanTlf.startsWith('58') && cleanTlf.length === 10) cleanTlf = '58' + cleanTlf;
 
             const isAndroid = /Android/i.test(navigator.userAgent);
+            const webUrl = cleanTlf
+                ? `https://api.whatsapp.com/send?phone=${cleanTlf}&text=${textoCodificado}`
+                : `https://api.whatsapp.com/send?text=${textoCodificado}`;
 
             if (isAndroid) {
-                let intentUrl = cleanTlf 
-                    ? `intent://send?phone=${cleanTlf}&text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`
-                    : `intent://send?text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
-                
-                window.location.href = intentUrl;
+                const tieneGestoActivo = !!(navigator.userActivation && navigator.userActivation.isActive);
+                if (tieneGestoActivo) {
+                    const intentUrl = cleanTlf
+                        ? `intent://send?phone=${cleanTlf}&text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`
+                        : `intent://send?text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
+                    window.location.href = intentUrl;
+                } else {
+                    // Tras confirm() o guardado async en Firebase, Chrome bloquea intent:// sin gesto activo;
+                    // https://api.whatsapp.com/send abre WhatsApp directamente sin ser bloqueado.
+                    window.location.href = webUrl;
+                }
             } else {
-                let webUrl = cleanTlf
-                    ? `https://api.whatsapp.com/send?phone=${cleanTlf}&text=${textoCodificado}`
-                    : `https://api.whatsapp.com/send?text=${textoCodificado}`;
                 window.open(webUrl, '_blank');
             }
         }
@@ -5330,6 +5336,10 @@ window.construirEstructurasDinamicasInterfaces = function() {
         };
 
         window.recalcularCarpetasYChismoseadorDinamico = function() {
+            const lblSuscritosTop = document.getElementById('lbl-total-activos');
+            if (lblSuscritosTop) {
+                lblSuscritosTop.innerText = localStreamingClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO').length;
+            }
             const burbujasBox = document.getElementById('wrapper-chismoseador-burbujas');
             const carpetasBox = document.getElementById('wrapper-carpetas-filtros-botones');
             if(!burbujasBox || !carpetasBox) return;
@@ -5631,7 +5641,9 @@ window.construirEstructurasDinamicasInterfaces = function() {
             alert("⚡ Datos separados correctamente.");
         };
 
+        let inyectandoPerfilStreamingLock = false;
         window.ejecutarCargaPerfilStreamingFirebase = async function() {
+            if (inyectandoPerfilStreamingLock) return;
             const plataforma = document.getElementById('field-plataforma').value;
             const meses = parseInt(document.getElementById('field-meses').value);
             const rawFechaISO = document.getElementById('field-fecha-activacion-str').value;
@@ -5699,23 +5711,28 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 diasRestantes: calcularDiasRestantesReales(fechaActStr, meses), estado: 'ACTIVO'
             };
 
-            localStreamingClientesArr.push(nuevoClienteStreaming);
-            await window.sincronizarBaseStreamingNube();
-            
-            // LIMPIEZA DE FORMULARIO
-            document.getElementById('field-correo').value = "";
-            if (document.getElementById('field-usuario')) document.getElementById('field-usuario').value = "";
-            document.getElementById('field-clave').value = "";
-            document.getElementById('field-perfil').value = ""; document.getElementById('field-pin').value = "";
-            document.getElementById('field-cliente-nombre').value = ""; document.getElementById('field-cliente-tlf').value = "";
-            document.getElementById('field-cliente-dir').value = "";
-            document.getElementById('field-fecha-activacion-str').value = obtenerFechaHoyISO();
-            
-            window.construirEstructurasDinamicasInterfaces();
-            window.renderizarMonitorMembresiasAdmin();
+            inyectandoPerfilStreamingLock = true;
+            try {
+                localStreamingClientesArr.push(nuevoClienteStreaming);
+                await window.sincronizarBaseStreamingNube();
+                
+                // LIMPIEZA DE FORMULARIO
+                document.getElementById('field-correo').value = "";
+                if (document.getElementById('field-usuario')) document.getElementById('field-usuario').value = "";
+                document.getElementById('field-clave').value = "";
+                document.getElementById('field-perfil').value = ""; document.getElementById('field-pin').value = "";
+                document.getElementById('field-cliente-nombre').value = ""; document.getElementById('field-cliente-tlf').value = "";
+                document.getElementById('field-cliente-dir').value = "";
+                document.getElementById('field-fecha-activacion-str').value = obtenerFechaHoyISO();
+                
+                window.construirEstructurasDinamicasInterfaces();
+                window.renderizarMonitorMembresiasAdmin();
 
-            // DISPARO AUTOMÁTICO DE MENSAJE DE ACTIVACIÓN A WHATSAPP
-            window.despacharMensajeWhatsAppStreaming(nuevoClienteStreaming.id, 'ACTIVACION');
+                // DISPARO AUTOMÁTICO DE MENSAJE DE ACTIVACIÓN A WHATSAPP TRAS GUARDAR EN FIREBASE
+                window.despacharMensajeWhatsAppStreaming(nuevoClienteStreaming.id, 'ACTIVACION');
+            } finally {
+                inyectandoPerfilStreamingLock = false;
+            }
         };
 
         /* RENDERIZADO CON CADA DATO EN SU PROPIA LÍNEA INDEPENDIENTE */
