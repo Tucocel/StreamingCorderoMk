@@ -1995,6 +1995,64 @@
         </div>
     </div>
 
+    <!-- MODAL SELECTOR DE CANAL DE ENVÍO (WHATSAPP / WHATSAPP BUSINESS / CORREO) -->
+    <div id="modal-selector-canal-envio" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[99998] p-4 hidden flex items-center justify-center">
+        <div class="bg-neutral-900 border border-neutral-800 w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl text-center">
+            <div class="flex justify-between items-center border-b border-neutral-800 pb-2.5">
+                <h3 class="font-black text-xs uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-emerald-400"></i> Seleccionar Canal de Envío
+                </h3>
+                <button type="button" onclick="document.getElementById('modal-selector-canal-envio').classList.add('hidden')" class="text-slate-400 hover:text-white bg-neutral-950 border border-neutral-800 w-7 h-7 rounded-xl flex items-center justify-center btn-interactive">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-2.5 text-center space-y-0.5">
+                <span class="text-[8.5px] text-slate-400 uppercase font-bold block">Destino Directo:</span>
+                <strong id="canal-envio-destino-lbl" class="text-xs font-mono font-black text-amber-400 block">+58...</strong>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 font-bold">
+                <!-- BOTÓN 1: WHATSAPP NORMAL -->
+                <button type="button" onclick="window.ejecutarEnvioCanalSeleccionado('WA_NORMAL')" class="w-full bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white p-3.5 rounded-2xl flex items-center gap-3 shadow-lg btn-interactive text-left">
+                    <div class="w-10 h-10 rounded-xl bg-black/25 flex items-center justify-center text-white text-xl shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-black uppercase block">WhatsApp</span>
+                        <span class="text-[9px] text-emerald-100 font-normal block leading-tight">Abrir chat directo del cliente en WhatsApp</span>
+                    </div>
+                </button>
+
+                <!-- BOTÓN 2: WHATSAPP BUSINESS -->
+                <button type="button" onclick="window.ejecutarEnvioCanalSeleccionado('WA_BUSINESS')" class="w-full bg-gradient-to-r from-teal-600 to-cyan-700 hover:from-teal-500 hover:to-cyan-600 text-white p-3.5 rounded-2xl flex items-center gap-3 shadow-lg btn-interactive text-left">
+                    <div class="w-10 h-10 rounded-xl bg-black/25 flex items-center justify-center text-white text-xl shrink-0">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-black uppercase block">WhatsApp Business</span>
+                        <span class="text-[9px] text-cyan-100 font-normal block leading-tight">Abrir chat directo del cliente en WhatsApp Business</span>
+                    </div>
+                </button>
+
+                <!-- BOTÓN 3: CORREO ELECTRÓNICO -->
+                <button type="button" id="btn-canal-envio-correo" onclick="window.ejecutarEnvioCanalSeleccionado('CORREO')" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-neutral-950 p-3.5 rounded-2xl flex items-center gap-3 shadow-lg btn-interactive text-left">
+                    <div class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center text-neutral-950 text-lg shrink-0">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-black uppercase block">Enviar por Correo</span>
+                        <span class="text-[9px] text-neutral-900 font-semibold block leading-tight">Abrir app de Correo / Gmail con el mensaje listo</span>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" onclick="window.copiarTextoCanalEnvioPendiente()" class="w-full bg-neutral-950 border border-neutral-800 hover:border-neutral-700 text-slate-300 font-bold py-2 rounded-xl text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 btn-interactive">
+                <i class="fa-solid fa-copy text-amber-400"></i> Copiar Texto al Portapapeles
+            </button>
+        </div>
+    </div>
+
     <!-- MODAL NUEVO CLIENTE NEQUI -->
     <div id="modal-nuevo-cliente-nequi" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[13500] p-4 hidden flex items-center justify-center overflow-y-auto">
         <div class="bg-neutral-900 border border-neutral-800 w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
@@ -2490,45 +2548,95 @@
             return `${dd}/${mm}/${yyyy}`;
         }
 
+        let pendienteEnvioCanalObj = { phone: '', text: '' };
+
         function abrirWhatsAppPersonal(phoneTarget, mensajeTexto) {
-            const textoCodificado = encodeURIComponent(mensajeTexto);
             let cleanTlf = phoneTarget ? String(phoneTarget).replace(/\D/g, '') : '';
             if (cleanTlf && !cleanTlf.startsWith('58') && cleanTlf.length === 10) cleanTlf = '58' + cleanTlf;
 
-            const isAndroid = /Android/i.test(navigator.userAgent);
-            const webUrl = cleanTlf
-                ? `https://api.whatsapp.com/send?phone=${cleanTlf}&text=${textoCodificado}`
-                : `https://api.whatsapp.com/send?text=${textoCodificado}`;
+            pendienteEnvioCanalObj = {
+                phone: cleanTlf,
+                text: mensajeTexto || ''
+            };
 
-            if (isAndroid) {
-                const tieneGestoActivo = !!(navigator.userActivation && navigator.userActivation.isActive);
-                if (tieneGestoActivo) {
-                    const intentUrl = cleanTlf
-                        ? `intent://send?phone=${cleanTlf}&text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`
-                        : `intent://send?text=${textoCodificado}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
-                    window.location.href = intentUrl;
+            const lblDest = document.getElementById('canal-envio-destino-lbl');
+            if (lblDest) {
+                lblDest.innerText = cleanTlf ? `+${cleanTlf}` : 'Elegir contacto o grupo en la app';
+            }
+
+            const btnCorreo = document.getElementById('btn-canal-envio-correo');
+            if (btnCorreo) {
+                if (mensajeTexto && mensajeTexto.trim().length > 0) {
+                    btnCorreo.classList.remove('hidden');
                 } else {
-                    // Tras confirm() o guardado async en Firebase, Chrome bloquea intent:// sin gesto activo;
-                    // https://api.whatsapp.com/send abre WhatsApp directamente sin ser bloqueado.
-                    window.location.href = webUrl;
+                    btnCorreo.classList.add('hidden');
                 }
-            } else {
-                window.open(webUrl, '_blank');
+            }
+
+            const modalCanal = document.getElementById('modal-selector-canal-envio');
+            if (modalCanal) {
+                modalCanal.classList.remove('hidden');
             }
         }
+
+        window.ejecutarEnvioCanalSeleccionado = function(canal) {
+            const modalCanal = document.getElementById('modal-selector-canal-envio');
+            if (modalCanal) modalCanal.classList.add('hidden');
+
+            const cleanTlf = pendienteEnvioCanalObj.phone || '';
+            const mensajeTexto = pendienteEnvioCanalObj.text || '';
+            const textoCodificado = encodeURIComponent(mensajeTexto);
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            if (canal === 'CORREO') {
+                const asunto = encodeURIComponent('Servicios Streaming Cordero MK • Comprobante / Información');
+                window.location.href = `mailto:?subject=${asunto}&body=${textoCodificado}`;
+                return;
+            }
+
+            const pkg = (canal === 'WA_BUSINESS') ? 'com.whatsapp.w4b' : 'com.whatsapp';
+
+            if (isAndroid) {
+                let intentUrl = '';
+                if (cleanTlf && mensajeTexto) {
+                    intentUrl = `intent://send?phone=${cleanTlf}&text=${textoCodificado}#Intent;scheme=whatsapp;package=${pkg};end`;
+                } else if (cleanTlf) {
+                    intentUrl = `intent://send?phone=${cleanTlf}#Intent;scheme=whatsapp;package=${pkg};end`;
+                } else {
+                    intentUrl = `intent://send?text=${textoCodificado}#Intent;scheme=whatsapp;package=${pkg};end`;
+                }
+                window.location.href = intentUrl;
+            } else {
+                const webUrl = cleanTlf
+                    ? (mensajeTexto ? `https://api.whatsapp.com/send?phone=${cleanTlf}&text=${textoCodificado}` : `https://api.whatsapp.com/send?phone=${cleanTlf}`)
+                    : `https://api.whatsapp.com/send?text=${textoCodificado}`;
+                window.open(webUrl, '_blank');
+            }
+        };
+
+        window.copiarTextoCanalEnvioPendiente = function() {
+            const txt = pendienteEnvioCanalObj.text || '';
+            if (!txt) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => {
+                    alert("📋 Texto copiado al portapapeles.");
+                }).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert("📋 Texto copiado al portapapeles.");
+            }
+        };
 
         window.abrirChatDirectoWhatsApp = function(phoneTarget) {
             let cleanTlf = phoneTarget ? String(phoneTarget).replace(/\D/g, '') : '';
             if (cleanTlf && !cleanTlf.startsWith('58') && cleanTlf.length === 10) cleanTlf = '58' + cleanTlf;
             if (!cleanTlf) return alert("⚠️ Este suscriptor no tiene número de teléfono registrado.");
-
-            const isAndroid = /Android/i.test(navigator.userAgent);
-            if (isAndroid) {
-                // Abre el chat directo con el cliente sin prellenar texto alguno
-                window.location.href = `intent://send?phone=${cleanTlf}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
-            } else {
-                window.open(`https://api.whatsapp.com/send?phone=${cleanTlf}`, '_blank');
-            }
+            abrirWhatsAppPersonal(cleanTlf, '');
         };
 
         window.abrirModalConsultaDisponibilidad = function() {
