@@ -2462,7 +2462,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
           apiKey: "AIzaSyDytP_5UQyyRUT7wPC2bDIYz5t70z_pQV4",
@@ -2474,7 +2474,16 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+        } catch(e) {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache()
+            });
+        }
 
         async function calcularHashSHA256(texto) {
             if (!texto) return '';
@@ -8173,8 +8182,9 @@ window.recalcularTasasBolivaresAdmin = function() {
             const ahoraHora = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
             if(!cli.movimientos) cli.movimientos = [];
+            const movIdUnico = 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
             cli.movimientos.push({
-                id: 'm-' + Date.now(),
+                id: movIdUnico,
                 fecha: hoyStr,
                 hora: ahoraHora,
                 tipo: tipo,
@@ -8184,7 +8194,13 @@ window.recalcularTasasBolivaresAdmin = function() {
             });
 
             cli.saldo = saldoPosterior;
-            await window.sincronizarNequiNube();
+            const guardadoNubeOk = await window.sincronizarNequiNube(false);
+            if (!guardadoNubeOk) {
+                alert("⚠️ ATENCIÓN: No se pudo confirmar el guardado en la nube de Firebase por conexión inestable. Verifica tu internet e intenta nuevamente para que no se pierda el movimiento.");
+                return;
+            }
+            const cliActualizado = localNequiClientesArr.find(c => c.id === cliId) || cli;
+            saldoPosterior = cliActualizado.saldo;
             document.getElementById('modal-operacion-nequi').classList.add('hidden');
             window.renderizarCajaNequiAdmin();
 
@@ -8400,7 +8416,7 @@ ${lineasMovs}
             }
 
             localNequiClientesArr = localNequiClientesArr.filter(c => c.id !== cliId);
-            await window.sincronizarNequiNube();
+            await window.sincronizarNequiNube(true);
             window.renderizarCajaNequiAdmin();
             alert(`✅ Cliente [${cli.nombre}] eliminado exitosamente de la Caja Nequi.`);
         };
@@ -8567,7 +8583,7 @@ ${lineasMovs}
 
             cli.saldo = saldoRecalculado;
 
-            await window.sincronizarNequiNube();
+            await window.sincronizarNequiNube(true);
             window.renderizarCajaNequiAdmin();
             document.getElementById('modal-detalle-movimiento-nequi')?.classList.add('hidden');
             window.abrirModalHistorialNequi(cliId, nqHistorialTabActual);
@@ -8697,26 +8713,64 @@ ${lineasMovs}
             abrirWhatsAppPersonal(cli.telefono, msg);
         };
 
-window.sincronizarNequiNube = async function() {
-            localStorage.setItem('tcl_nequi_cache', JSON.stringify(localNequiClientesArr));
+function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
+            const mapaClientes = new Map();
+            (listaNube || []).forEach(c => {
+                if (c && c.id) mapaClientes.set(c.id, JSON.parse(JSON.stringify(c)));
+            });
+            (listaLocal || []).forEach(cLoc => {
+                if (!cLoc || !cLoc.id) return;
+                if (!mapaClientes.has(cLoc.id)) {
+                    mapaClientes.set(cLoc.id, JSON.parse(JSON.stringify(cLoc)));
+                } else {
+                    const cNube = mapaClientes.get(cLoc.id);
+                    cNube.nombre = cLoc.nombre || cNube.nombre;
+                    cNube.telefono = cLoc.telefono || cNube.telefono;
+
+                    const mapaMovs = new Map();
+                    (cNube.movimientos || []).forEach(m => { if (m && m.id) mapaMovs.set(m.id, m); });
+                    (cLoc.movimientos || []).forEach(m => { if (m && m.id) mapaMovs.set(m.id, m); });
+
+                    const movsFusionados = Array.from(mapaMovs.values());
+                    let saldoRecalc = 0;
+                    movsFusionados.forEach(mov => {
+                        if (mov.tipo === 'INGRESO') saldoRecalc += (mov.monto || 0);
+                        else if (mov.tipo === 'RETIRO') saldoRecalc -= (mov.monto || 0);
+                        else if (mov.tipo === 'LIQUIDACION') saldoRecalc = 0;
+                        mov.saldoPosterior = saldoRecalc;
+                    });
+                    cNube.movimientos = movsFusionados;
+                    cNube.saldo = movsFusionados.length > 0 ? saldoRecalc : (cLoc.saldo || 0);
+                    mapaClientes.set(cLoc.id, cNube);
+                }
+            });
+            return Array.from(mapaClientes.values());
+        }
+
+        window.sincronizarNequiNube = async function(esEliminacionIntencional = false) {
             try {
-                // BLINDAJE READ-BEFORE-WRITE
                 const docCheckNQ = await getDoc(doc(db, "tcl_caja_nequi", "clientes_activos"));
                 let listaNQFinal = [...localNequiClientesArr];
 
-                if(docCheckNQ.exists()) {
+                if (docCheckNQ.exists()) {
                     const dataServNQ = docCheckNQ.data();
-                    if(listaNQFinal.length === 0 && dataServNQ.lista && dataServNQ.lista.length > 0) {
-                        listaNQFinal = dataServNQ.lista;
-                        localNequiClientesArr = dataServNQ.lista;
-                        localStorage.setItem('tcl_nequi_cache', JSON.stringify(localNequiClientesArr));
+                    const listaServ = dataServNQ.lista || [];
+                    if (!esEliminacionIntencional && listaServ.length > 0) {
+                        listaNQFinal = fusionarClientesNequiSinPerdida(listaServ, localNequiClientesArr);
+                    } else if (listaNQFinal.length === 0 && listaServ.length > 0 && !esEliminacionIntencional) {
+                        listaNQFinal = listaServ;
                     }
                 }
 
                 await setDoc(doc(db, "tcl_caja_nequi", "clientes_activos"), { lista: listaNQFinal });
-                console.log("Caja Nequi sincronizada con Firebase con éxito.");
+                localNequiClientesArr = listaNQFinal;
+                localStorage.setItem('tcl_nequi_cache', JSON.stringify(localNequiClientesArr));
+                console.log("Caja Nequi sincronizada y fusionada en Firebase con éxito.");
+                return true;
             } catch(e) {
-                console.warn("Sincronización diferida en Caja Nequi Firestore. Datos protegidos en caché local.");
+                localStorage.setItem('tcl_nequi_cache', JSON.stringify(localNequiClientesArr));
+                console.error("Error confirmando escritura de Caja Nequi en Firestore:", e);
+                return false;
             }
         };
 
