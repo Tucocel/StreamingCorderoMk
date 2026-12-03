@@ -2151,14 +2151,37 @@
             </div>
 
             <div class="space-y-3 text-xs font-bold text-slate-300">
-                <div>
-                    <label id="nq-op-lbl-monto" class="text-[8.5px] uppercase block mb-1 font-black">Monto en Pesos (COP) *</label>
-                    <input type="text" id="nq-op-monto-input" placeholder="0" oninput="window.formatearMilesInput(this)" class="w-full bg-neutral-950 border-2 rounded-2xl px-4 py-3 font-mono text-xl sm:text-2xl font-black text-right focus:outline-none">
+                <!-- BLOQUE ÚNICO (USADO PARA RETIRO NORMAL) -->
+                <div id="nq-op-bloque-unico" class="space-y-3">
+                    <div>
+                        <label id="nq-op-lbl-monto" class="text-[8.5px] uppercase block mb-1 font-black">Monto en Pesos (COP) *</label>
+                        <input type="text" id="nq-op-monto-input" placeholder="0" oninput="window.formatearMilesInput(this)" class="w-full bg-neutral-950 border-2 rounded-2xl px-4 py-3 font-mono text-xl sm:text-2xl font-black text-right focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-[8.5px] text-slate-400 uppercase block mb-1">Nota / Detalle u Observación (Opcional):</label>
+                        <input type="text" id="nq-op-nota-input" placeholder="Ej: Retiro para insumos, entrega en efectivo..." class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2.5 rounded-xl font-medium focus:outline-none focus:border-purple-500">
+                    </div>
                 </div>
 
-                <div>
-                    <label class="text-[8.5px] text-slate-400 uppercase block mb-1">Nota / Detalle u Observación (Opcional):</label>
-                    <input type="text" id="nq-op-nota-input" placeholder="Ej: Depósito recibido, Venta de la tarde, Retiro para insumos..." class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2.5 rounded-xl font-medium focus:outline-none focus:border-purple-500">
+                <!-- BLOQUE MULTI-DEPÓSITO (USADO PARA INGRESOS: 1 O VARIOS PAGOS EN UNA SOLA OPERACIÓN) -->
+                <div id="nq-op-bloque-multi-ingreso" class="hidden space-y-2.5">
+                    <div id="nq-op-lista-ingresos" class="space-y-2.5 max-h-[38vh] overflow-y-auto pr-1 no-scrollbar"></div>
+
+                    <button type="button" onclick="window.agregarFilaIngresoNequi(false)" class="w-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-dashed border-emerald-500/60 text-emerald-300 font-black py-2 px-3 rounded-xl uppercase tracking-wider text-[10px] flex items-center justify-center gap-1.5 transition-all btn-interactive">
+                        <i class="fa-solid fa-plus-circle text-xs"></i> Agregar otro depósito
+                    </button>
+
+                    <div id="nq-op-resumen-multi" class="bg-neutral-950 border border-emerald-500/40 rounded-2xl p-3 space-y-1 font-mono">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-slate-400 font-sans font-bold uppercase">Total a Ingresar (<span id="nq-op-cant-deps">1</span>):</span>
+                            <strong id="nq-op-total-multi-val" class="text-emerald-400 text-sm sm:text-base font-black">+$0 COP</strong>
+                        </div>
+                        <div class="flex justify-between items-center text-[9.5px] border-t border-neutral-800/80 pt-1">
+                            <span class="text-slate-400 font-sans">Nuevo saldo estimado:</span>
+                            <strong id="nq-op-saldo-estimado-val" class="text-amber-300 font-black">$0 COP</strong>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
@@ -5927,6 +5950,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                                     <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
                                     <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
                                     <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
                                     <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
                                     <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
                                     <button onclick="window.abrirChatDirectoWhatsApp('${c.telefono}')" title="Abrir WhatsApp del cliente directamente sin escribir texto" class="bg-emerald-950/80 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 font-black text-[9px] py-1.5 rounded-lg uppercase flex items-center justify-center gap-1 btn-interactive"><i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp</button>
@@ -5989,6 +6013,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                                     <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
                                     <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
                                     <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
                                     <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
                                     <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
                                     <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 btn-interactive">🚫 Anular Licencia</button>
@@ -6084,6 +6109,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'ACTIVACION')" class="bg-red-600 hover:bg-red-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Activación</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'NOTIFICAR')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('STREAMING', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
+                                <button onclick="window.despacharAvisoDemoraCliente('STREAMING', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'RENOVACION')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Comprobante</button>
                                 <button onclick="window.abrirEditorPlanillaRapida('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Editar</button>
                                 <button onclick="window.anularPerfilStreaming('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase btn-interactive">Anular</button>
@@ -7134,6 +7160,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                                 <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
                                 <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
                                 <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
                                 <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
                                 <button onclick="window.abrirChatDirectoWhatsApp('${c.telefono}')" title="Abrir WhatsApp del cliente directamente sin escribir texto" class="bg-emerald-950/80 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 font-black text-[9px] py-1.5 rounded-lg uppercase flex items-center justify-center gap-1 btn-interactive"><i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp</button>
@@ -7718,6 +7745,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                                 <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
                                 <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
                                 <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
                                 <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
                                 <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-6 btn-interactive">🚫 Anular Licencia</button>
@@ -8115,6 +8143,75 @@ window.recalcularTasasBolivaresAdmin = function() {
             });
         };
 
+        window.recalcularTotalMultiIngresoNequi = function() {
+            const cliId = document.getElementById('nq-op-cli-id')?.value;
+            const cli = localNequiClientesArr.find(c => c.id === cliId);
+            const saldoPrevio = cli ? (cli.saldo || 0) : 0;
+
+            const filas = document.querySelectorAll('#nq-op-lista-ingresos .nq-fila-ingreso');
+            let suma = 0;
+            let cantValidos = 0;
+
+            filas.forEach((fila, i) => {
+                const lbl = fila.querySelector('.nq-fila-lbl');
+                if (lbl) lbl.innerText = `Depósito #${i + 1}`;
+                const btnQuitar = fila.querySelector('.nq-btn-quitar-fila');
+                if (btnQuitar) {
+                    if (filas.length > 1) btnQuitar.classList.remove('hidden');
+                    else btnQuitar.classList.add('hidden');
+                }
+                const inpMonto = fila.querySelector('.nq-in-monto-multi');
+                const val = parsearMontoCOP(inpMonto ? inpMonto.value : '');
+                if (val > 0) {
+                    suma += val;
+                    cantValidos++;
+                }
+            });
+
+            const lblCant = document.getElementById('nq-op-cant-deps');
+            const lblTotal = document.getElementById('nq-op-total-multi-val');
+            const lblEst = document.getElementById('nq-op-saldo-estimado-val');
+
+            if (lblCant) lblCant.innerText = cantValidos || filas.length;
+            if (lblTotal) lblTotal.innerText = `+$${suma.toLocaleString('es-CO')} COP`;
+            if (lblEst) lblEst.innerText = `$${(saldoPrevio + suma).toLocaleString('es-CO')} COP`;
+        };
+
+        window.eliminarFilaIngresoNequi = function(btnEl) {
+            const fila = btnEl.closest('.nq-fila-ingreso');
+            const cont = document.getElementById('nq-op-lista-ingresos');
+            if (fila && cont && cont.querySelectorAll('.nq-fila-ingreso').length > 1) {
+                fila.remove();
+                window.recalcularTotalMultiIngresoNequi();
+            }
+        };
+
+        window.agregarFilaIngresoNequi = function(limpiarPrimero = false) {
+            const cont = document.getElementById('nq-op-lista-ingresos');
+            if (!cont) return;
+            if (limpiarPrimero) cont.innerHTML = '';
+
+            const numFila = cont.querySelectorAll('.nq-fila-ingreso').length + 1;
+            const div = document.createElement('div');
+            div.className = 'nq-fila-ingreso bg-neutral-950/90 border border-emerald-500/35 rounded-2xl p-3 space-y-2';
+            div.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="nq-fila-lbl text-[9px] font-black uppercase tracking-wider text-emerald-400">Depósito #${numFila}</span>
+                    <button type="button" onclick="window.eliminarFilaIngresoNequi(this)" class="nq-btn-quitar-fila ${numFila === 1 ? 'hidden' : ''} text-rose-400 hover:text-white bg-neutral-900 border border-rose-500/40 px-2 py-0.5 rounded-lg text-[8.5px] font-black uppercase btn-interactive">
+                        <i class="fa-solid fa-xmark"></i> Quitar
+                    </button>
+                </div>
+                <input type="text" placeholder="0" oninput="window.formatearMilesInput(this); window.recalcularTotalMultiIngresoNequi();" class="nq-in-monto-multi w-full bg-neutral-900 border-2 border-emerald-500/60 rounded-xl px-3.5 py-2.5 font-mono text-lg sm:text-xl font-black text-right text-emerald-400 focus:outline-none focus:border-emerald-400">
+                <input type="text" placeholder="Nota opcional (Ej: Pago 1, Venta tarde...)" class="nq-in-nota-multi w-full bg-neutral-900 border border-neutral-800 text-white px-3 py-2 rounded-xl font-medium text-[11px] focus:outline-none focus:border-emerald-500">
+            `;
+            cont.appendChild(div);
+            window.recalcularTotalMultiIngresoNequi();
+            if (!limpiarPrimero) {
+                const inpNuevo = div.querySelector('.nq-in-monto-multi');
+                if (inpNuevo) inpNuevo.focus();
+            }
+        };
+
         window.abrirModalOperacionNequi = function(cliId, tipo) {
             const cli = localNequiClientesArr.find(c => c.id === cliId);
             if(!cli) return;
@@ -8130,17 +8227,23 @@ window.recalcularTasasBolivaresAdmin = function() {
             const tit = document.getElementById('nq-op-modal-titulo');
             const inMonto = document.getElementById('nq-op-monto-input');
             const btnWA = document.getElementById('nq-op-btn-wa');
+            const bloqueUnico = document.getElementById('nq-op-bloque-unico');
+            const bloqueMulti = document.getElementById('nq-op-bloque-multi-ingreso');
 
             if(tipo === 'INGRESO') {
                 tit.className = "font-black text-xs sm:text-sm uppercase tracking-wider text-emerald-400 flex items-center gap-2";
                 tit.innerHTML = `<i class="fa-solid fa-circle-arrow-down text-emerald-400 text-base"></i> Registrar Ingreso (Depósito a Favor)`;
-                inMonto.className = "w-full bg-neutral-950 border-2 border-emerald-500/60 rounded-2xl px-4 py-3 font-mono text-xl sm:text-2xl font-black text-right text-emerald-400 focus:outline-none focus:border-emerald-400";
                 btnWA.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl uppercase tracking-wider text-[10px] shadow-lg flex items-center justify-center gap-1.5 btn-interactive";
+                if (bloqueUnico) bloqueUnico.classList.add('hidden');
+                if (bloqueMulti) bloqueMulti.classList.remove('hidden');
+                window.agregarFilaIngresoNequi(true);
             } else {
                 tit.className = "font-black text-xs sm:text-sm uppercase tracking-wider text-rose-400 flex items-center gap-2";
                 tit.innerHTML = `<i class="fa-solid fa-circle-arrow-up text-rose-400 text-base"></i> Registrar Retiro (Salida de Dinero)`;
                 inMonto.className = "w-full bg-neutral-950 border-2 border-rose-500/60 rounded-2xl px-4 py-3 font-mono text-xl sm:text-2xl font-black text-right text-rose-400 focus:outline-none focus:border-rose-400";
                 btnWA.className = "w-full bg-rose-600 hover:bg-rose-700 text-white font-black py-3 rounded-xl uppercase tracking-wider text-[10px] shadow-lg flex items-center justify-center gap-1.5 btn-interactive";
+                if (bloqueMulti) bloqueMulti.classList.add('hidden');
+                if (bloqueUnico) bloqueUnico.classList.remove('hidden');
             }
 
             document.getElementById('modal-operacion-nequi').classList.remove('hidden');
@@ -8151,106 +8254,178 @@ window.recalcularTasasBolivaresAdmin = function() {
             if(procesandoOpNequiLock) return;
             const cliId = document.getElementById('nq-op-cli-id').value;
             const tipo = document.getElementById('nq-op-tipo').value;
-            const monto = parsearMontoCOP(document.getElementById('nq-op-monto-input').value);
-            const nota = document.getElementById('nq-op-nota-input').value.trim() || (tipo === 'INGRESO' ? 'Depósito recibido' : 'Retiro efectuado');
-
-            if(monto <= 0) return alert("Por favor ingresa un monto válido mayor a 0.");
-
             const cli = localNequiClientesArr.find(c => c.id === cliId);
             if(!cli) return;
 
             const saldoPrevio = cli.saldo || 0;
             let saldoPosterior = 0;
 
-            if(tipo === 'INGRESO') {
-                saldoPosterior = saldoPrevio + monto;
-            } else {
-                if(monto > saldoPrevio) {
-                    const confirmarSobre = confirm(`⚠️ ATENCIÓN:\n\nEl monto a retirar ($${monto.toLocaleString('es-CO')} COP) supera el saldo disponible actual ($${saldoPrevio.toLocaleString('es-CO')} COP).\n\n¿Deseas permitir que la cuenta quede con saldo en contra ($${(saldoPrevio - monto).toLocaleString('es-CO')} COP)?`);
-                    if(!confirmarSobre) return;
+            if (tipo === 'INGRESO') {
+                const filas = document.querySelectorAll('#nq-op-lista-ingresos .nq-fila-ingreso');
+                const itemsIngreso = [];
+                filas.forEach((fila, idx) => {
+                    const mVal = parsearMontoCOP(fila.querySelector('.nq-in-monto-multi')?.value);
+                    const nVal = (fila.querySelector('.nq-in-nota-multi')?.value || '').trim();
+                    if (mVal > 0) {
+                        itemsIngreso.push({
+                            monto: mVal,
+                            nota: nVal || (filas.length > 1 ? `Depósito #${idx + 1}` : 'Depósito recibido')
+                        });
+                    }
+                });
+
+                if (itemsIngreso.length === 0) {
+                    return alert("Por favor ingresa al menos un monto válido mayor a 0.");
                 }
-                saldoPosterior = saldoPrevio - monto;
+
+                const totalIngresado = itemsIngreso.reduce((acc, it) => acc + it.monto, 0);
+                saldoPosterior = saldoPrevio + totalIngresado;
+
+                let detalleConfirm = '';
+                if (itemsIngreso.length === 1) {
+                    detalleConfirm = `por $${totalIngresado.toLocaleString('es-CO')} COP`;
+                } else {
+                    const listaTxt = itemsIngreso.map((it, i) => `  ${i + 1}. +$${it.monto.toLocaleString('es-CO')} COP (${it.nota})`).join('\n');
+                    detalleConfirm = `de ${itemsIngreso.length} depósitos por un TOTAL de $${totalIngresado.toLocaleString('es-CO')} COP:\n${listaTxt}`;
+                }
+
+                const msgConfirmacion = enviarWA
+                    ? `⚠️ CONFIRMACIÓN DE INGRESO Y ENVÍO\n\n¿Estás seguro de registrar el INGRESO para [${cli.nombre}] ${detalleConfirm} y enviarlo por WhatsApp?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`
+                    : `⚠️ CONFIRMACIÓN DE REGISTRO\n\n¿Estás seguro de registrar el INGRESO para [${cli.nombre}] ${detalleConfirm} en el sistema?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`;
+
+                if (!confirm(msgConfirmacion)) return;
+
+                procesandoOpNequiLock = true;
+                try {
+                    const hoyStr = new Date().toLocaleDateString('es-ES');
+                    const ahoraHora = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                    if (!cli.movimientos) cli.movimientos = [];
+
+                    let saldoCorriendo = saldoPrevio;
+                    const baseTs = Date.now();
+                    itemsIngreso.forEach((it, idx) => {
+                        saldoCorriendo += it.monto;
+                        cli.movimientos.push({
+                            id: 'm-' + baseTs + '-' + idx + '-' + Math.floor(Math.random() * 1000),
+                            fecha: hoyStr,
+                            hora: ahoraHora,
+                            tipo: 'INGRESO',
+                            monto: it.monto,
+                            saldoPosterior: saldoCorriendo,
+                            nota: it.nota
+                        });
+                    });
+
+                    cli.saldo = saldoCorriendo;
+                    const guardadoNubeOk = await window.sincronizarNequiNube(false);
+                    if (!guardadoNubeOk) {
+                        alert("⚠️ ATENCIÓN: No se pudo confirmar el guardado en la nube de Firebase por conexión inestable. Verifica tu internet e intenta nuevamente para que no se pierda el movimiento.");
+                        return;
+                    }
+                    const cliActualizado = localNequiClientesArr.find(c => c.id === cliId) || cli;
+                    saldoPosterior = cliActualizado.saldo;
+                    document.getElementById('modal-operacion-nequi').classList.add('hidden');
+                    window.renderizarCajaNequiAdmin();
+
+                    if (enviarWA) {
+                        let msg = '';
+                        if (itemsIngreso.length === 1) {
+                            const unico = itemsIngreso[0];
+                            msg = `📥 *CAJA NEQUI — COMPROBANTE DE INGRESO*\n` +
+                                  `👤 *Titular:* ${cli.nombre}\n` +
+                                  `📅 *Fecha:* ${hoyStr} — ${ahoraHora}\n` +
+                                  `➕ *Monto Ingresado:* +$${unico.monto.toLocaleString('es-CO')} COP\n` +
+                                  `📝 *Nota:* ${unico.nota}\n` +
+                                  `━━━━━━━━━━━━━━━━\n` +
+                                  `💰 *TU SALDO TOTAL A FAVOR:* *$${saldoPosterior.toLocaleString('es-CO')} COP*\n` +
+                                  `━━━━━━━━━━━━━━━━\n` +
+                                  `✅ *Depósito registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
+                        } else {
+                            let lineasDetalle = '';
+                            itemsIngreso.forEach((it, i) => {
+                                lineasDetalle += `${i + 1}. +$${it.monto.toLocaleString('es-CO')} COP _(${it.nota})_\n`;
+                            });
+                            msg = `📥 *CAJA NEQUI — COMPROBANTE DE INGRESOS*\n` +
+                                  `👤 *Titular:* ${cli.nombre}\n` +
+                                  `📅 *Fecha:* ${hoyStr} — ${ahoraHora}\n\n` +
+                                  `📋 *DETALLE DE DEPÓSITOS (${itemsIngreso.length}):*\n` +
+                                  `${lineasDetalle}\n` +
+                                  `➕ *TOTAL INGRESADO:* *+$${totalIngresado.toLocaleString('es-CO')} COP*\n` +
+                                  `━━━━━━━━━━━━━━━━\n` +
+                                  `💰 *TU SALDO TOTAL A FAVOR:* *$${saldoPosterior.toLocaleString('es-CO')} COP*\n` +
+                                  `━━━━━━━━━━━━━━━━\n` +
+                                  `✅ *Depósitos registrados y conciliados en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
+                        }
+                        abrirWhatsAppPersonal(cli.telefono, msg);
+                    } else {
+                        alert(`💾 ${itemsIngreso.length > 1 ? itemsIngreso.length + ' ingresos por un total de' : 'Ingreso de'} $${totalIngresado.toLocaleString('es-CO')} COP registrado(s) en el sistema.`);
+                    }
+                } finally {
+                    procesandoOpNequiLock = false;
+                }
+                return;
             }
 
-            const etiquetaTipoOp = tipo === 'INGRESO' ? 'INGRESO (Depósito)' : 'RETIRO (Salida)';
+            // RETIRO NORMAL (1 operación a la vez)
+            const monto = parsearMontoCOP(document.getElementById('nq-op-monto-input').value);
+            const nota = document.getElementById('nq-op-nota-input').value.trim() || 'Retiro efectuado';
+
+            if(monto <= 0) return alert("Por favor ingresa un monto válido mayor a 0.");
+
+            if(monto > saldoPrevio) {
+                const confirmarSobre = confirm(`⚠️ ATENCIÓN:\n\nEl monto a retirar ($${monto.toLocaleString('es-CO')} COP) supera el saldo disponible actual ($${saldoPrevio.toLocaleString('es-CO')} COP).\n\n¿Deseas permitir que la cuenta quede con saldo en contra ($${(saldoPrevio - monto).toLocaleString('es-CO')} COP)?`);
+                if(!confirmarSobre) return;
+            }
+            saldoPosterior = saldoPrevio - monto;
+
             const msgConfirmacion = enviarWA
-                ? `⚠️ CONFIRMACIÓN DE OPERACIÓN Y ENVÍO\n\n¿Estás seguro de hacer efectivo el ${etiquetaTipoOp} para [${cli.nombre}] por $${monto.toLocaleString('es-CO')} COP y enviarlo por WhatsApp?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`
-                : `⚠️ CONFIRMACIÓN DE REGISTRO\n\n¿Estás seguro de hacer efectivo el ${etiquetaTipoOp} para [${cli.nombre}] por $${monto.toLocaleString('es-CO')} COP en el sistema?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`;
+                ? `⚠️ CONFIRMACIÓN DE OPERACIÓN Y ENVÍO\n\n¿Estás seguro de hacer efectivo el RETIRO (Salida) para [${cli.nombre}] por $${monto.toLocaleString('es-CO')} COP y enviarlo por WhatsApp?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`
+                : `⚠️ CONFIRMACIÓN DE REGISTRO\n\n¿Estás seguro de hacer efectivo el RETIRO (Salida) para [${cli.nombre}] por $${monto.toLocaleString('es-CO')} COP en el sistema?\n\n• Saldo anterior: $${saldoPrevio.toLocaleString('es-CO')} COP\n• Nuevo saldo: $${saldoPosterior.toLocaleString('es-CO')} COP`;
 
             if(!confirm(msgConfirmacion)) return;
 
             procesandoOpNequiLock = true;
             try {
+                const hoyStr = new Date().toLocaleDateString('es-ES');
+                const ahoraHora = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
-            const hoyStr = new Date().toLocaleDateString('es-ES');
-            const ahoraHora = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                if(!cli.movimientos) cli.movimientos = [];
+                const movIdUnico = 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                cli.movimientos.push({
+                    id: movIdUnico,
+                    fecha: hoyStr,
+                    hora: ahoraHora,
+                    tipo: 'RETIRO',
+                    monto: monto,
+                    saldoPosterior: saldoPosterior,
+                    nota: nota
+                });
 
-            if(!cli.movimientos) cli.movimientos = [];
-            const movIdUnico = 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-            cli.movimientos.push({
-                id: movIdUnico,
-                fecha: hoyStr,
-                hora: ahoraHora,
-                tipo: tipo,
-                monto: monto,
-                saldoPosterior: saldoPosterior,
-                nota: nota
-            });
-
-            cli.saldo = saldoPosterior;
-            const guardadoNubeOk = await window.sincronizarNequiNube(false);
-            if (!guardadoNubeOk) {
-                alert("⚠️ ATENCIÓN: No se pudo confirmar el guardado en la nube de Firebase por conexión inestable. Verifica tu internet e intenta nuevamente para que no se pierda el movimiento.");
-                return;
-            }
-            const cliActualizado = localNequiClientesArr.find(c => c.id === cliId) || cli;
-            saldoPosterior = cliActualizado.saldo;
-            document.getElementById('modal-operacion-nequi').classList.add('hidden');
-            window.renderizarCajaNequiAdmin();
-
-            if(enviarWA) {
-                let msg = '';
-                if(tipo === 'INGRESO') {
-                    msg = `📥 *CAJA NEQUI — COMPROBANTE DE INGRESO*
-` +
-                          `👤 *Titular:* ${cli.nombre}
-` +
-                          `📅 *Fecha:* ${hoyStr} — ${ahoraHora}
-` +
-                          `➕ *Monto Ingresado:* +$${monto.toLocaleString('es-CO')} COP
-` +
-                          `📝 *Nota:* ${nota}
-` +
-                          `━━━━━━━━━━━━━━━━
-` +
-                          `💰 *TU SALDO TOTAL A FAVOR:* *$${saldoPosterior.toLocaleString('es-CO')} COP*
-` +
-                          `━━━━━━━━━━━━━━━━
-` +
-                          `✅ *Depósito registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
-                } else {
-                    msg = `📤 *CAJA NEQUI — COMPROBANTE DE RETIRO*
-` +
-                          `👤 *Titular:* ${cli.nombre}
-` +
-                          `📅 *Fecha:* ${hoyStr} — ${ahoraHora}
-` +
-                          `➖ *Monto Retirado:* -$${monto.toLocaleString('es-CO')} COP
-` +
-                          `📝 *Nota:* ${nota}
-` +
-                          `━━━━━━━━━━━━━━━━
-` +
-                          `💰 *TU SALDO RESTANTE A FAVOR:* *$${saldoPosterior.toLocaleString('es-CO')} COP*
-` +
-                          `━━━━━━━━━━━━━━━━
-` +
-                          `✅ *Retiro registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
+                cli.saldo = saldoPosterior;
+                const guardadoNubeOk = await window.sincronizarNequiNube(false);
+                if (!guardadoNubeOk) {
+                    alert("⚠️ ATENCIÓN: No se pudo confirmar el guardado en la nube de Firebase por conexión inestable. Verifica tu internet e intenta nuevamente para que no se pierda el movimiento.");
+                    return;
                 }
-                abrirWhatsAppPersonal(cli.telefono, msg);
-            } else {
-                alert(`💾 ${tipo === 'INGRESO' ? 'Ingreso' : 'Retiro'} de $${monto.toLocaleString('es-CO')} COP registrado en el sistema.`);
-            }
+                const cliActualizado = localNequiClientesArr.find(c => c.id === cliId) || cli;
+                saldoPosterior = cliActualizado.saldo;
+                document.getElementById('modal-operacion-nequi').classList.add('hidden');
+                window.renderizarCajaNequiAdmin();
+
+                if(enviarWA) {
+                    const msg = `📤 *CAJA NEQUI — COMPROBANTE DE RETIRO*\n` +
+                          `👤 *Titular:* ${cli.nombre}\n` +
+                          `📅 *Fecha:* ${hoyStr} — ${ahoraHora}\n` +
+                          `➖ *Monto Retirado:* -$${monto.toLocaleString('es-CO')} COP\n` +
+                          `📝 *Nota:* ${nota}\n` +
+                          `━━━━━━━━━━━━━━━━\n` +
+                          `💰 *TU SALDO RESTANTE A FAVOR:* *$${saldoPosterior.toLocaleString('es-CO')} COP*\n` +
+                          `━━━━━━━━━━━━━━━━\n` +
+                          `✅ *Retiro registrado y conciliado en sistema.*\n\n\n🏛️ *Sistema desarrollado por TUCOCEL C.A.*\n💻 *@publionlinemk* — Agencia de Publicidad de Tucocel C.A.`;
+                    abrirWhatsAppPersonal(cli.telefono, msg);
+                } else {
+                    alert(`💾 Retiro de $${monto.toLocaleString('es-CO')} COP registrado en el sistema.`);
+                }
             } finally {
                 procesandoOpNequiLock = false;
             }
@@ -8913,6 +9088,68 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             document.getElementById('cobro-in-bs').value = `${bsCalculado.toLocaleString('es-CO')} Bs`;
 
             document.getElementById('modal-cobro-multimoneda-cliente').classList.remove('hidden');
+        };
+
+        window.despacharAvisoDemoraCliente = function(tipoModulo, id) {
+            let c = null;
+            let moduloTitulo = '';
+            let servicioNombre = '';
+            let iconoMod = '⏳';
+
+            if (tipoModulo === 'STREAMING') {
+                c = localStreamingClientesArr.find(x => x.id === id);
+                if (!c) return;
+                moduloTitulo = 'STREAMING CORDERO MK';
+                servicioNombre = catalogoPlataformasEstructura[c.plataforma]?.nombre || c.plataforma;
+                iconoMod = '📺';
+            } else if (tipoModulo === 'PUBLITASA') {
+                c = localPubliTasaClientesArr.find(x => x.id === id);
+                if (!c) return;
+                moduloTitulo = 'PUBLI-TASA-MK PRO';
+                servicioNombre = `PubliTasaMK Pro (Licencia: ${c.tokenLicencia})`;
+                iconoMod = '📊';
+            } else if (tipoModulo === 'CALCULADORA') {
+                c = localCalculadoraClientesArr.find(x => x.id === id);
+                if (!c) return;
+                moduloTitulo = 'CALCULADORA MASTER';
+                servicioNombre = `PubliTasaMK Calculadora Master (Licencia: ${c.tokenLicencia})`;
+                iconoMod = '🧮';
+            }
+
+            if (!c) return;
+
+            const fAct = c.fechaActivacion || new Date().toLocaleDateString('es-ES');
+            const fVencExacta = calcularFechaRenovacionExacta(fAct, c.meses || 1);
+            const difDias = calcularDiferenciaDiasVencimiento(fAct, c.meses || 1);
+            let msg = '';
+
+            if (difDias < 0) {
+                const diasRetraso = Math.abs(difDias);
+                const txtRetraso = diasRetraso === 1 ? '1 día' : `${diasRetraso} días`;
+                msg = `⏳ *AVISO DE DEMORA EN PAGO — ${moduloTitulo}* ${iconoMod}\n\n` +
+                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
+                      `Le escribimos amablemente para informarle que su servicio de *${servicioNombre}* presenta *${txtRetraso} de retraso* desde su fecha de corte (*${fVencExacta}*). 📅\n\n` +
+                      `🙏 Con todo respeto, le agradecemos poder realizar el pago de su renovación *el día de hoy* para evitar el corte o suspensión automática del servicio y que pueda seguir disfrutándolo sin inconvenientes.\n\n` +
+                      `📸 Una vez realizado el pago, por favor compártanos su comprobante por este medio.\n\n` +
+                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+            } else if (difDias === 0) {
+                msg = `⏳ *AVISO DE PAGO PARA HOY — ${moduloTitulo}* ${iconoMod}\n\n` +
+                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
+                      `Le escribimos amablemente para recordarle que su servicio de *${servicioNombre}* tiene fecha de corte el día de *HOY (${fVencExacta})*. 📅\n\n` +
+                      `🙏 Con todo respeto, le agradecemos poder realizar el pago *el día de hoy* para evitar el corte o suspensión automática y mantener su servicio activo sin interrupciones.\n\n` +
+                      `📸 Una vez realizado, por favor compártanos su comprobante por este medio.\n\n` +
+                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+            } else {
+                const confirmarAdelantado = confirm(`ℹ️ La cuenta de ${c.cliente} aún tiene ${difDias} día(s) vigentes (corte el ${fVencExacta}).\n\n¿Deseas enviarle un recordatorio cortés de pago de todas formas?`);
+                if (!confirmarAdelantado) return;
+                msg = `⏳ *RECORDATORIO CORTÉS DE PAGO — ${moduloTitulo}* ${iconoMod}\n\n` +
+                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
+                      `Le escribimos amablemente para recordarle que su servicio de *${servicioNombre}* tiene fecha de corte el *${fVencExacta}*. 📅\n\n` +
+                      `🙏 Con todo respeto, le invitamos a gestionar su pago a tiempo para evitar cualquier interrupción o corte del servicio.\n\n` +
+                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+            }
+
+            abrirWhatsAppPersonal(c.telefono, msg);
         };
 
         window.confirmarYEnviarCobroWhatsApp = function() {
