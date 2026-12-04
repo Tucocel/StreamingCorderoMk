@@ -3605,15 +3605,49 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 await sincronizarBinanceDesdeFirebase();
             }
 
-            // 4. BITCOIN GLOBAL SPOT EN VIVO (24/7)
+            // 4. BITCOIN GLOBAL SPOT EN VIVO (24/7) — CASCADA MULTI-FUENTE SIN BLOQUEOS
             let btcPrecio = null;
-            try {
-                const rBtc = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT&_t=${timeAntiCache}`, { cache: 'no-store' });
-                if (rBtc.ok) {
-                    const dBtc = await rBtc.json();
-                    if (dBtc && dBtc.price) btcPrecio = parseFloat(dBtc.price);
+            let btcFuenteLabel = 'Mercado Global';
+            const fuentesBtc = [
+                {
+                    nombre: 'Coinbase Global',
+                    url: 'https://api.coinbase.com/v2/prices/BTC-USD/spot',
+                    extraer: (d) => d && d.data && d.data.amount ? parseFloat(d.data.amount) : null
+                },
+                {
+                    nombre: 'Binance Global',
+                    url: 'https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT',
+                    extraer: (d) => d && d.price ? parseFloat(d.price) : null
+                },
+                {
+                    nombre: 'CoinGecko Global',
+                    url: 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd',
+                    extraer: (d) => d && d.bitcoin && d.bitcoin.usd ? parseFloat(d.bitcoin.usd) : null
+                },
+                {
+                    nombre: 'Kraken Global',
+                    url: 'https://api.kraken.com/0/public/Ticker?pair=XBTUSD',
+                    extraer: (d) => d && d.result && d.result.XXBTZUSD && d.result.XXBTZUSD.c ? parseFloat(d.result.XXBTZUSD.c[0]) : null
                 }
-            } catch(e) {}
+            ];
+
+            for (const fuente of fuentesBtc) {
+                try {
+                    const ctrlBtc = new AbortController();
+                    const timerBtc = setTimeout(() => ctrlBtc.abort(), 3500);
+                    const rBtc = await fetch(fuente.url, { cache: 'no-store', signal: ctrlBtc.signal });
+                    clearTimeout(timerBtc);
+                    if (rBtc.ok) {
+                        const dBtc = await rBtc.json();
+                        const valExtraido = fuente.extraer(dBtc);
+                        if (valExtraido && !isNaN(valExtraido) && valExtraido > 0) {
+                            btcPrecio = valExtraido;
+                            btcFuenteLabel = fuente.nombre;
+                            break;
+                        }
+                    }
+                } catch(e) {}
+            }
 
             if (btcPrecio) {
                 const prevBtc = histTasas.btcUsd || btcPrecio;
@@ -3628,9 +3662,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
                 if (elValBtc) elValBtc.innerText = txtBtc;
                 if (elTrendBtc) elTrendBtc.innerHTML = htmlTrendBtc;
-                if (elTimeBtc) elTimeBtc.innerHTML = `🌐 Binance Global &bull; <span class="text-emerald-400 font-black">${ahoraHoraExacta}</span>`;
-
-
+                if (elTimeBtc) elTimeBtc.innerHTML = `🌐 ${btcFuenteLabel} &bull; <span class="text-emerald-400 font-black">${ahoraHoraExacta}</span>`;
             }
 
             // 5. CASAS DE CAMBIO CÚCUTA / FRONTERA (LEE LO FIJADO DESDE LA CONSOLA)
