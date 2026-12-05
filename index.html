@@ -760,6 +760,27 @@
             </div>
 
             <div id="wrapper-indicadores-pantalla" class="space-y-4 hidden w-full">
+                <!-- MÓDULO DE ACTIVIDAD BANCARIA VENEZUELA (SUDEBAN) -->
+                <div id="pt-card-actividad-bancaria" class="bg-gradient-to-r from-[#081833] via-[#0b2147] to-[#081833] border-2 border-sky-500/50 rounded-2xl p-3.5 sm:p-4 shadow-lg relative overflow-hidden w-full transition-all">
+                    <div id="pt-bar-actividad-bancaria" class="absolute inset-y-0 left-0 w-1.5 bg-sky-400"></div>
+                    <div class="pl-2 space-y-1.5">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span id="pt-lbl-bancario-titulo" class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-building-columns text-sky-400"></i> ACTIVIDAD BANCARIA VENEZUELA (SUDEBAN)
+                            </span>
+                            <button type="button" onclick="window.abrirModalCalendarioBancario()" class="bg-amber-500 hover:bg-amber-400 text-neutral-950 font-black text-[9.5px] sm:text-[10px] px-3 py-1.5 rounded-xl uppercase tracking-wider shadow-md flex items-center gap-1.5 transition-all btn-interactive">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <span id="pt-btn-ver-calendario-lbl">Ver Calendario 2026</span>
+                            </button>
+                        </div>
+                        <div id="pt-bancario-contenido-dinamico" class="space-y-0.5">
+                            <span class="text-[10px] text-slate-400 block font-medium">Próximo feriado bancario:</span>
+                            <p id="pt-bancario-proximo-txt" class="text-xs sm:text-sm font-black text-white">Calculando calendario bancario...</p>
+                            <span id="pt-bancario-estado-hoy-txt" class="text-[10px] text-emerald-400 font-bold block">✓ Hoy es día hábil bancario normal (Tasa BCV activa)</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 w-full">
                     
                     <div class="bg-neutral-950 border border-neutral-800 p-3.5 sm:p-4 rounded-2xl space-y-2">
@@ -2308,6 +2329,46 @@
         </div>
     </div>
 
+    <!-- MODAL CALENDARIO ANUAL DE FERIADOS BANCARIOS VENEZUELA (SUDEBAN) -->
+    <div id="modal-calendario-bancario-ve" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[12100] p-3 sm:p-4 hidden flex items-center justify-center overflow-y-auto">
+        <div class="bg-neutral-900 border-2 border-amber-500/70 w-full max-w-lg rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl my-auto max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-center border-b border-neutral-800 pb-2.5">
+                <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-amber-400"></i> Calendario Bancario Venezuela
+                </h3>
+                <button type="button" onclick="document.getElementById('modal-calendario-bancario-ve').classList.add('hidden')" class="text-slate-400 hover:text-white bg-neutral-950 border border-neutral-800 w-7 h-7 rounded-xl flex items-center justify-center btn-interactive">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <!-- SELECTOR DE AÑO AUTOMÁTICO -->
+            <div class="bg-neutral-950 border border-neutral-800 p-2.5 rounded-2xl flex justify-between items-center gap-2">
+                <span class="text-[10px] sm:text-xs font-bold text-slate-300">Año Calendario SUDEBAN:</span>
+                <div id="cal-bancario-anios-btns" class="flex items-center gap-1.5 font-mono"></div>
+            </div>
+
+            <!-- LEYENDA DE TIPOS DE FERIADO -->
+            <div class="grid grid-cols-2 gap-2 text-center text-[9.5px] font-black uppercase tracking-wider">
+                <div class="bg-[#081833] border border-sky-500/50 text-sky-300 py-1.5 px-2 rounded-xl">
+                    ● Lunes Bancario (SUDEBAN)
+                </div>
+                <div class="bg-amber-950/40 border border-amber-500/50 text-amber-300 py-1.5 px-2 rounded-xl">
+                    ● Feriado Nacional
+                </div>
+            </div>
+
+            <!-- LISTA SCROLLABLE DE FERIADOS DEL AÑO -->
+            <div id="cal-bancario-lista-items" class="space-y-2 overflow-y-auto pr-1 no-scrollbar flex-1 max-h-[54vh]"></div>
+
+            <!-- NOTA INFORMATIVA DE BANCA ELECTRÓNICA -->
+            <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-2.5 text-center">
+                <p class="text-[10px] sm:text-[11px] font-bold text-emerald-300">
+                    📲 Pago Móvil y transferencias electrónicas operan 24/7 todo el año
+                </p>
+            </div>
+        </div>
+    </div>
+
 <footer id="footer-general-streaming" class="footer-glow border-t border-neutral-900/80 mt-12 py-5 px-3 text-center space-y-3 relative z-40 w-full">
         <div class="max-w-4xl mx-auto flex flex-wrap justify-center items-center gap-4 sm:gap-8 glow-white">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="h-4 w-auto object-contain">
@@ -3712,6 +3773,259 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             document.getElementById('modal-selector-tipo-estado').classList.remove('hidden');
         };
 
+        // ==================== MOTOR CALENDARIO BANCARIO VENEZUELA (SUDEBAN + FERIADOS NACIONALES) ====================
+        function calcularPascuaGregoriana(anio) {
+            const a = anio % 19;
+            const b = Math.floor(anio / 100);
+            const c = anio % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const mes = Math.floor((h + l - 7 * m + 114) / 31); // 3=Marzo, 4=Abril
+            const dia = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(anio, mes - 1, dia);
+        }
+
+        function sumarDiasFecha(fechaBase, dias) {
+            const d = new Date(fechaBase.getFullYear(), fechaBase.getMonth(), fechaBase.getDate());
+            d.setDate(d.getDate() + dias);
+            return d;
+        }
+
+        // Regla SUDEBAN: si feriado religioso cae Martes(2), Miércoles(3), Jueves(4) o Viernes(5), se traslada al Lunes siguiente
+        function aplicarTrasladoLunesBancario(fechaObj) {
+            const dow = fechaObj.getDay();
+            if (dow >= 2 && dow <= 5) {
+                const diasHastaLunes = 8 - dow;
+                return { fecha: sumarDiasFecha(fechaObj, diasHastaLunes), trasladado: true };
+            }
+            return { fecha: new Date(fechaObj.getFullYear(), fechaObj.getMonth(), fechaObj.getDate()), trasladado: false };
+        }
+
+        function formatearFechaBancariaES(fechaObj) {
+            const diasFull = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const diasCorto = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const mesesFull = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const mesesCorto = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
+            const dSem = diasFull[fechaObj.getDay()];
+            const dCorto = diasCorto[fechaObj.getDay()];
+            const diaNum = fechaObj.getDate();
+            const diaPad = String(diaNum).padStart(2, '0');
+            const mFull = mesesFull[fechaObj.getMonth()];
+            const mCorto = mesesCorto[fechaObj.getMonth()];
+
+            return {
+                larga: `${dSem} ${diaNum} de ${mFull}`,
+                cortaModal: `${dCorto} ${diaPad} ${mFull.slice(0, 3)}`,
+                cortaFlyer: `${dSem.toUpperCase()} ${diaNum} ${mCorto}`
+            };
+        }
+
+        window.obtenerFeriadosBancariosAnio = function(anio) {
+            const pascua = calcularPascuaGregoriana(anio);
+            const lista = [];
+
+            const agregarFeriado = (fechaObj, motivo, tipo) => {
+                const fmt = formatearFechaBancariaES(fechaObj);
+                lista.push({
+                    fecha: new Date(fechaObj.getFullYear(), fechaObj.getMonth(), fechaObj.getDate()),
+                    ts: new Date(fechaObj.getFullYear(), fechaObj.getMonth(), fechaObj.getDate()).getTime(),
+                    motivo,
+                    tipo, // 'NACIONAL' | 'LUNES_BANCARIO'
+                    diaFechaLarga: fmt.larga,
+                    diaFechaModal: fmt.cortaModal,
+                    diaFechaFlyer: fmt.cortaFlyer
+                });
+            };
+
+            // 1. Feriados Nacionales Fijos (sin actividad en taquilla bancaria)
+            agregarFeriado(new Date(anio, 0, 1), 'Año Nuevo', 'NACIONAL');
+            agregarFeriado(new Date(anio, 3, 19), 'Declaración de la Independencia', 'NACIONAL');
+            agregarFeriado(new Date(anio, 4, 1), 'Día del Trabajador', 'NACIONAL');
+            agregarFeriado(new Date(anio, 5, 24), 'Batalla de Carabobo', 'NACIONAL');
+            agregarFeriado(new Date(anio, 6, 5), 'Día de la Independencia', 'NACIONAL');
+            agregarFeriado(new Date(anio, 6, 24), 'Natalicio del Libertador', 'NACIONAL');
+            agregarFeriado(new Date(anio, 9, 12), 'Día de la Resistencia Indígena', 'NACIONAL');
+            agregarFeriado(new Date(anio, 11, 24), 'Víspera de Navidad (Sin taquilla)', 'NACIONAL');
+            agregarFeriado(new Date(anio, 11, 25), 'Natividad de Nuestro Señor', 'NACIONAL');
+            agregarFeriado(new Date(anio, 11, 31), 'Fin de Año (Sin taquilla bancaria)', 'NACIONAL');
+
+            // 2. Feriados Nacionales Móviles (Carnaval y Semana Santa)
+            agregarFeriado(sumarDiasFecha(pascua, -48), 'Lunes de Carnaval', 'NACIONAL');
+            agregarFeriado(sumarDiasFecha(pascua, -47), 'Martes de Carnaval', 'NACIONAL');
+            agregarFeriado(sumarDiasFecha(pascua, -3), 'Jueves Santo', 'NACIONAL');
+            agregarFeriado(sumarDiasFecha(pascua, -2), 'Viernes Santo', 'NACIONAL');
+
+            // 3. Feriados Religiosos SUDEBAN (con regla de traslado a Lunes Bancario)
+            const religiosos = [
+                { fecha: new Date(anio, 0, 6), motivo: 'Día de Reyes' },
+                { fecha: new Date(anio, 0, 14), motivo: 'Día de la Divina Pastora' },
+                { fecha: new Date(anio, 2, 19), motivo: 'Día de San José' },
+                { fecha: sumarDiasFecha(pascua, 39), motivo: 'Ascensión del Señor' },
+                { fecha: sumarDiasFecha(pascua, 60), motivo: 'Corpus Christi' },
+                { fecha: sumarDiasFecha(pascua, 68), motivo: 'Sagrado Corazón de Jesús' },
+                { fecha: new Date(anio, 5, 29), motivo: 'San Pedro y San Pablo' },
+                { fecha: new Date(anio, 7, 15), motivo: 'Asunción de Nuestra Señora' },
+                { fecha: new Date(anio, 8, 11), motivo: 'Virgen de Coromoto' },
+                { fecha: new Date(anio, 10, 1), motivo: 'Día de Todos los Santos' },
+                { fecha: new Date(anio, 10, 18), motivo: 'Virgen de Chiquinquirá' },
+                { fecha: new Date(anio, 11, 8), motivo: 'Día de la Inmaculada Concepción' }
+            ];
+
+            religiosos.forEach(item => {
+                const res = aplicarTrasladoLunesBancario(item.fecha);
+                const tipoEtiqueta = res.fecha.getDay() === 1 ? 'LUNES_BANCARIO' : 'NACIONAL';
+                agregarFeriado(res.fecha, item.motivo, tipoEtiqueta);
+            });
+
+            // Ordenar cronológicamente y deduplicar si coincidieran dos fechas
+            lista.sort((a, b) => a.ts - b.ts);
+            const unicos = [];
+            const vistos = new Set();
+            lista.forEach(f => {
+                if (!vistos.has(f.ts)) {
+                    vistos.add(f.ts);
+                    unicos.push(f);
+                }
+            });
+            return unicos;
+        };
+
+        window.obtenerEstadoBancarioVenezuela = function(fechaRef = new Date()) {
+            const hoy0 = new Date(fechaRef.getFullYear(), fechaRef.getMonth(), fechaRef.getDate());
+            const hoyTs = hoy0.getTime();
+            const anioAct = hoy0.getFullYear();
+
+            const feriadosActual = window.obtenerFeriadosBancariosAnio(anioAct);
+            const feriadosSiguiente = window.obtenerFeriadosBancariosAnio(anioAct + 1);
+            const todos = [...feriadosActual, ...feriadosSiguiente];
+
+            const feriadoHoy = todos.find(f => f.ts === hoyTs) || null;
+            const proximoFeriado = todos.find(f => f.ts > hoyTs) || feriadosSiguiente[0];
+
+            return {
+                esFeriadoHoy: Boolean(feriadoHoy),
+                feriadoHoy,
+                proximoFeriado,
+                anioActual: anioAct
+            };
+        };
+
+        window.actualizarTarjetaBancariaPubliTasaPro = function() {
+            const estado = window.obtenerEstadoBancarioVenezuela(new Date());
+            const card = document.getElementById('pt-card-actividad-bancaria');
+            const bar = document.getElementById('pt-bar-actividad-bancaria');
+            const tit = document.getElementById('pt-lbl-bancario-titulo');
+            const btnLbl = document.getElementById('pt-btn-ver-calendario-lbl');
+            const cont = document.getElementById('pt-bancario-contenido-dinamico');
+
+            if (btnLbl) btnLbl.innerText = `Ver Calendario ${estado.anioActual}`;
+            if (!card || !cont) return;
+
+            if (estado.esFeriadoHoy && estado.feriadoHoy) {
+                card.className = "bg-gradient-to-r from-[#2e1d05] via-[#3b2507] to-[#2e1d05] border-2 border-amber-400 rounded-2xl p-3.5 sm:p-4 shadow-lg relative overflow-hidden w-full transition-all";
+                if (bar) bar.className = "absolute inset-y-0 left-0 w-1.5 bg-amber-400";
+                if (tit) {
+                    tit.className = "text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5";
+                    tit.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 animate-pulse"></i> HOY ES FERIADO BANCARIO (SUDEBAN)`;
+                }
+                cont.innerHTML = `
+                    <p class="text-xs sm:text-sm font-black text-amber-200">${estado.feriadoHoy.motivo} • Tasa BCV vigente hasta el próximo día hábil</p>
+                    <span class="text-[10px] text-slate-300 font-medium block">Próximo feriado: <strong class="text-white">${estado.proximoFeriado.diaFechaLarga}</strong> (${estado.proximoFeriado.motivo})</span>
+                `;
+            } else {
+                card.className = "bg-gradient-to-r from-[#081833] via-[#0b2147] to-[#081833] border-2 border-sky-500/50 rounded-2xl p-3.5 sm:p-4 shadow-lg relative overflow-hidden w-full transition-all";
+                if (bar) bar.className = "absolute inset-y-0 left-0 w-1.5 bg-sky-400";
+                if (tit) {
+                    tit.className = "text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5";
+                    tit.innerHTML = `<i class="fa-solid fa-building-columns text-sky-400"></i> ACTIVIDAD BANCARIA VENEZUELA (SUDEBAN)`;
+                }
+                cont.innerHTML = `
+                    <span class="text-[10px] text-slate-400 block font-medium">Próximo feriado bancario:</span>
+                    <p class="text-xs sm:text-sm font-black text-white">${estado.proximoFeriado.diaFechaLarga} • ${estado.proximoFeriado.motivo}</p>
+                    <span class="text-[10px] text-emerald-400 font-bold block">✓ Hoy es día hábil bancario normal (Tasa BCV activa)</span>
+                `;
+            }
+        };
+
+        let calBancarioAnioSeleccionado = new Date().getFullYear();
+        window.abrirModalCalendarioBancario = function(anioForzado = null) {
+            const anioBase = new Date().getFullYear();
+            calBancarioAnioSeleccionado = anioForzado || anioBase;
+            window.renderizarCalendarioBancarioAnual(calBancarioAnioSeleccionado);
+            const modal = document.getElementById('modal-calendario-bancario-ve');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.renderizarCalendarioBancarioAnual = function(anio) {
+            calBancarioAnioSeleccionado = anio;
+            const anioBase = new Date().getFullYear();
+            const aniosDisponibles = [anioBase, anioBase + 1, anioBase + 2];
+
+            const boxBtns = document.getElementById('cal-bancario-anios-btns');
+            if (boxBtns) {
+                boxBtns.innerHTML = aniosDisponibles.map(y => {
+                    const activo = y === anio;
+                    return `<button type="button" onclick="window.renderizarCalendarioBancarioAnual(${y})" class="${activo ? 'bg-amber-500 text-neutral-950 font-black shadow-md' : 'bg-neutral-900 text-slate-400 border border-neutral-800 hover:text-white font-bold'} px-2.5 py-1 rounded-xl text-xs transition-all btn-interactive">${y}</button>`;
+                }).join('');
+            }
+
+            const boxLista = document.getElementById('cal-bancario-lista-items');
+            if (!boxLista) return;
+
+            const hoy0 = new Date();
+            hoy0.setHours(0, 0, 0, 0);
+            const hoyTs = hoy0.getTime();
+
+            const feriados = window.obtenerFeriadosBancariosAnio(anio);
+            const proximoGlobal = window.obtenerEstadoBancarioVenezuela(new Date()).proximoFeriado;
+
+            boxLista.innerHTML = feriados.map(f => {
+                const esHoy = f.ts === hoyTs;
+                const esProximo = !esHoy && proximoGlobal && f.ts === proximoGlobal.ts;
+                const esPasado = f.ts < hoyTs;
+                const esLunesBancario = f.tipo === 'LUNES_BANCARIO';
+
+                let cardCls = 'bg-neutral-950/90 border border-neutral-800';
+                let fechaCls = esLunesBancario ? 'text-sky-300' : 'text-amber-400';
+                let motivoCls = 'text-slate-200 font-bold';
+                let badgeRight = `<span class="${esLunesBancario ? 'text-sky-400' : 'text-amber-400'} text-[8.5px] font-black uppercase tracking-wider shrink-0">${esLunesBancario ? 'LUNES BANCARIO' : 'FERIADO NACIONAL'}</span>`;
+
+                if (esHoy) {
+                    cardCls = 'bg-amber-950/50 border-2 border-amber-400 shadow-lg';
+                    fechaCls = 'text-amber-300';
+                    motivoCls = 'text-white font-black';
+                    badgeRight = `<span class="bg-amber-400 text-neutral-950 font-black text-[9px] px-2.5 py-1 rounded-xl uppercase shrink-0">HOY • FERIADO</span>`;
+                } else if (esProximo) {
+                    cardCls = 'bg-[#0c254e] border-2 border-sky-400 shadow-lg';
+                    fechaCls = 'text-sky-300';
+                    motivoCls = 'text-white font-black';
+                    badgeRight = `<span class="bg-sky-400 text-neutral-950 font-black text-[9px] px-2.5 py-1 rounded-xl uppercase shrink-0">PRÓXIMO →</span>`;
+                } else if (esPasado) {
+                    cardCls = 'bg-neutral-950/40 border border-neutral-900 opacity-65';
+                    fechaCls = 'text-slate-500';
+                    motivoCls = 'text-slate-500 font-medium';
+                    badgeRight = `<span class="text-slate-500 text-[9px] font-bold shrink-0">✓ Cumplido</span>`;
+                }
+
+                return `
+                    <div class="${cardCls} rounded-2xl p-3 flex justify-between items-center gap-2 transition-all">
+                        <div class="min-w-0 flex-1">
+                            <span class="${fechaCls} text-[11px] font-mono font-black block">${f.diaFechaModal}</span>
+                            <span class="${motivoCls} text-xs block truncate">${f.motivo}</span>
+                        </div>
+                        ${badgeRight}
+                    </div>`;
+            }).join('');
+        };
+
         window.generarYCompartirImagenEstadoWhatsApp = async function(modo = 'CIERRE') {
             if (document.fonts && document.fonts.ready) {
                 try { await document.fonts.ready; } catch (e) {}
@@ -3726,6 +4040,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 ? `APERTURA • ${nombreDia} ${fechaStr}`
                 : `CIERRE OFICIAL • ${nombreDia} ${fechaStr}`;
 
+            const estadoBancario = window.obtenerEstadoBancarioVenezuela(ahora);
             const hist = JSON.parse(localStorage.getItem('tcl_hist_tasas')) || {};
 
             // Función ultra robusta para extraer solo el número limpio del DOM
@@ -3734,7 +4049,6 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 if(!el) return fallbackVal;
                 let txt = el.innerText.trim();
                 if(txt.includes('Cargando')) return fallbackVal;
-                // Si el texto de la app tiene un igual '=' al principio, se lo quitamos para la imagen
                 txt = txt.replace(/^=\s*/, '');
                 return txt;
             };
@@ -3750,14 +4064,13 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                     : { sym: '▼', color: '#34d399' };
             };
 
-            // Función para leer el símbolo EXACTO que tiene la app en ese momento
             const leerSimboloApp = (domId) => {
                 const el = document.getElementById(domId);
                 if(!el) return { sym: '=', color: '#94a3b8' };
                 const txt = el.innerText.trim();
-                if(txt.includes('▲') || txt.includes('🔺')) return { sym: '▲', color: '#f87171' }; // Sube (Rojo)
-                if(txt.includes('▼') || txt.includes('🔻')) return { sym: '▼', color: '#34d399' }; // Baja (Verde)
-                return { sym: '=', color: '#94a3b8' }; // Se mantiene igual
+                if(txt.includes('▲') || txt.includes('🔺')) return { sym: '▲', color: '#f87171' };
+                if(txt.includes('▼') || txt.includes('🔻')) return { sym: '▼', color: '#34d399' };
+                return { sym: '=', color: '#94a3b8' };
             };
 
             const valBcvUsd = extraerNumeroLimpio('val-bcv-usd', hist.bcvUsd ? `${parseFloat(hist.bcvUsd).toFixed(2)} Bs` : '0.00 Bs');
@@ -3771,10 +4084,9 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             if (!valVentaF.includes('COP')) valVentaF += ' COP';
 
             let valUsdt = extraerNumeroLimpio('val-usdt-rango', hist.usdtCompra ? `${Math.round(hist.usdtCompra)} / ${Math.round(hist.usdtVenta || (hist.usdtCompra + 12))} Bs` : '800 / 812 Bs');
-            valUsdt = valUsdt.replace(/Bs\.$/, 'Bs'); // Quitar punto final si lo tiene
+            valUsdt = valUsdt.replace(/Bs\.$/, 'Bs');
             const valBtc = extraerNumeroLimpio('val-btc-usd', hist.btcUsd ? `$${Math.round(hist.btcUsd).toLocaleString('en-US')} USD` : '$80,000 USD');
 
-            // Leer símbolos de tendencia reales de la APP
             const trBcvUsd = leerSimboloApp('trend-bcv-usd');
             const trBcvEur = leerSimboloApp('trend-bcv-eur');
             const trTrmCop = leerSimboloApp('trend-trm-cop');
@@ -3812,7 +4124,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 }
             };
 
-            // 1. Fondo azul ejecutivo luminoso con iluminación radial ambiental
+            // 1. Fondo azul ejecutivo luminoso
             ctx.fillStyle = '#081021';
             ctx.fillRect(0, 0, W, H);
 
@@ -3841,16 +4153,15 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.fill();
             ctx.stroke();
 
-            // 3. Cabecera Azul Zafiro con degradado metálico y brillo dorado
-            const headerGrad = ctx.createLinearGradient(20, 18, 700, 224);
+            // 3. Cabecera Azul Zafiro
+            const headerGrad = ctx.createLinearGradient(20, 18, 700, 214);
             headerGrad.addColorStop(0, '#0f2854');
             headerGrad.addColorStop(0.5, '#163873');
             headerGrad.addColorStop(1, '#0c1f42');
             ctx.fillStyle = headerGrad;
-            drawRoundRect(22, 20, 676, 204, [22, 22, 0, 0]);
+            drawRoundRect(22, 20, 676, 194, [22, 22, 0, 0]);
             ctx.fill();
 
-            // Filete de luz superior
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
@@ -3858,29 +4169,26 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.lineTo(678, 21);
             ctx.stroke();
 
-            // Línea divisoria dorada brillante bajo cabecera
-            const goldLineGrad = ctx.createLinearGradient(22, 224, 698, 224);
+            const goldLineGrad = ctx.createLinearGradient(22, 214, 698, 214);
             goldLineGrad.addColorStop(0, '#b45309');
             goldLineGrad.addColorStop(0.5, '#fde047');
             goldLineGrad.addColorStop(1, '#b45309');
             ctx.strokeStyle = goldLineGrad;
             ctx.lineWidth = 3.5;
             ctx.beginPath();
-            ctx.moveTo(22, 224);
-            ctx.lineTo(698, 224);
+            ctx.moveTo(22, 214);
+            ctx.lineTo(698, 214);
             ctx.stroke();
 
-            // Subtítulo superior
             ctx.fillStyle = '#93c5fd';
-            ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 15px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('REPORTE FINANCIERO • TIEMPO REAL', 360, 56);
+            ctx.fillText('REPORTE FINANCIERO • TIEMPO REAL', 360, 52);
 
-            // Logo MK oro metálico 3D + Título grande medido con measureText
-            const boxW = 50;
-            const boxH = 50;
+            const boxW = 48;
+            const boxH = 48;
             const gapLogo = 14;
-            ctx.font = '900 36px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 35px "Plus Jakarta Sans", Arial, sans-serif';
             const txtPart1 = 'PUBLI-TASA-MK';
             const txtPart2 = 'PRO';
             const gapWords = 11;
@@ -3889,7 +4197,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             const totalHeaderW = boxW + gapLogo + wPart1 + gapWords + wPart2;
             const startHeaderX = (W - totalHeaderW) / 2;
 
-            const goldBadgeGrad = ctx.createLinearGradient(startHeaderX, 76, startHeaderX + boxW, 76 + boxH);
+            const goldBadgeGrad = ctx.createLinearGradient(startHeaderX, 72, startHeaderX + boxW, 72 + boxH);
             goldBadgeGrad.addColorStop(0, '#fef08a');
             goldBadgeGrad.addColorStop(0.5, '#eab308');
             goldBadgeGrad.addColorStop(1, '#ca8a04');
@@ -3898,29 +4206,28 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
             ctx.shadowBlur = 14;
             ctx.fillStyle = goldBadgeGrad;
-            drawRoundRect(startHeaderX, 76, boxW, boxH, 11);
+            drawRoundRect(startHeaderX, 72, boxW, boxH, 11);
             ctx.fill();
             ctx.restore();
 
             ctx.fillStyle = '#09111e';
             ctx.font = '900 22px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('MK', startHeaderX + boxW / 2, 109);
+            ctx.fillText('MK', startHeaderX + boxW / 2, 104);
 
-            ctx.font = '900 36px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 35px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'left';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText(txtPart1, startHeaderX + boxW + gapLogo, 114);
+            ctx.fillText(txtPart1, startHeaderX + boxW + gapLogo, 109);
 
             ctx.save();
             ctx.shadowColor = 'rgba(250, 204, 21, 0.5)';
             ctx.shadowBlur = 12;
             ctx.fillStyle = '#facc15';
-            ctx.fillText(txtPart2, startHeaderX + boxW + gapLogo + wPart1 + gapWords, 114);
+            ctx.fillText(txtPart2, startHeaderX + boxW + gapLogo + wPart1 + gapWords, 109);
             ctx.restore();
 
-            // Píldora de jornada (Apertura / Cierre)
-            ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 15.5px "Plus Jakarta Sans", Arial, sans-serif';
             const wJornada = ctx.measureText(jornadaTxt).width;
             const pillW = Math.min(636, Math.max(460, wJornada + 68));
             const pillX = (W - pillW) / 2;
@@ -3928,7 +4235,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.fillStyle = 'rgba(6, 14, 30, 0.92)';
             ctx.strokeStyle = '#eab308';
             ctx.lineWidth = 1.8;
-            drawRoundRect(pillX, 150, pillW, 44, 12);
+            drawRoundRect(pillX, 142, pillW, 42, 12);
             ctx.fill();
             ctx.stroke();
 
@@ -3937,13 +4244,62 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.shadowBlur = 10;
             ctx.fillStyle = '#22c55e';
             ctx.beginPath();
-            ctx.arc(pillX + 26, 172, 6, 0, 2 * Math.PI);
+            ctx.arc(pillX + 26, 163, 6, 0, 2 * Math.PI);
             ctx.fill();
             ctx.restore();
 
             ctx.fillStyle = '#fef08a';
             ctx.textAlign = 'center';
-            ctx.fillText(jornadaTxt, pillX + pillW / 2 + 8, 178);
+            ctx.fillText(jornadaTxt, pillX + pillW / 2 + 8, 169);
+
+            // FRANJA DE ACTIVIDAD BANCARIA VENEZUELA (SUDEBAN) EN EL FLYER (y=228 a y=276)
+            if (estadoBancario.esFeriadoHoy && estadoBancario.feriadoHoy) {
+                ctx.fillStyle = '#3b2606';
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 2;
+                drawRoundRect(42, 228, 636, 48, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#facc15';
+                drawRoundRect(42, 228, 7, 48, [14, 0, 0, 14]);
+                ctx.fill();
+
+                ctx.fillStyle = '#fde047';
+                ctx.font = '900 15px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('HOY ES FERIADO BANCARIO • TASA BCV VIGENTE', 364, 258);
+            } else {
+                ctx.fillStyle = '#0b1f42';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                drawRoundRect(42, 228, 636, 48, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#38bdf8';
+                drawRoundRect(42, 228, 7, 48, [14, 0, 0, 14]);
+                ctx.fill();
+
+                const lblPref = 'PRÓXIMO FERIADO BANCARIO:';
+                const valFeriado = `${estadoBancario.proximoFeriado.diaFechaFlyer} • ${estadoBancario.proximoFeriado.motivo.toUpperCase()}`;
+
+                ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#93c5fd';
+                ctx.fillText(lblPref, 64, 257);
+                const wPref = ctx.measureText(lblPref).width;
+
+                let fontSizeFer = 13.5;
+                ctx.font = `900 ${fontSizeFer}px "Plus Jakarta Sans", Arial, sans-serif`;
+                const maxValW = 664 - (64 + wPref + 10);
+                while (ctx.measureText(valFeriado).width > maxValW && fontSizeFer > 10.5) {
+                    fontSizeFer -= 0.5;
+                    ctx.font = `900 ${fontSizeFer}px "Plus Jakarta Sans", Arial, sans-serif`;
+                }
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(valFeriado, 64 + wPref + 10, 257);
+            }
 
             // Helper para tarjetas estilo cristal oscuro con números grandes
             const dibujarTarjetaCristal = (x, y, w, h, accentColor, glowColor, titulo, items) => {
@@ -3957,7 +4313,6 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 ctx.fill();
                 ctx.stroke();
 
-                // Reflejo superior de cristal
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
@@ -3965,7 +4320,6 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 ctx.lineTo(x + w - 14, y + 1.5);
                 ctx.stroke();
 
-                // Barra lateral con neón suave
                 ctx.save();
                 ctx.shadowColor = glowColor;
                 ctx.shadowBlur = 12;
@@ -3974,24 +4328,22 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 ctx.fill();
                 ctx.restore();
 
-                // Título tarjeta (TEXTO LIMPIO SIN EMOJIS)
                 ctx.fillStyle = '#ffffff';
-                ctx.font = '900 19px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(titulo, x + 22, y + 36);
+                ctx.fillText(titulo, x + 22, y + 34);
 
-                // Línea divisoria
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
-                ctx.moveTo(x + 20, y + 50);
-                ctx.lineTo(x + w - 20, y + 50);
+                ctx.moveTo(x + 20, y + 48);
+                ctx.lineTo(x + w - 20, y + 48);
                 ctx.stroke();
 
-                let curY = y + 80;
+                let curY = y + 74;
                 items.forEach(item => {
                     ctx.fillStyle = '#94a3b8';
-                    ctx.font = '800 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+                    ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
                     ctx.textAlign = 'left';
                     ctx.fillText(item.label, x + 22, curY);
 
@@ -4000,115 +4352,115 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                     ctx.shadowBlur = item.glow ? 10 : 0;
                     ctx.fillStyle = item.color;
                     ctx.font = `900 ${item.size}px "Plus Jakarta Sans", Arial, sans-serif`;
-                    ctx.fillText(item.val, x + 22, curY + 36);
+                    ctx.fillText(item.val, x + 22, curY + 33);
                     const valW = ctx.measureText(item.val).width;
                     ctx.restore();
 
                     if(item.trend && item.trend.sym !== '') {
                         ctx.fillStyle = item.trend.color;
-                        ctx.font = '900 19px "Plus Jakarta Sans", Arial, sans-serif';
-                        ctx.fillText(item.trend.sym, x + 22 + valW + 8, curY + 34);
+                        ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
+                        ctx.fillText(item.trend.sym, x + 22 + valW + 8, curY + 31);
                     }
 
-                    curY += 82;
+                    curY += 76;
                 });
             };
 
-            // FILA 1: OFICIAL BCV (Izquierda) y OFICIAL SFC (Derecha) — TEXTOS LIMPIOS
-            dibujarTarjetaCristal(42, 246, 310, 245, '#facc15', 'rgba(250, 204, 21, 0.5)', '🇻🇪 OFICIAL BCV', [
-                { label: 'DÓLAR BCV', val: valBcvUsd, color: '#fde047', glow: 'rgba(250, 204, 21, 0.35)', size: 30, trend: trBcvUsd },
-                { label: 'EURO BCV', val: valBcvEur, color: '#ffffff', size: 28, trend: trBcvEur }
+            // FILA 1: OFICIAL BCV y OFICIAL COLOMBIA (y=292, h=228)
+            dibujarTarjetaCristal(42, 292, 310, 228, '#facc15', 'rgba(250, 204, 21, 0.5)', '🇻🇪 OFICIAL BCV', [
+                { label: 'DÓLAR BCV', val: valBcvUsd, color: '#fde047', glow: 'rgba(250, 204, 21, 0.35)', size: 28, trend: trBcvUsd },
+                { label: 'EURO BCV', val: valBcvEur, color: '#ffffff', size: 27, trend: trBcvEur }
             ]);
 
-            dibujarTarjetaCristal(368, 246, 310, 245, '#38bdf8', 'rgba(56, 189, 248, 0.5)', '🇨🇴 OFICIAL COLOMBIA', [
-                { label: 'DÓLAR TRM', val: valTrmCop, color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.35)', size: 30, trend: trTrmCop },
-                { label: 'EURO COLOMBIA', val: valEurCop, color: '#ffffff', size: 28, trend: trEurCop }
+            dibujarTarjetaCristal(368, 292, 310, 228, '#38bdf8', 'rgba(56, 189, 248, 0.5)', '🇨🇴 OFICIAL COLOMBIA', [
+                { label: 'DÓLAR TRM', val: valTrmCop, color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.35)', size: 28, trend: trTrmCop },
+                { label: 'EURO COLOMBIA', val: valEurCop, color: '#ffffff', size: 27, trend: trEurCop }
             ]);
 
-            // FILA 2: CASAS DE CAMBIO CÚCUTA / LA PARADA — TEXTO LIMPIO
-            const frontGrad = ctx.createLinearGradient(42, 510, 42, 682);
+            // FILA 2: CASAS DE CAMBIO CÚCUTA / LA PARADA (y=536, h=162)
+            const frontGrad = ctx.createLinearGradient(42, 536, 42, 698);
             frontGrad.addColorStop(0, '#203252');
             frontGrad.addColorStop(1, '#152238');
             ctx.fillStyle = frontGrad;
             ctx.strokeStyle = 'rgba(234, 179, 8, 0.65)';
             ctx.lineWidth = 2;
-            drawRoundRect(42, 510, 636, 172, 18);
+            drawRoundRect(42, 536, 636, 162, 18);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#fde047';
-            ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 18px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText('💱 CASAS DE CAMBIO CÚCUTA / LA PARADA', 62, 546);
+            ctx.fillText('💱 CASAS DE CAMBIO CÚCUTA / LA PARADA', 62, 570);
 
             // Caja interna Compra Efectivo
             ctx.fillStyle = '#090e18';
             ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
             ctx.lineWidth = 1.8;
-            drawRoundRect(62, 564, 290, 100, 14);
+            drawRoundRect(62, 588, 290, 94, 14);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#10b981';
-            drawRoundRect(62, 564, 290, 5, [14, 14, 0, 0]);
+            drawRoundRect(62, 588, 290, 5, [14, 14, 0, 0]);
             ctx.fill();
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '800 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('COMPRA EFECTIVO', 207, 596);
+            ctx.fillText('COMPRA EFECTIVO', 207, 616);
 
             ctx.save();
             ctx.shadowColor = 'rgba(52, 211, 153, 0.45)';
             ctx.shadowBlur = 12;
             ctx.fillStyle = '#34d399';
-            ctx.font = '900 32px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(valCompraF, 207, 639);
+            ctx.font = '900 30px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(valCompraF, 207, 658);
             const wComp = ctx.measureText(valCompraF).width;
             ctx.restore();
             
             ctx.fillStyle = trFronteraC.color;
-            ctx.font = '900 21px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(trFronteraC.sym, 207 + wComp/2 + 10, 637);
+            ctx.font = '900 20px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(trFronteraC.sym, 207 + wComp/2 + 10, 656);
 
             // Caja interna Venta Efectivo
             ctx.fillStyle = '#090e18';
             ctx.strokeStyle = 'rgba(234, 179, 8, 0.45)';
             ctx.lineWidth = 1.8;
-            drawRoundRect(368, 564, 290, 100, 14);
+            drawRoundRect(368, 588, 290, 94, 14);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#eab308';
-            drawRoundRect(368, 564, 290, 5, [14, 14, 0, 0]);
+            drawRoundRect(368, 588, 290, 5, [14, 14, 0, 0]);
             ctx.fill();
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '800 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('VENTA EFECTIVO', 513, 596);
+            ctx.fillText('VENTA EFECTIVO', 513, 616);
 
             ctx.save();
             ctx.shadowColor = 'rgba(250, 204, 21, 0.45)';
             ctx.shadowBlur = 12;
             ctx.fillStyle = '#fde047';
-            ctx.font = '900 32px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(valVentaF, 513, 639);
+            ctx.font = '900 30px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(valVentaF, 513, 658);
             const wVent = ctx.measureText(valVentaF).width;
             ctx.restore();
 
             ctx.fillStyle = trFronteraV.color;
-            ctx.font = '900 21px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(trFronteraV.sym, 513 + wVent/2 + 10, 637);
+            ctx.font = '900 20px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(trFronteraV.sym, 513 + wVent/2 + 10, 656);
 
-            // FILA 3: MERCADO CRIPTO & GLOBAL (2 Columnas Simétricas) — TEXTO LIMPIO
-            const cripGrad = ctx.createLinearGradient(42, 700, 42, 864);
+            // FILA 3: MERCADO CRIPTO & GLOBAL (y=714, h=156)
+            const cripGrad = ctx.createLinearGradient(42, 714, 42, 870);
             cripGrad.addColorStop(0, '#1f304d');
             cripGrad.addColorStop(1, '#152238');
             ctx.fillStyle = cripGrad;
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
             ctx.lineWidth = 1.8;
-            drawRoundRect(42, 700, 636, 164, 18);
+            drawRoundRect(42, 714, 636, 156, 18);
             ctx.fill();
             ctx.stroke();
 
@@ -4116,82 +4468,81 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.shadowColor = 'rgba(16, 185, 129, 0.5)';
             ctx.shadowBlur = 12;
             ctx.fillStyle = '#10b981';
-            drawRoundRect(42, 700, 7, 164, [18, 0, 0, 18]);
+            drawRoundRect(42, 714, 7, 156, [18, 0, 0, 18]);
             ctx.fill();
             ctx.restore();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 19px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText('🪙 MERCADO CRIPTO & GLOBAL', 64, 736);
+            ctx.fillText('🪙 MERCADO CRIPTO & GLOBAL', 64, 748);
 
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
-            ctx.moveTo(62, 750);
-            ctx.lineTo(658, 750);
+            ctx.moveTo(62, 762);
+            ctx.lineTo(658, 762);
             ctx.stroke();
 
-            // Divisor vertical central
             ctx.beginPath();
-            ctx.moveTo(368, 764);
-            ctx.lineTo(368, 848);
+            ctx.moveTo(368, 774);
+            ctx.lineTo(368, 854);
             ctx.stroke();
 
             // Columna Izquierda: Binance USDT
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '800 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText('BINANCE USDT (VES)', 64, 784);
+            ctx.fillText('BINANCE USDT (VES)', 64, 794);
 
             ctx.save();
             ctx.shadowColor = 'rgba(52, 211, 153, 0.4)';
             ctx.shadowBlur = 10;
             ctx.fillStyle = '#34d399';
-            ctx.font = '900 28px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(valUsdt, 64, 828);
+            ctx.font = '900 27px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(valUsdt, 64, 836);
             const wUsdt = ctx.measureText(valUsdt).width;
             ctx.restore();
 
             ctx.fillStyle = trUsdt.color;
-            ctx.font = '900 19px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(trUsdt.sym, 64 + wUsdt + 8, 826);
+            ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(trUsdt.sym, 64 + wUsdt + 8, 834);
 
             // Columna Derecha: Bitcoin Global
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '800 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText('BITCOIN GLOBAL', 656, 784);
+            ctx.fillText('BITCOIN GLOBAL', 656, 794);
 
-            ctx.font = '900 19px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
             const wTrBtc = ctx.measureText(trBtc.sym).width;
             ctx.fillStyle = trBtc.color;
-            ctx.fillText(trBtc.sym, 656, 826);
+            ctx.fillText(trBtc.sym, 656, 834);
             let btcOffset = wTrBtc + 8;
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 28px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(valBtc, 656 - btcOffset, 828);
+            ctx.font = '900 27px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(valBtc, 656 - btcOffset, 836);
 
-            // FILA 4: LLAMADO A LA ACCIÓN COMERCIAL CON BOTÓN ORO METÁLICO
-            const ctaGrad = ctx.createLinearGradient(42, 882, 678, 1028);
+            // FILA 4: LLAMADO A LA ACCIÓN COMERCIAL CON BOTÓN ORO METÁLICO (y=886, h=138)
+            const ctaGrad = ctx.createLinearGradient(42, 886, 678, 1024);
             ctaGrad.addColorStop(0, '#0f2752');
             ctaGrad.addColorStop(1, '#173a78');
             ctx.fillStyle = ctaGrad;
             ctx.strokeStyle = '#eab308';
             ctx.lineWidth = 2;
-            drawRoundRect(42, 882, 636, 146, 18);
+            drawRoundRect(42, 886, 636, 138, 18);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#fde047';
-            ctx.font = '900 18.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 18px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('¿QUIERES ESTA PANTALLA EN VIVO EN TU NEGOCIO?', 360, 916);
+            ctx.fillText('¿QUIERES ESTA PANTALLA EN VIVO EN TU NEGOCIO?', 360, 918);
 
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '700 14.5px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText('¡La herramienta financiera que tu negocio necesita para destacar!', 360, 944);
+            ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('¡La herramienta financiera que tu negocio necesita para destacar!', 360, 945);
 
             ctx.textAlign = 'left';
             ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
@@ -4204,15 +4555,15 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
 
             ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.fillStyle = '#cbd5e1';
-            ctx.fillText(ctaPart1, 64, 994);
+            ctx.fillText(ctaPart1, 64, 992);
             ctx.font = '900 15px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText(ctaPart2, 64 + wCta1, 994);
+            ctx.fillText(ctaPart2, 64 + wCta1, 992);
             ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.fillStyle = '#cbd5e1';
-            ctx.fillText(ctaPart3, 64 + wCta1 + wCta2, 994);
+            ctx.fillText(ctaPart3, 64 + wCta1 + wCta2, 992);
 
-            const btnGoldGrad = ctx.createLinearGradient(418, 964, 656, 1012);
+            const btnGoldGrad = ctx.createLinearGradient(418, 963, 656, 1009);
             btnGoldGrad.addColorStop(0, '#fef08a');
             btnGoldGrad.addColorStop(0.5, '#eab308');
             btnGoldGrad.addColorStop(1, '#ca8a04');
@@ -4221,42 +4572,42 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             ctx.shadowColor = 'rgba(250, 204, 21, 0.5)';
             ctx.shadowBlur = 14;
             ctx.fillStyle = btnGoldGrad;
-            drawRoundRect(418, 964, 238, 48, 12);
+            drawRoundRect(418, 963, 238, 46, 12);
             ctx.fill();
             ctx.restore();
 
             ctx.fillStyle = '#09111e';
             ctx.font = '900 17px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(precioPlanTxt, 537, 994);
+            ctx.fillText(precioPlanTxt, 537, 992);
 
-            // FILA 5: SELLO INSTITUCIONAL DE TUCOCEL C.A. CON MÁXIMO PROTAGONISMO Y LUMINOSIDAD
-            const footGrad = ctx.createLinearGradient(42, 1040, 42, 1176);
+            // FILA 5: SELLO INSTITUCIONAL DE TUCOCEL C.A. (y=1038, h=136)
+            const footGrad = ctx.createLinearGradient(42, 1038, 42, 1174);
             footGrad.addColorStop(0, '#16294a');
             footGrad.addColorStop(1, '#0d1930');
             ctx.fillStyle = footGrad;
             ctx.strokeStyle = 'rgba(250, 204, 21, 0.72)';
             ctx.lineWidth = 2.2;
-            drawRoundRect(42, 1040, 636, 136, 18);
+            drawRoundRect(42, 1038, 636, 136, 18);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#fde047';
-            ctx.font = '900 24px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.font = '900 23.5px "Plus Jakarta Sans", Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('CON EL RESPALDO ABSOLUTO', 360, 1082);
+            ctx.fillText('CON EL RESPALDO ABSOLUTO', 360, 1078);
 
             ctx.save();
             ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
             ctx.shadowBlur = 18;
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 46px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText('DE TUCOCEL C.A.', 360, 1132);
+            ctx.font = '900 45px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('DE TUCOCEL C.A.', 360, 1128);
             ctx.restore();
 
             ctx.fillStyle = '#7dd3fc';
-            ctx.font = '900 16.5px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText('Desarrollado corporativamente por @publionlinemk', 360, 1164);
+            ctx.font = '900 16px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('Desarrollado corporativamente por @publionlinemk', 360, 1160);
 
             canvas.toBlob(async (blob) => {
                 const nombreArchivo = esApertura ? 'Reporte_Apertura_PubliTasa.png' : 'Reporte_Cierre_PubliTasa.png';
@@ -4279,9 +4630,11 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
         };
 
         window.despacharReporteDiarioWhatsApp = function(modo = 'CIERRE') {
-            const fechaHoyStr = new Date().toLocaleDateString('es-ES');
+            const ahora = new Date();
+            const fechaHoyStr = ahora.toLocaleDateString('es-ES');
             const linkDirectoPro = (linkServidorGitHubGuardado || URL_VITRINA_OFICIAL).split('#')[0] + '#publitasa';
             const esApertura = modo === 'APERTURA';
+            const estadoBancario = window.obtenerEstadoBancarioVenezuela(ahora);
 
             const hist = JSON.parse(localStorage.getItem('tcl_hist_tasas')) || {};
 
@@ -4294,7 +4647,6 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             let usdtRangoTxt = document.getElementById('val-usdt-rango')?.innerText || "";
             let btcUsd = document.getElementById('val-btc-usd')?.innerText || "";
 
-            // Respaldo de seguridad anti 'Cargando...'
             if(!usdBcv || usdBcv.includes("Cargando")) usdBcv = hist.bcvUsd ? `${hist.bcvUsd.toFixed(2)} Bs` : "Consultar";
             if(!eurBcv || eurBcv.includes("Cargando")) eurBcv = hist.bcvEur ? `${hist.bcvEur.toFixed(2)} Bs` : "Consultar";
             if(!cucutaCompra || cucutaCompra.includes("Cargando")) cucutaCompra = hist.cucutaCompra ? hist.cucutaCompra.toLocaleString('es-CO') : "3.300";
@@ -4313,11 +4665,50 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             const simCucutaVenta = obtenerSimboloTendenciaTxt(hist.cucutaVenta, hist.prevCucutaVenta);
             const simUsdt = obtenerSimboloTendenciaTxt(hist.usdtCompra, hist.prevUsdtCompra);
 
+            const lineaBancariaWA = estadoBancario.esFeriadoHoy && estadoBancario.feriadoHoy
+                ? `🏦 *HOY ES FERIADO BANCARIO* (${estadoBancario.feriadoHoy.motivo}) — Tasa BCV vigente hasta el próximo día hábil.`
+                : `🏦 *Próximo feriado bancario:* ${estadoBancario.proximoFeriado.diaFechaLarga} (${estadoBancario.proximoFeriado.motivo})`;
+
             const encabezado = esApertura 
                 ? `📊 Así abren los indicadores económicos para hoy 📈`
                 : `📊 Así cierran los indicadores económicos el día 📈`;
 
-            const msg = `${encabezado}\n\n📅 Fecha: ${fechaHoyStr}\n\n🇻🇪 Tasas Oficiales BCV:\nDólar BCV: ${usdBcv} ${simBcvUsd}\nEuro BCV: ${eurBcv} ${simBcvEur}\n\n🇨🇴 Colombia Oficial:\nDólar TRM: ${trmCop} ${simTrm}\nEuro Colombia: ${eurCop} ${simEurCop}\n\n💱 Frontera:\nDólar casa de cambio Cúcuta:\nCompra: ${cucutaCompra} Cop. ${simCucutaCompra}\nVenta: ${cucutaVenta} Cop. ${simCucutaVenta}\n\n🪙 Cripto:\nUSDT Binance Venezuela ${simUsdt}:\nSe cotiza en este momento entre:\n${usdtRangoTxt}\n\nBitcoin Global:\n${btcUsd} ${simBtc}\n\n📢 Somos Publi-Tasa-Mk\n\n⚠️ Solo somos un medio de información. No vendemos ni compramos divisas, criptomonedas ni bolívares.\n${LINK_COMUNIDAD_WHATSAPP}\n\n📱 ¿Deseas consultar estos indicadores las 24 horas del día en tiempo real desde tu teléfono, tablet, PC y desde tu negocio o desde donde sea?\n\n⚡ Prueba nuestra plataforma ejecutiva PubliTasaMK Pro: activa tu membresía ahora mismo.\n\n🔗 ${linkDirectoPro}`;
+            const msg = `${encabezado}
+
+📅 Fecha: ${fechaHoyStr}
+
+🇻🇪 Tasas Oficiales BCV:
+Dólar BCV: ${usdBcv} ${simBcvUsd}
+Euro BCV: ${eurBcv} ${simBcvEur}
+${lineaBancariaWA}
+
+🇨🇴 Colombia Oficial:
+Dólar TRM: ${trmCop} ${simTrm}
+Euro Colombia: ${eurCop} ${simEurCop}
+
+💱 Frontera:
+Dólar casa de cambio Cúcuta:
+Compra: ${cucutaCompra} Cop. ${simCucutaCompra}
+Venta: ${cucutaVenta} Cop. ${simCucutaVenta}
+
+🪙 Cripto:
+USDT Binance Venezuela ${simUsdt}:
+Se cotiza en este momento entre:
+${usdtRangoTxt}
+
+Bitcoin Global:
+${btcUsd} ${simBtc}
+
+📢 Somos Publi-Tasa-Mk
+
+⚠️ Solo somos un medio de información. No vendemos ni compramos divisas, criptomonedas ni bolívares.
+${LINK_COMUNIDAD_WHATSAPP}
+
+📱 ¿Deseas consultar estos indicadores las 24 horas del día en tiempo real desde tu teléfono, tablet, PC y desde tu negocio o desde donde sea?
+
+⚡ Prueba nuestra plataforma ejecutiva PubliTasaMK Pro: activa tu membresía ahora mismo.
+
+🔗 ${linkDirectoPro}`;
 
             abrirWhatsAppPersonal('', msg);
         };
@@ -9567,6 +9958,7 @@ ${nomPlat} quedó configurado para ${numMeses} ${numMeses === 1 ? 'Mes' : 'Meses
             window.pintarTasasInmediatasDesdeCache();
             window.verificarSesionAdminActiva();
             iniciarRelojDigitalDinamico();
+            window.actualizarTarjetaBancariaPubliTasaPro();
             window.cargarEstadoChulitosMonedasGUI();
             window.construirEstructurasDinamicasInterfaces();
             // Carga en segundo plano para que Bitcoin, TRM y Euro Colombia estén listos siempre
