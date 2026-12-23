@@ -2870,7 +2870,7 @@
             return vAct > vPrev ? '🔺' : '🔻';
         }
 
-        let catalogoPlataformasEstructura = {
+        const CATALOGO_BASE_DEFECTO = {
             NETFLIX: { nombre: "Netflix", precio: 5.00, logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg", desc: "Series exclusivas, películas de estreno y documentales en resolución Ultra HD 4K." },
             TELE_LATINO: { nombre: "Tele Latino", precio: 5.00, logo: "", desc: "Programación en vivo, canales de deportes, series de estreno y películas sin límites." },
             FLUJO_TV: { nombre: "Flujo TV", precio: 5.00, logo: "", desc: "Parrilla premium fluida de canales de televisión abierta, deportes e infantiles en vivo." },
@@ -2879,6 +2879,52 @@
             AMAZON: { nombre: "Amazon Prime", precio: 4.50, logo: "https://upload.wikimedia.org/wikipedia/commons/1/11/Amazon_Prime_Video_logo.svg", desc: "Series y películas originales de taquilla, deportes y transmisiones exclusivas Prime." },
             HBO_MAX: { nombre: "HBO Max", precio: 4.50, logo: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg", desc: "Series mundiales galardedonas, estrenos de cine de Warner Bros y documentales." }
         };
+
+        let catalogoNubeConfirmado = false;
+
+        function guardarCatalogoLocalCache() {
+            try {
+                if (catalogoPlataformasEstructura && typeof catalogoPlataformasEstructura === 'object' && Object.keys(catalogoPlataformasEstructura).length > 0) {
+                    localStorage.setItem('tcl_catalogo_cache', JSON.stringify(catalogoPlataformasEstructura));
+                }
+            } catch(e) {}
+        }
+
+        function formatearNombrePlataformaHuerfana(platKey) {
+            return String(platKey || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        window.prepararRestaurarPlataformaHuerfana = function(platKey) {
+            const acc = document.getElementById('acc-add-plataforma');
+            if (acc && acc.classList.contains('hidden')) {
+                window.toggleModuloAcordeon('acc-add-plataforma');
+            }
+            const nombreBonito = formatearNombrePlataformaHuerfana(platKey);
+            const inId = document.getElementById('new-plat-id');
+            const inNom = document.getElementById('new-plat-nombre');
+            const inPrecio = document.getElementById('new-plat-precio');
+            const inMeses = document.getElementById('new-plat-meses');
+            const inDesc = document.getElementById('new-plat-desc');
+            if (inId) inId.value = platKey;
+            if (inNom) inNom.value = nombreBonito;
+            if (inPrecio && !inPrecio.value) inPrecio.value = '5.00';
+            if (inMeses && !inMeses.value) inMeses.value = '1';
+            if (inDesc && !inDesc.value) inDesc.value = `Servicio digital ${nombreBonito} con activación inmediata y garantía.`;
+            if (acc) acc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        let catalogoPlataformasEstructura = (() => {
+            try {
+                const rawCache = localStorage.getItem('tcl_catalogo_cache');
+                if (rawCache) {
+                    const parsed = JSON.parse(rawCache);
+                    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0 && !parsed.tasaUsdt && !parsed.tasaUsdtCop) {
+                        return parsed;
+                    }
+                }
+            } catch(e) {}
+            return JSON.parse(JSON.stringify(CATALOGO_BASE_DEFECTO));
+        })();
 
                 // Cuentas fijas protegidas: se inicializan vacías y se cargan desde Firestore sin exponer contraseñas en el código fuente
         let cuentasFijasMasterDict = {};
@@ -4866,7 +4912,7 @@ ${LINK_COMUNIDAD_WHATSAPP}
             if (vistaId === 'vista-streaming-admin') {
                 if (footerGen) footerGen.classList.add('hidden');
                 if (btnVisitarVit) btnVisitarVit.classList.add('hidden');
-                if (navFilaPublica) navFilaPublica.classList.add('hidden');
+                if (navFilaPublica) navFilaPublica.classList.remove('hidden');
                 if (bannerReglaOro) bannerReglaOro.classList.add('hidden');
                 if (bannerMetodosPago) bannerMetodosPago.classList.add('hidden');
                 if (btnConsola) btnConsola.innerHTML = `<i class="fa-solid fa-store text-amber-400"></i> <span>Vitrina</span>`;
@@ -5462,13 +5508,15 @@ window.cambiarParticionAdmin = function(particion) {
             catalogoPlataformasEstructura[k].precio = precio;
             catalogoPlataformasEstructura[k].meses = meses;
 
+            guardarCatalogoLocalCache();
             try {
-                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), { 
-                    catalogo: catalogoPlataformasEstructura, 
+                const payloadParcial = {
+                    catalogo: { [k]: { ...catalogoPlataformasEstructura[k] } },
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
-                });
+                };
+                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), payloadParcial, { merge: true });
                 document.getElementById('modal-editor-servicio-catalogo').classList.add('hidden');
                 window.construirEstructurasDinamicasInterfaces();
                 alert(`✅ Servicio [${nombre}] actualizado con éxito.`);
@@ -5487,16 +5535,34 @@ window.cambiarParticionAdmin = function(particion) {
                 return;
             }
 
-            delete catalogoPlataformasEstructura[platKey];
-
-            const idx = ORDEN_PLATAFORMAS_ESTATICO.indexOf(platKey);
-            if(idx > -1) {
-                ORDEN_PLATAFORMAS_ESTATICO.splice(idx, 1);
-            }
-
             try {
-                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), { 
-                    catalogo: catalogoPlataformasEstructura, 
+                const docCheck = await getDoc(doc(db, "tcl_streaming_core", "tarifas_config"));
+                let dataServidor = {};
+                let catServidor = { ...catalogoPlataformasEstructura };
+
+                if (docCheck.exists()) {
+                    dataServidor = docCheck.data() || {};
+                    if (dataServidor.catalogo && typeof dataServidor.catalogo === 'object') {
+                        catServidor = { ...dataServidor.catalogo };
+                    }
+                    catalogoNubeConfirmado = true;
+                } else if (!catalogoNubeConfirmado) {
+                    alert("⚠️ No se pudo verificar el catálogo actual en Firebase. Revisa tu conexión antes de eliminar servicios.");
+                    return;
+                }
+
+                delete catServidor[platKey];
+                catalogoPlataformasEstructura = catServidor;
+                guardarCatalogoLocalCache();
+
+                const idx = ORDEN_PLATAFORMAS_ESTATICO.indexOf(platKey);
+                if(idx > -1) {
+                    ORDEN_PLATAFORMAS_ESTATICO.splice(idx, 1);
+                }
+
+                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), {
+                    ...dataServidor,
+                    catalogo: catServidor,
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
@@ -5505,9 +5571,7 @@ window.cambiarParticionAdmin = function(particion) {
                 window.renderizarMonitorMembresiasAdmin();
                 alert(`🗑️ Plataforma [${item.nombre}] eliminada con éxito de la vitrina.`);
             } catch(e) {
-                window.construirEstructurasDinamicasInterfaces();
-                window.renderizarMonitorMembresiasAdmin();
-                alert(`✨ Plataforma [${item.nombre}] eliminada localmente.`);
+                alert("⚠️ Sin conexión con Firebase: no se eliminó la plataforma para proteger el catálogo en la nube. Intenta de nuevo con internet estable.");
             }
         };
 
@@ -5538,18 +5602,20 @@ window.cambiarParticionAdmin = function(particion) {
             }
 
             catalogoPlataformasEstructura[id] = { nombre, precio, logo, desc, meses };
+            guardarCatalogoLocalCache();
             
             if(!ORDEN_PLATAFORMAS_ESTATICO.includes(id)) {
                 ORDEN_PLATAFORMAS_ESTATICO.push(id);
             }
 
             try {
-                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), { 
-                    catalogo: catalogoPlataformasEstructura, 
+                const payloadNuevaPlat = {
+                    catalogo: { [id]: { nombre, precio, logo, desc, meses } },
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
-                });
+                };
+                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), payloadNuevaPlat, { merge: true });
 
                 // Limpieza total de los campos del formulario para despejar y dar seguridad al usuario
                 idInput.value = "";
@@ -6078,8 +6144,10 @@ window.construirEstructurasDinamicasInterfaces = function() {
             const clsBurbujaAlerta = 'border-amber-500 bg-amber-950/35 text-amber-300 animate-pulse font-black shadow-md shadow-amber-500/10';
             const badgeHtmlOk = '<i class="fa-solid fa-circle-check text-emerald-500/80 mr-0.5"></i> Al Día';
 
+            const calcDiasSeguro = (c) => (c && c.fechaActivacion && c.meses) ? calcularDiasRestantesReales(c.fechaActivacion, c.meses) : (c?.diasRestantes || 0);
+
             const activosPubliTasa = localPubliTasaClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO');
-            const vencidosPubliTasa = activosPubliTasa.filter(c => c.diasRestantes <= 5).length;
+            const vencidosPubliTasa = activosPubliTasa.filter(c => calcDiasSeguro(c) <= 5).length;
             let colorBurbujaPT = vencidosPubliTasa > 0 ? clsBurbujaAlerta : clsBurbujaOk;
             burbujasBox.innerHTML += `
                 <div onclick="window.filtrarAlertasDirectasDesdeTablero('PUBLITASA_PRO', ${vencidosPubliTasa})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbujaPT}">
@@ -6089,7 +6157,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
 
             // BURBUJA CALCULADORA MASTER
             const activosCalc = localCalculadoraClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO');
-            const vencidosCalc = activosCalc.filter(c => c.diasRestantes <= 5).length;
+            const vencidosCalc = activosCalc.filter(c => calcDiasSeguro(c) <= 5).length;
             let colorBurbujaCM = vencidosCalc > 0 ? clsBurbujaAlerta : clsBurbujaOk;
             burbujasBox.innerHTML += `
                 <div onclick="window.filtrarAlertasDirectasDesdeTablero('CALCULADORA_MASTER', ${vencidosCalc})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbujaCM}">
@@ -6107,31 +6175,48 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 : (activosCalc.length === 0 ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100' : 'bg-neutral-950 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400');
             htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('CALCULADORA_MASTER')" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center flex items-center justify-center gap-1 truncate btn-interactive ${estiloBotonCM}"><i class="fa-solid fa-calculator text-[8.5px]"></i> <span class="truncate">Calculadora (${activosCalc.length})</span></button>`;
 
-            // Obtener lista completa de plataformas (estáticas + dinámicas)
+            // Obtener lista completa de plataformas (estáticas + catálogo + huérfanas de clientes guardados)
             const todasPlataformasKeys = [...ORDEN_PLATAFORMAS_ESTATICO];
             Object.keys(catalogoPlataformasEstructura).forEach(k => {
                 if (!todasPlataformasKeys.includes(k)) todasPlataformasKeys.push(k);
             });
+            const plataformasHuerfanasSet = new Set();
+            localStreamingClientesArr.forEach(c => {
+                if (c && c.plataforma && !todasPlataformasKeys.includes(c.plataforma)) {
+                    todasPlataformasKeys.push(c.plataforma);
+                    plataformasHuerfanasSet.add(c.plataforma);
+                }
+            });
 
             todasPlataformasKeys.forEach(k => {
-                if(catalogoPlataformasEstructura[k]) {
-                    const nombrePlat = catalogoPlataformasEstructura[k].nombre;
-                    const clientesDeEstaPlat = localStreamingClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO' && c.plataforma === k);
-                    const vencidosLote = clientesDeEstaPlat.filter(c => c.diasRestantes <= 4).length;
+                const enCatalogo = Boolean(catalogoPlataformasEstructura[k]);
+                const esHuerfana = plataformasHuerfanasSet.has(k);
+                const clientesDeEstaPlat = localStreamingClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO' && c.plataforma === k);
+                const clientesInactDeEstaPlat = localStreamingClientesArr.filter(c => c.estado === 'INACTIVO' && c.plataforma === k);
 
-                    let colorBurbuja = vencidosLote > 0 ? clsBurbujaAlerta : clsBurbujaOk;
+                if (enCatalogo || clientesDeEstaPlat.length > 0 || clientesInactDeEstaPlat.length > 0) {
+                    const nombrePlat = enCatalogo ? catalogoPlataformasEstructura[k].nombre : formatearNombrePlataformaHuerfana(k);
+                    const vencidosLote = clientesDeEstaPlat.filter(c => calcDiasSeguro(c) <= 4).length;
+                    const kAttr = String(k).replace(/'/g, "\\'");
+
+                    let colorBurbuja = vencidosLote > 0
+                        ? clsBurbujaAlerta
+                        : (esHuerfana ? 'border-purple-500/60 bg-purple-950/25 text-purple-300' : clsBurbujaOk);
                     burbujasBox.innerHTML += `
-                        <div onclick="window.filtrarAlertasDirectasDesdeTablero('${k}', ${vencidosLote})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbuja}">
+                        <div onclick="window.filtrarAlertasDirectasDesdeTablero('${kAttr}', ${vencidosLote})" title="${esHuerfana ? 'Plataforma con clientes guardados fuera de vitrina — ' : ''}Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbuja}">
                             <span class="block text-[8px] font-black uppercase truncate">${nombrePlat}</span>
-                            <span class="text-[9px] font-mono block mt-0.5 whitespace-nowrap">${vencidosLote > 0 ? `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-0.5"></i> ${vencidosLote} Alerta` : badgeHtmlOk}</span>
+                            <span class="text-[9px] font-mono block mt-0.5 whitespace-nowrap">${vencidosLote > 0 ? `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-0.5"></i> ${vencidosLote} Alerta` : (esHuerfana ? '<i class="fa-solid fa-rotate-left text-purple-400 mr-0.5"></i> Fuera vitrina' : badgeHtmlOk)}</span>
                         </div>`;
 
                     let estiloCarpetaBoton = carpetaFiltroSeleccionadaStr === k
                         ? 'bg-red-600 text-white font-black border border-red-500'
-                        : (clientesDeEstaPlat.length === 0
-                            ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100'
-                            : 'bg-neutral-950 text-slate-200 border border-neutral-700/80 hover:border-neutral-500');
-                    htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('${k}')" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center truncate btn-interactive ${estiloCarpetaBoton}">${nombrePlat} (${clientesDeEstaPlat.length})</button>`;
+                        : (esHuerfana
+                            ? 'bg-purple-950/40 text-purple-200 border border-purple-500/60 hover:border-purple-400'
+                            : (clientesDeEstaPlat.length === 0
+                                ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100'
+                                : 'bg-neutral-950 text-slate-200 border border-neutral-700/80 hover:border-neutral-500'));
+                    const iconoHuerfana = esHuerfana ? '<i class="fa-solid fa-folder-plus text-purple-400 text-[8.5px] mr-1"></i>' : '';
+                    htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('${kAttr}')" title="${esHuerfana ? 'Clientes recuperados (ID: ' + k + ') — aún no publicada en vitrina' : nombrePlat}" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center truncate btn-interactive ${estiloCarpetaBoton}">${iconoHuerfana}${nombrePlat} (${clientesDeEstaPlat.length})</button>`;
                 }
             });
 
@@ -6644,6 +6729,31 @@ window.construirEstructurasDinamicasInterfaces = function() {
                     </div>`;
             }
 
+            const esCarpetaHuerfanaActual =
+                carpetaFiltroSeleccionadaStr !== "TODOS" &&
+                carpetaFiltroSeleccionadaStr !== "NINGUNA" &&
+                carpetaFiltroSeleccionadaStr !== "PUBLITASA_PRO" &&
+                carpetaFiltroSeleccionadaStr !== "CALCULADORA_MASTER" &&
+                !catalogoPlataformasEstructura[carpetaFiltroSeleccionadaStr];
+            if (esCarpetaHuerfanaActual && listaFiltrada.length > 0) {
+                const kSafeAttr = String(carpetaFiltroSeleccionadaStr).replace(/'/g, "\\'");
+                const nomHuerfana = formatearNombrePlataformaHuerfana(carpetaFiltroSeleccionadaStr);
+                box.innerHTML += `
+                    <div class="bg-purple-950/40 border border-purple-500/60 p-3 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 shadow-lg mb-2.5">
+                        <div class="space-y-0.5">
+                            <span class="text-purple-300 font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-plus text-purple-400"></i> Clientes recuperados fuera de vitrina (${nomHuerfana})
+                            </span>
+                            <p class="text-[9.5px] text-slate-300 leading-tight">
+                                Estos suscriptores tienen el ID <strong class="font-mono text-white">${carpetaFiltroSeleccionadaStr}</strong>. Pulsa el botón para volver a publicarla en la vitrina con el mismo ID exacto.
+                            </p>
+                        </div>
+                        <button type="button" onclick="window.prepararRestaurarPlataformaHuerfana('${kSafeAttr}')" class="bg-purple-600 hover:bg-purple-500 text-white font-black text-[9.5px] px-3 py-1.5 rounded-xl uppercase tracking-wider whitespace-nowrap shrink-0 flex items-center gap-1.5 btn-interactive">
+                            <i class="fa-solid fa-rotate-left"></i> Restaurar en Vitrina
+                        </button>
+                    </div>`;
+            }
+
             if(listaFiltrada.length === 0) {
                 box.innerHTML = `<p class="text-center text-slate-500 italic py-8 text-xs">No se encontraron expedientes en ${verArchivadosStreamingBool ? 'Bóveda de Anulados' : 'Clientes Activos'}.</p>`; return;
             }
@@ -6928,6 +7038,9 @@ window.construirEstructurasDinamicasInterfaces = function() {
                     selPlat.innerHTML += `<option value="${k}">${catalogoPlataformasEstructura[k].nombre}</option>`;
                 }
             });
+            if (match.plataforma && !catalogoPlataformasEstructura[match.plataforma]) {
+                selPlat.innerHTML += `<option value="${match.plataforma}">${formatearNombrePlataformaHuerfana(match.plataforma)} (Fuera vitrina)</option>`;
+            }
             selPlat.value = match.plataforma;
 
             const esEspecialEdit = esPlataformaCorreoUsuario(match.plataforma);
@@ -7284,12 +7397,11 @@ window.construirEstructurasDinamicasInterfaces = function() {
 
             try {
                 await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), {
-                    catalogo: catalogoPlataformasEstructura,
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
-                });
-                console.log("Tasas fijadas en Firebase con éxito:", tasaUsdtActualSincro, tasaUsdtCopActualSincro);
+                }, { merge: true });
+                console.log("Tasas fijadas en Firebase con éxito (catálogo protegido):", tasaUsdtActualSincro, tasaUsdtCopActualSincro);
             } catch(e) {
                 console.warn("Fallo guardado de tasas en nube:", e);
             }
@@ -7371,11 +7483,15 @@ window.recalcularTasasBolivaresAdmin = function() {
                 localStorage.setItem('tcl_tasa_usdt', nuevaTasaBs);
                 localStorage.setItem('tcl_tasa_usdt_cop', nuevaTasaCop);
 
+                const catalogoParcialMerge = {};
                 Object.keys(catalogoPlataformasEstructura).forEach(k => {
                     const input = document.getElementById(`cfg-p-${k}`);
-                    if(input) catalogoPlataformasEstructura[k].precio = parseFloat(input.value) || 5.00;
                     const inputM = document.getElementById(`cfg-m-${k}`);
-                    if(inputM) catalogoPlataformasEstructura[k].meses = parseInt(inputM.value) || 1;
+                    if (input) catalogoPlataformasEstructura[k].precio = parseFloat(input.value) || 5.00;
+                    if (inputM) catalogoPlataformasEstructura[k].meses = parseInt(inputM.value) || 1;
+                    if (input || inputM) {
+                        catalogoParcialMerge[k] = { ...catalogoPlataformasEstructura[k] };
+                    }
                 });
 
                 // Sincronizar PubliTasa Pro si se modificó en el regulador
@@ -7383,7 +7499,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 if(inputPT) {
                     tarifasPubliTasaEstructura.plan1 = parseFloat(inputPT.value) || 5.00;
                     try {
-                        await setDoc(doc(db, "tcl_publitasa_pro", "tarifas_config"), tarifasPubliTasaEstructura);
+                        await setDoc(doc(db, "tcl_publitasa_pro", "tarifas_config"), tarifasPubliTasaEstructura, { merge: true });
                     } catch(e) {}
                 }
 
@@ -7392,16 +7508,34 @@ window.recalcularTasasBolivaresAdmin = function() {
                 if(inputCM) {
                     tarifasCalculadoraEstructura.plan1 = parseFloat(inputCM.value) || 5.00;
                     try {
-                        await setDoc(doc(db, "tcl_calc_master", "tarifas_config"), tarifasCalculadoraEstructura);
+                        await setDoc(doc(db, "tcl_calc_master", "tarifas_config"), tarifasCalculadoraEstructura, { merge: true });
                     } catch(e) {}
                 }
 
-                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), { 
-                    catalogo: catalogoPlataformasEstructura, 
+                // Read-Before-Write para no perder ninguna plataforma que exista en la nube
+                try {
+                    const docTarPrev = await getDoc(doc(db, "tcl_streaming_core", "tarifas_config"));
+                    if (docTarPrev.exists()) {
+                        const prevData = docTarPrev.data() || {};
+                        if (prevData.catalogo && typeof prevData.catalogo === 'object') {
+                            Object.keys(prevData.catalogo).forEach(ck => {
+                                if (!catalogoPlataformasEstructura[ck]) {
+                                    catalogoPlataformasEstructura[ck] = prevData.catalogo[ck];
+                                }
+                            });
+                        }
+                        catalogoNubeConfirmado = true;
+                    }
+                } catch(e) {}
+
+                guardarCatalogoLocalCache();
+
+                await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), {
+                    catalogo: catalogoParcialMerge,
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
-                });
+                }, { merge: true });
                 
                 window.construirEstructurasDinamicasInterfaces();
                 alert(`✨ ¡Tarifas actualizadas en la web!\n\nTasa USDT: ${tasaUsdtActualSincro} Bs\nTasa USDT COP: ${tasaUsdtCopActualSincro.toLocaleString('es-CO')} COP`);
@@ -7434,9 +7568,18 @@ window.recalcularTasasBolivaresAdmin = function() {
                     document.getElementById('cfg-leyenda-grupos-custom').value = leyendaCustomGrupos; document.getElementById('cfg-leyenda-estados-custom').value = leyendaCustomEstados;
                 }
                 if(docTar.exists()) { 
-                    const dataT = docTar.data();
-                    if(dataT.catalogo) { catalogoPlataformasEstructura = dataT.catalogo; }
-                    else { catalogoPlataformasEstructura = dataT; }
+                    const dataT = docTar.data() || {};
+                    if (dataT.catalogo && typeof dataT.catalogo === 'object' && Object.keys(dataT.catalogo).length > 0) {
+                        catalogoPlataformasEstructura = dataT.catalogo;
+                        catalogoNubeConfirmado = true;
+                        guardarCatalogoLocalCache();
+                    } else if (!dataT.catalogo && !dataT.tasaUsdt && !dataT.tasaUsdtCop && Object.keys(dataT).length > 0) {
+                        catalogoPlataformasEstructura = dataT;
+                        catalogoNubeConfirmado = true;
+                        guardarCatalogoLocalCache();
+                    } else {
+                        catalogoNubeConfirmado = true;
+                    }
                     
                     if(dataT.tasaUsdt) {
                         tasaUsdtActualSincro = parseFloat(dataT.tasaUsdt);
@@ -7457,6 +7600,12 @@ window.recalcularTasasBolivaresAdmin = function() {
             } catch(e) {
                 const cacheStr = localStorage.getItem('tcl_str_cache');
                 if(cacheStr) localStreamingClientesArr = JSON.parse(cacheStr);
+                try {
+                    const cacheCat = JSON.parse(localStorage.getItem('tcl_catalogo_cache') || 'null');
+                    if (cacheCat && typeof cacheCat === 'object' && Object.keys(cacheCat).length > 0 && !cacheCat.tasaUsdt) {
+                        catalogoPlataformasEstructura = cacheCat;
+                    }
+                } catch(e2) {}
                 window.construirEstructurasDinamicasInterfaces();
                 window.renderizarMonitorMembresiasAdmin();
             }
@@ -9923,15 +10072,16 @@ window.pintarTasasInmediatasDesdeCache = function() {
             const modal = document.getElementById('modal-configurar-meses-tarifa');
             if (modal) modal.classList.add('hidden');
 
-            // Guardar automáticamente en Firebase Firestore para blindar el cambio
+            guardarCatalogoLocalCache();
+            // Guardar solo la duración de esa plataforma en Firebase con merge para proteger el resto del catálogo
             try {
                 await setDoc(doc(db, "tcl_streaming_core", "tarifas_config"), {
-                    catalogo: catalogoPlataformasEstructura,
+                    catalogo: { [platKeyEnEdicionMeses]: { meses: numMeses } },
                     tasaUsdt: tasaUsdtActualSincro,
                     tasaUsdtCop: tasaUsdtCopActualSincro,
                     ultimaActualizacion: Date.now()
-                });
-                console.log(`Meses de ${platKeyEnEdicionMeses} guardados en Firebase:`, numMeses);
+                }, { merge: true });
+                console.log(`Meses de ${platKeyEnEdicionMeses} guardados en Firebase (merge seguro):`, numMeses);
             } catch(e) {
                 console.warn("Fallo guardado de meses en Firebase:", e);
             }
@@ -10158,15 +10308,13 @@ ${nomPlat} quedó configurado para ${numMeses} ${numMeses === 1 ? 'Mes' : 'Meses
             }, 2500);
 
             try {
-                // 1. Descarga Streaming Firebase con límite de tiempo
-                await ejecutarConTimeout(window.descargarBaseStreamingFirebaseCompleta(), 3000);
-
-                // 2. Descarga Completa PubliTasa Pro Firebase
-                await ejecutarConTimeout(window.descargarBasePubliTasaFirebaseCompleta(), 3000);
-
-                // 3. Descarga Completa Calculadora Master Firebase
-                await ejecutarConTimeout(window.descargarBaseCalculadoraFirebaseCompleta(), 3000);
-                setTimeout(() => window.descargarBaseNequiFirebaseCompleta(), 3500);
+                // Descargas en paralelo con margen de 6s para redes móviles lentas (las promesas siguen actualizando al llegar)
+                await Promise.allSettled([
+                    ejecutarConTimeout(window.descargarBaseStreamingFirebaseCompleta(), 6000),
+                    ejecutarConTimeout(window.descargarBasePubliTasaFirebaseCompleta(), 6000),
+                    ejecutarConTimeout(window.descargarBaseCalculadoraFirebaseCompleta(), 6000)
+                ]);
+                setTimeout(() => window.descargarBaseNequiFirebaseCompleta(), 2000);
                 
                 window.recalcularCarpetasYChismoseadorDinamico();
 
@@ -10184,7 +10332,7 @@ ${nomPlat} quedó configurado para ${numMeses} ${numMeses === 1 ? 'Mes' : 'Meses
                 }
 
                 clearTimeout(timerSeguridadModal);
-                actualizarEstadoVisualConexion(true);
+                actualizarEstadoVisualConexion(catalogoNubeConfirmado, catalogoNubeConfirmado ? "" : "Modo rápido activado. Datos seguros desde caché local.");
             } catch(e) {
                 console.warn("Inicio en modo seguro/local:", e);
                 window.recalcularCarpetasYChismoseadorDinamico();
