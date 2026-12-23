@@ -81,6 +81,14 @@
             touch-action: manipulation;
         }
 
+        .logo-invert-light {
+            filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+        }
+
+        .acc-chevron {
+            transition: transform 0.2s ease;
+        }
+
     </style>
 </head>
 <body class="min-h-screen overflow-x-hidden no-scrollbar flex flex-col justify-between w-full">
@@ -128,7 +136,7 @@
                         <i class="fa-solid fa-camera"></i>
                     </div>
                     <div>
-                        <span class="text-xs font-black uppercase block">📸 Solo Flyer para Estado</span>
+                        <span class="text-xs font-black uppercase block">Solo Flyer para Estado</span>
                         <span class="text-[9px] text-red-100 font-normal block leading-tight">Genera y descarga la imagen en HD limpia sin letras ni textos.</span>
                     </div>
                 </button>
@@ -139,7 +147,7 @@
                         <i class="fa-solid fa-users"></i>
                     </div>
                     <div>
-                        <span class="text-xs font-black uppercase block">👥 Enviar a Grupos de WhatsApp</span>
+                        <span class="text-xs font-black uppercase block">Enviar a Grupos de WhatsApp</span>
                         <span class="text-[9px] text-emerald-100 font-normal block leading-tight">Flyer HD + texto comercial persuasivo con catálogo y garantía.</span>
                     </div>
                 </button>
@@ -161,12 +169,12 @@
             <div class="grid grid-cols-2 gap-2.5 pt-1 font-bold">
                 <button onclick="document.getElementById('modal-selector-tipo-estado').classList.add('hidden'); window.generarYCompartirImagenEstadoWhatsApp('APERTURA');" class="bg-gradient-to-b from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white p-3 rounded-2xl flex flex-col items-center gap-1.5 shadow-lg btn-interactive">
                     <i class="fa-solid fa-sun text-amber-300 text-lg"></i>
-                    <span class="text-xs font-black uppercase">🌅 Apertura</span>
+                    <span class="text-xs font-black uppercase">Apertura</span>
                     <span class="text-[8px] text-cyan-200 font-normal">Para la mañana</span>
                 </button>
                 <button onclick="document.getElementById('modal-selector-tipo-estado').classList.add('hidden'); window.generarYCompartirImagenEstadoWhatsApp('CIERRE');" class="bg-gradient-to-b from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white p-3 rounded-2xl flex flex-col items-center gap-1.5 shadow-lg btn-interactive">
                     <i class="fa-solid fa-moon text-amber-200 text-lg"></i>
-                    <span class="text-xs font-black uppercase">🌆 Cierre</span>
+                    <span class="text-xs font-black uppercase">Cierre</span>
                     <span class="text-[8px] text-emerald-200 font-normal">Para la tarde/noche</span>
                 </button>
             </div>
@@ -250,7 +258,7 @@
                 </div>
 
                 <!-- FILA 2: BOTONERA DE ACCIONES Y MÓDULOS 100% VISIBLES SIN APRETARSE -->
-                <div class="grid grid-cols-4 gap-1.5 w-full">
+                <div id="nav-fila-accesos-publicos" class="grid grid-cols-4 gap-1.5 w-full">
                     <!-- BOTÓN INSTALAR PWA -->
                     <button onclick="window.instalarAppDispositivo()" title="Instalar en Pantalla Principal" class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-black text-[9px] sm:text-[10px] py-1.5 rounded-xl uppercase tracking-wider flex items-center justify-center gap-1 transition-all shadow-md border border-emerald-400/40 btn-interactive truncate">
                         <i class="fa-solid fa-mobile-screen-button"></i> <span>App</span>
@@ -275,14 +283,14 @@
         </header>
 
         <!-- ANUNCIO REGLA DE ORO -->
-        <div class="bg-gradient-to-r from-red-950 via-neutral-950 to-red-950 text-center py-2 px-3 border-b border-red-900/30 w-full">
+        <div id="banner-regla-oro-publico" class="bg-gradient-to-r from-red-950 via-neutral-950 to-red-950 text-center py-2 px-3 border-b border-red-900/30 w-full">
             <p class="text-[9px] sm:text-xs font-bold text-slate-200 uppercase tracking-wide">
                 📌 <span class="text-red-500 font-black">Regla de Oro:</span> Todas las membresías son el alquiler de un servicio mensual. Deben renovarse 1 día antes del vencimiento.
             </p>
         </div>
 
         <!-- MÉTODOS DE PAGO BANNER -->
-        <div class="max-w-6xl mx-auto px-2.5 sm:px-3 pt-3 w-full">
+        <div id="banner-metodos-pago-publico" class="max-w-6xl mx-auto px-2.5 sm:px-3 pt-3 w-full">
             <div class="bg-neutral-950/40 border border-neutral-900 rounded-2xl py-2 px-3 text-center">
                 <p class="text-[9px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wide">
                     💳 <span class="text-white">Métodos de Pago:</span> Bolívares (Pago Móvil) | Binance USDT | Zinli | Nequi | PayPal
@@ -314,10 +322,10 @@
                         </div>
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <span id="badge-publitasa-estado" class="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1">
+                                <span id="badge-publitasa-estado" class="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 whitespace-nowrap">
                                     <i class="fa-solid fa-bolt text-emerald-400"></i> SERVICIO EN VIVO
                                 </span>
-                                <span id="lbl-tarjeta-publitasa-precio-min" class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider font-mono">
+                                <span id="lbl-tarjeta-publitasa-precio-min" class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider font-mono whitespace-nowrap">
                                     Desde 5,00 USDT
                                 </span>
                             </div>
@@ -347,10 +355,10 @@
                         </div>
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <span class="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1">
-                                    <i class="fa-solid fa-bolt text-emerald-400"></i> SERVICIO DE CAJA COMERCIAL
+                                <span class="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 whitespace-nowrap">
+                                    <i class="fa-solid fa-bolt text-emerald-400"></i> CAJA COMERCIAL
                                 </span>
-                                <span id="lbl-tarjeta-calc-precio-min" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider font-mono">
+                                <span id="lbl-tarjeta-calc-precio-min" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[7.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider font-mono whitespace-nowrap">
                                     Desde 5,00 USDT
                                 </span>
                             </div>
@@ -380,6 +388,13 @@
                         <i class="fa-solid fa-fire text-red-500 animate-pulse text-xs"></i>
                     </h2>
                 </div>
+            </div>
+
+            <!-- NOTA ÚNICA DE TASA Y NEQUI (EVITA REPETICIÓN EN CADA TARJETA) -->
+            <div class="max-w-6xl mx-auto px-2.5 sm:px-4 w-full -mt-2">
+                <p class="text-[10px] sm:text-[11px] text-amber-300/95 font-bold text-center bg-amber-950/25 border border-amber-500/30 rounded-xl py-1.5 px-3 tracking-wide">
+                    <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Tasa oficial del día. Pagos en pesos únicamente por Nequi (no se reciben pesos en efectivo).
+                </p>
             </div>
 
             <main class="max-w-6xl mx-auto px-2.5 sm:px-4 py-1 w-full">
@@ -595,7 +610,7 @@
                         </label>
                         <textarea id="edit-succion-bruta-textarea" rows="2" placeholder="Pegue el bloque de texto bruto aquí..." class="w-full bg-neutral-900 border border-neutral-800 text-white p-2.5 rounded-xl font-mono text-[10.5px] focus:outline-none focus:border-amber-500 resize-y no-scrollbar"></textarea>
                         <button type="button" onclick="window.procesarSuccionLegoEditor()" class="w-full bg-neutral-900 border border-amber-500/50 hover:bg-neutral-800 text-amber-400 font-black text-[10px] py-2 rounded-xl uppercase tracking-wider transition-all btn-interactive">
-                            Separar Datos en Formulario ⚡
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Separar Datos en Formulario
                         </button>
                     </div>
                     
@@ -624,11 +639,11 @@
                             <i class="fa-solid fa-envelope-open-text text-emerald-400"></i> Modalidad de Activación (Spotify / Gemini Pro)
                         </label>
                         <select id="edit-field-tipo-activacion" onchange="window.alCambiarTipoActivacionEditorFormulario()" class="w-full bg-neutral-900 border border-neutral-800 text-white p-2.5 rounded-xl font-bold text-xs focus:outline-none focus:border-emerald-500 uppercase">
-                            <option value="CORREO">📧 Activación por Correo (Correo + Usuario + Clave)</option>
-                            <option value="INVITACION">✉️ Activación por Invitación (Servicio por Invitación)</option>
+                            <option value="CORREO">Activación por Correo (Correo + Usuario + Clave)</option>
+                            <option value="INVITACION">Activación por Invitación (Servicio por Invitación)</option>
                         </select>
                         <p id="edit-nota-servicio-invitacion" class="hidden text-[9.5px] text-amber-300 font-bold bg-amber-950/30 border border-amber-500/30 px-2.5 py-1.5 rounded-xl">
-                            ✉️ SERVICIO POR INVITACIÓN — Solo se requiere el correo del cliente y el tiempo contratado (1 a 12 meses).
+                            <i class="fa-solid fa-envelope-open-text mr-1"></i> SERVICIO POR INVITACIÓN — Solo se requiere el correo del cliente y el tiempo contratado (1 a 12 meses).
                         </p>
                     </div>
 
@@ -1170,21 +1185,23 @@
                     <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5 uppercase">Servidores de Despacho</h2>
                 </div>
 
-                <div class="bg-neutral-950 border border-neutral-800 p-1 rounded-2xl flex flex-wrap gap-1.5 w-full sm:w-auto">
-                    <button onclick="window.cambiarParticionAdmin('streaming')" id="btn-particion-streaming" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-red-600 text-white transition-all btn-interactive">
-                        🎬 Streaming
-                    </button>
-                    <button onclick="window.cambiarParticionAdmin('publitasa')" id="btn-particion-publitasa" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-amber-400 border border-neutral-800 hover:border-amber-500/50 transition-all btn-interactive">
-                        📊 PubliTasa Pro
-                    </button>
-                    <button onclick="window.cambiarParticionAdmin('calculadora')" id="btn-particion-calculadora" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-emerald-400 border border-neutral-800 hover:border-emerald-500/50 transition-all btn-interactive">
-                        🧮 Calculadora Master
-                    </button>
-                    <button onclick="window.cambiarParticionAdmin('nequi')" id="btn-particion-nequi" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-purple-400 border border-neutral-800 hover:border-purple-500/50 transition-all btn-interactive">
-                        🟣 Caja Nequi
-                    </button>
-                    <button type="button" onclick="window.abrirModalListaPreciosWhatsApp()" id="btn-capsula-lista-precios" title="Enviar Lista de Cuentas y Precios por WhatsApp" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-amber-400 border border-amber-500/50 hover:bg-amber-950/40 hover:border-amber-400 transition-all btn-interactive flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-list-check text-amber-400"></i> <span>Lista Precios</span>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                    <div class="bg-neutral-950 border border-neutral-800 p-1 rounded-2xl grid grid-cols-2 sm:flex sm:flex-nowrap gap-1.5 w-full sm:w-auto">
+                        <button onclick="window.cambiarParticionAdmin('streaming')" id="btn-particion-streaming" class="px-3 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-red-600 text-white transition-all flex items-center justify-center gap-1.5 whitespace-nowrap btn-interactive">
+                            <i class="fa-solid fa-film text-[10px]"></i> <span>Streaming</span>
+                        </button>
+                        <button onclick="window.cambiarParticionAdmin('publitasa')" id="btn-particion-publitasa" class="px-3 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-amber-400 border border-neutral-800 hover:border-amber-500/50 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap btn-interactive">
+                            <i class="fa-solid fa-chart-line text-[10px]"></i> <span>PubliTasa Pro</span>
+                        </button>
+                        <button onclick="window.cambiarParticionAdmin('calculadora')" id="btn-particion-calculadora" class="px-3 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-emerald-400 border border-neutral-800 hover:border-emerald-500/50 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap btn-interactive">
+                            <i class="fa-solid fa-calculator text-[10px]"></i> <span>Calculadora</span>
+                        </button>
+                        <button onclick="window.cambiarParticionAdmin('nequi')" id="btn-particion-nequi" class="px-3 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-purple-400 border border-neutral-800 hover:border-purple-500/50 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap btn-interactive">
+                            <i class="fa-solid fa-wallet text-[10px]"></i> <span>Caja Nequi</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="window.abrirModalListaPreciosWhatsApp()" id="btn-capsula-lista-precios" title="Enviar Lista de Cuentas y Precios por WhatsApp" class="px-3.5 py-2 rounded-2xl text-[9.5px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/50 hover:bg-amber-500/20 hover:border-amber-400 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shadow-md btn-interactive">
+                        <i class="fa-solid fa-list-check text-amber-400"></i> <span>Lista de Precios</span>
                     </button>
                 </div>
 
@@ -1204,32 +1221,11 @@
                 </div>
             </div>
 
-                        <!-- SELECTOR DE VISIBILIDAD DE MONEDAS EN VITRINA (CHULITOS SOLICITADOS) -->
-            <div class="w-full bg-neutral-900 border border-neutral-800 p-2.5 sm:p-3 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 text-xs font-bold shadow-md mb-3">
-                <span class="text-slate-400 uppercase text-[9px] sm:text-[10px] font-black tracking-wider flex items-center gap-1.5">
-                    <i class="fa-solid fa-eye text-red-500 text-xs"></i> Mostrar Precios en Vitrina:
-                </span>
-                <div class="flex items-center gap-3 sm:gap-5 flex-wrap">
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
-                        <input type="checkbox" id="chk-mostrar-usdt" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-red-600 cursor-pointer" checked>
-                        <span>Mostrar en USDT</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
-                        <input type="checkbox" id="chk-mostrar-cop" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-amber-500 cursor-pointer" checked>
-                        <span>Mostrar en Pesos</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
-                        <input type="checkbox" id="chk-mostrar-bs" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-emerald-500 cursor-pointer" checked>
-                        <span>Mostrar en Bolívares</span>
-                    </label>
-                </div>
-            </div>
-
             <!-- BLOQUE DE STREAMING (PARTICIÓN 1) -->
             <div id="bloque-admin-particion-streaming" class="space-y-5 w-full">
                 <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-3xl space-y-2.5 w-full">
                     <h3 class="text-[9.5px] font-black text-amber-500 uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation animate-pulse"></i> Tablero de Alertas Tempranas e Indicadores de Vencimiento</h3>
-                    <div id="wrapper-chismoseador-burbujas" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5 sm:gap-2 w-full"></div>
+                    <div id="wrapper-chismoseador-burbujas" class="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-1.5 sm:gap-2 w-full"></div>
                 </div>
 
                 <div class="space-y-2 w-full">
@@ -1242,7 +1238,7 @@
                         <div id="acc-lego-parser" class="hidden p-4 sm:p-5 border-t border-neutral-800 space-y-3.5 bg-neutral-950/40 w-full">
                             <div class="space-y-2">
                                 <textarea id="succion-bruta-textarea" rows="3" placeholder="Pegue el bloque de texto bruto del proveedor completo aquí..." class="w-full bg-neutral-950 border border-neutral-800 text-white p-2.5 rounded-xl font-mono text-[10px] focus:outline-none focus:border-red-600 no-scrollbar resize-y"></textarea>
-                                <button onclick="window.procesarSuccionLegoInteligenteTexto()" class="w-full bg-neutral-900 border border-neutral-800 hover:border-red-600/30 text-slate-300 font-black text-[10px] py-2 rounded-xl uppercase tracking-wider transition-all btn-interactive">Separar Datos en Planilla ⚡</button>
+                                <button onclick="window.procesarSuccionLegoInteligenteTexto()" class="w-full bg-neutral-900 border border-neutral-800 hover:border-red-600/30 text-slate-300 font-black text-[10px] py-2 rounded-xl uppercase tracking-wider transition-all btn-interactive"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i> Separar Datos en Planilla</button>
                             </div>
                             <div class="space-y-3 text-xs font-bold text-slate-800 w-full">
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
@@ -1259,7 +1255,7 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="text-[8.5px] text-amber-400 uppercase block mb-1">📅 Fecha Activación (Calendario)</label>
+                                        <label class="text-[8.5px] text-amber-400 uppercase flex items-center gap-1 mb-1"><i class="fa-regular fa-calendar-days"></i> Fecha Activación</label>
                                         <input type="date" id="field-fecha-activacion-str" class="w-full bg-neutral-950 border border-amber-500/40 text-amber-400 font-mono p-2.5 rounded-xl focus:outline-none">
                                     </div>
                                 </div>
@@ -1270,18 +1266,18 @@
                                         <i class="fa-solid fa-envelope-open-text text-emerald-400"></i> Modalidad de Activación (Spotify / Gemini Pro)
                                     </label>
                                     <select id="field-tipo-activacion" onchange="window.alCambiarTipoActivacionFormulario()" class="w-full bg-neutral-900 border border-neutral-800 text-white p-2.5 rounded-xl font-bold text-xs focus:outline-none focus:border-emerald-500 uppercase">
-                                        <option value="CORREO">📧 Activación por Correo (Correo + Usuario + Clave)</option>
-                                        <option value="INVITACION">✉️ Activación por Invitación (Servicio por Invitación)</option>
+                                        <option value="CORREO">Activación por Correo (Correo + Usuario + Clave)</option>
+                                        <option value="INVITACION">Activación por Invitación (Servicio por Invitación)</option>
                                     </select>
                                     <p id="nota-servicio-invitacion" class="hidden text-[9.5px] text-amber-300 font-bold bg-amber-950/30 border border-amber-500/30 px-2.5 py-1.5 rounded-xl">
-                                        ✉️ SERVICIO POR INVITACIÓN — Solo se requiere el correo del cliente y el tiempo contratado (1 a 12 meses).
+                                        <i class="fa-solid fa-envelope-open-text mr-1"></i> SERVICIO POR INVITACIÓN — Solo se requiere el correo del cliente y el tiempo contratado (1 a 12 meses).
                                     </p>
                                 </div>
 
                                 <!-- SELECCIÓN DE CUENTAS FIJAS PROPIETARIAS CON BOTÓN ELIMINAR X -->
                                 <div id="wrapper-cuentas-fijas-selector" class="hidden bg-neutral-950 p-3 rounded-2xl border border-red-900/40 space-y-2 w-full">
                                     <label class="text-[9px] text-amber-400 font-black uppercase tracking-wider block flex items-center gap-1.5">
-                                        <i class="fa-solid fa-star text-amber-400"></i> Cuentas Fijas Propietarias (Toque una para cargar o ❌ para borrar)
+                                        <i class="fa-solid fa-star text-amber-400"></i> Cuentas Fijas Propietarias (Toque una para cargar o la X para borrar)
                                     </label>
                                     <div id="grid-pildoras-cuentas-fijas" class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
                                     </div>
@@ -1305,20 +1301,49 @@
                                         <input type="text" id="field-cliente-dir" placeholder="Dirección / Sector" class="w-full bg-neutral-900 border border-neutral-800 text-white p-2 rounded-lg text-[11px] focus:outline-none uppercase">
                                     </div>
                                 </div>
-                                <button onclick="window.ejecutarCargaPerfilStreamingFirebase()" class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-black py-3.5 rounded-xl uppercase tracking-wider btn-interactive">Crear Perfil e Inyectar 🔒</button>
+                                <button onclick="window.ejecutarCargaPerfilStreamingFirebase()" class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-black py-3.5 rounded-xl uppercase tracking-wider btn-interactive"><i class="fa-solid fa-lock mr-1"></i> Crear Perfil e Inyectar</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ACCORDION 2: REGULADOR PRECIOS STREAMING INCLUYENDO PUBLITASA PRO -->
+                    <!-- SELECTOR DE VISIBILIDAD DE MONEDAS EN VITRINA (SOLO EN STREAMING) -->
+                    <div class="w-full bg-neutral-900 border border-neutral-800 p-2.5 sm:p-3 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-bold shadow-md">
+                        <span class="text-slate-400 uppercase text-[9px] sm:text-[10px] font-black tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye text-red-500 text-xs"></i> Mostrar Precios en Vitrina:
+                        </span>
+                        <div class="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-5 w-full sm:w-auto text-[10.5px] sm:text-xs">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none whitespace-nowrap">
+                                <input type="checkbox" id="chk-mostrar-usdt" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-red-600 cursor-pointer" checked>
+                                <span>USDT</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none whitespace-nowrap">
+                                <input type="checkbox" id="chk-mostrar-cop" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-amber-500 cursor-pointer" checked>
+                                <span>Pesos</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none whitespace-nowrap">
+                                <input type="checkbox" id="chk-mostrar-bs" onchange="window.alCambiarMonedasVisibles()" class="rounded w-4 h-4 accent-emerald-500 cursor-pointer" checked>
+                                <span>Bolívares</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ACCORDION 2: REGULADOR PRECIOS STREAMING + SISTEMAS PRO -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden w-full">
                         <button onclick="window.toggleModuloAcordeon('acc-tarifador')" class="w-full flex justify-between items-center px-4 py-3 font-black text-[10.5px] sm:text-[11px] uppercase tracking-wide text-slate-300 hover:bg-neutral-800 transition-all btn-interactive">
                             <span><i class="fa-solid fa-sliders text-red-500 mr-2"></i> Regulador Dinámico de Tarifas Globales Web</span>
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </button>
                         <div id="acc-tarifador" class="hidden p-3.5 sm:p-4 border-t border-neutral-800 bg-neutral-950/40 space-y-3 w-full">
-                            <div id="wrapper-inputs-tarifador-dinamico" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 w-full"></div>
-                            <button onclick="window.salvarTarifasPublicasDinamicas()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-5 py-2.5 rounded-xl uppercase tracking-wider block ml-auto btn-interactive">Actualizar Precios Web</button>
+                            <div id="wrapper-inputs-tarifador-dinamico" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 w-full items-stretch"></div>
+                            <div class="space-y-2 pt-2 border-t border-neutral-800/80">
+                                <span class="text-[9px] text-amber-400 font-black uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-layer-group"></i> Sistemas Pro (Precio Base Mensual)
+                                </span>
+                                <div id="wrapper-inputs-tarifador-sistemas-pro" class="grid grid-cols-2 gap-2 w-full items-stretch"></div>
+                            </div>
+                            <button onclick="window.salvarTarifasPublicasDinamicas()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-5 py-2.5 rounded-xl uppercase tracking-wider flex items-center justify-center gap-1.5 w-full sm:w-auto sm:ml-auto btn-interactive">
+                                <i class="fa-solid fa-floppy-disk"></i> Actualizar Precios Web
+                            </button>
                         </div>
                     </div>
 
@@ -1329,39 +1354,41 @@
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </button>
                         <div id="acc-add-plataforma" class="hidden p-4 sm:p-5 border-t border-neutral-800 bg-neutral-950/40 space-y-3 text-xs font-bold text-slate-300 w-full">
-                            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 w-full">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full">
                                 <div>
                                     <label class="block mb-1 text-[8.5px] text-slate-500 uppercase">ID Único (Ej: VIX, SPOTIFY)</label>
-                                    <input type="text" id="new-plat-id" placeholder="ID..." class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white font-mono uppercase">
+                                    <input type="text" id="new-plat-id" placeholder="Ej: SPOTIFY" class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white font-mono uppercase focus:outline-none focus:border-red-600">
                                 </div>
                                 <div>
                                     <label class="block mb-1 text-[8.5px] text-slate-500 uppercase">Nombre Comercial</label>
-                                    <input type="text" id="new-plat-nombre" placeholder="Ej: Vix Premium..." class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white">
+                                    <input type="text" id="new-plat-nombre" placeholder="Ej: Vix Premium..." class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white focus:outline-none focus:border-red-600">
                                 </div>
                                 <div>
                                     <label class="block mb-1 text-[8.5px] text-slate-500 uppercase">Precio USDT</label>
-                                    <input type="number" id="new-plat-precio" value="5.00" step="0.1" class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white font-mono">
+                                    <input type="number" id="new-plat-precio" value="5.00" step="0.1" class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white font-mono focus:outline-none focus:border-red-600">
                                 </div>
                                 <div>
                                     <label class="block mb-1 text-[8.5px] text-amber-400 uppercase font-black">Duración (Meses)</label>
-                                    <input type="number" id="new-plat-meses" value="1" min="1" max="24" class="w-full bg-neutral-950 border border-amber-500/50 p-2 rounded-xl text-amber-300 font-mono font-bold">
+                                    <input type="number" id="new-plat-meses" value="1" min="1" max="24" class="w-full bg-neutral-950 border border-amber-500/50 p-2 rounded-xl text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400">
                                 </div>
-                                <div>
-                                    <label class="block mb-1 text-[8.5px] text-slate-500 uppercase">Logo (Subir archivo o Link)</label>
-                                    <div class="flex gap-1.5">
-                                        <input type="file" id="in-file-logo-auto" accept="image/*" class="hidden" onchange="window.procesarYLimpiarLogoAuto(event)">
-                                        <button type="button" onclick="document.getElementById('in-file-logo-auto').click()" class="bg-neutral-800 hover:bg-neutral-700 text-amber-400 border border-neutral-700 text-[10px] px-2.5 py-2 rounded-xl font-black uppercase shrink-0 btn-interactive flex items-center gap-1" title="Cargar y recortar fondo automáticamente">
-                                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Auto-Logo
-                                        </button>
-                                        <input type="text" id="new-plat-logo" placeholder="O pega link directo..." class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white font-mono text-xs">
-                                    </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-[8.5px] text-slate-500 uppercase">Logo (Subir imagen PNG/SVG o pegar enlace directo)</label>
+                                <div class="flex flex-col sm:flex-row gap-2 w-full">
+                                    <input type="file" id="in-file-logo-auto" accept="image/*" class="hidden" onchange="window.procesarYLimpiarLogoAuto(event)">
+                                    <button type="button" onclick="document.getElementById('in-file-logo-auto').click()" class="bg-neutral-800 hover:bg-neutral-700 text-amber-400 border border-amber-500/40 text-[10px] px-3.5 py-2.5 rounded-xl font-black uppercase shrink-0 btn-interactive flex items-center justify-center gap-1.5" title="Cargar y recortar fondo automáticamente">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Auto-Logo (Subir)
+                                    </button>
+                                    <input type="text" id="new-plat-logo" placeholder="Pega aquí el enlace directo del logo (https://...) o usa Auto-Logo" class="w-full bg-neutral-950 border border-neutral-800 px-3 py-2.5 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-amber-500">
                                 </div>
                             </div>
                             <div>
                                 <label class="block mb-1 text-[8.5px] text-slate-500 uppercase">Descripción Corta</label>
-                                <input type="text" id="new-plat-desc" placeholder="Descripción de venta..." class="w-full bg-neutral-950 border border-neutral-800 p-2 rounded-xl text-white">
+                                <input type="text" id="new-plat-desc" placeholder="Descripción comercial del servicio..." class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white focus:outline-none focus:border-red-600">
                             </div>
-                            <button onclick="window.ejecutarCreacionAutonomaNuevaPlataforma()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-5 py-2.5 rounded-xl uppercase tracking-wider block ml-auto btn-interactive">➕ Inyectar Plataforma al Catálogo</button>
+                            <button onclick="window.ejecutarCreacionAutonomaNuevaPlataforma()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-5 py-2.5 rounded-xl uppercase tracking-wider flex items-center justify-center gap-1.5 w-full sm:w-auto sm:ml-auto btn-interactive">
+                                <i class="fa-solid fa-plus"></i> Inyectar Plataforma al Catálogo
+                            </button>
                         </div>
                     </div>
 
@@ -1411,7 +1438,7 @@
                 <!-- BOTONERA MARKETING RÁPIDA -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
                     <button onclick="window.despacharMarketingMasivoWhatsApp('GRUPOS')" class="bg-neutral-950 border border-neutral-800 hover:border-neutral-700 text-white font-black p-3 rounded-xl uppercase tracking-wider text-[10.5px] flex items-center justify-center gap-2 btn-interactive shadow-md"><i class="fa-solid fa-users text-red-500"></i> Compartir Catálogo en Grupos</button>
-                    <button onclick="window.abrirModalSelectorFlyerStreaming()" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black p-3 rounded-xl uppercase tracking-wider text-[10.5px] flex items-center justify-center gap-2 btn-interactive shadow-xl"><i class="fa-solid fa-camera text-amber-300"></i> 📸 Generar Flyer HD (Estado o Grupos)</button>
+                    <button onclick="window.abrirModalSelectorFlyerStreaming()" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black p-3 rounded-xl uppercase tracking-wider text-[10.5px] flex items-center justify-center gap-2 btn-interactive shadow-xl"><i class="fa-solid fa-camera text-amber-300"></i> Generar Flyer HD (Estado o Grupos)</button>
                 </div>
 
                 <!-- ARCHIVADOR INTELIGENTE POR CARPETAS STREAMING -->
@@ -1419,14 +1446,14 @@
                     <div class="bg-neutral-900 border border-neutral-800 p-3.5 sm:p-4 rounded-3xl space-y-2.5 w-full">
                         <div class="flex justify-between items-center">
                             <span class="text-[9px] font-black tracking-widest text-slate-400 uppercase block"><i class="fa-solid fa-folder-tree text-red-500 mr-1"></i> Bóveda Central Filtrada de Suscriptores</span>
-                            <button onclick="window.alternarVistaArchivadosStreaming()" id="btn-toggle-anulados-str" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-red-900 text-[8.5px] sm:text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider btn-interactive">
-                                📂 Ver Bóveda Anulados
+                            <button onclick="window.alternarVistaArchivadosStreaming()" id="btn-toggle-anulados-str" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-red-900 text-[8.5px] sm:text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 btn-interactive">
+                                <i class="fa-solid fa-box-archive"></i> Ver Anulados
                             </button>
                         </div>
                         
                         <div class="relative w-full">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
-                            <input type="text" id="buscador-nombre-input" onkeyup="window.renderizarMonitorMembresiasAdmin()" placeholder="Escribe un nombre o teléfono para filtrar en tiempo real..." class="w-full bg-neutral-950 border border-neutral-800 text-white text-xs pl-9 pr-3.5 py-2.5 rounded-xl font-medium focus:outline-none focus:border-neutral-700 uppercase">
+                            <input type="text" id="buscador-nombre-input" onkeyup="window.renderizarMonitorMembresiasAdmin()" placeholder="Buscar nombre o teléfono..." class="w-full bg-neutral-950 border border-neutral-800 text-white text-xs pl-9 pr-3.5 py-2.5 rounded-xl font-medium focus:outline-none focus:border-neutral-700 uppercase">
                         </div>
 
                         <div id="wrapper-carpetas-filtros-botones" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2 pt-1 w-full"></div>
@@ -1437,287 +1464,340 @@
             </div>
 
             <!-- BLOQUE DE PUBLITASA PRO (PARTICIÓN 2 - PANEL MÁSTER) -->
-            <div id="bloque-admin-particion-publitasa" class="hidden space-y-5 w-full">
+            <div id="bloque-admin-particion-publitasa" class="hidden space-y-3.5 w-full">
 
-                <div class="bg-neutral-950 border border-neutral-800 p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 w-full">
+                <!-- DIFUSIÓN EQUILIBRADA: FLYER ARRIBA + 2x2 DEBAJO -->
+                <div class="bg-neutral-950 border border-neutral-800 p-3.5 sm:p-4 rounded-2xl space-y-3 w-full">
                     <div class="space-y-0.5 text-center sm:text-left">
-                        <span class="text-amber-400 font-black text-xs uppercase block">👁️ Difusión y Vista Previa del Monitor</span>
-                        <p class="text-[10px] text-slate-400">Enviar reporte diario, generar imagen para Estados o mandar propuesta comercial.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-                        <button onclick="window.abrirModalSeleccionEstado()" class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black text-xs px-3 py-2 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 btn-interactive">
-                            <i class="fa-solid fa-camera"></i> 📸 Flyer Estado
-                        </button>
-                        <button onclick="window.despacharReporteDiarioWhatsApp('APERTURA')" title="Publicar apertura de la mañana" class="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs px-3 py-2 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 btn-interactive">
-                            <i class="fa-solid fa-sun text-amber-300"></i> Apertura
-                        </button>
-                        <button onclick="window.despacharReporteDiarioWhatsApp('CIERRE')" title="Publicar cierre de la tarde/noche" class="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs px-3 py-2 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 btn-interactive">
-                            <i class="fa-solid fa-moon text-amber-200"></i> Cierre
-                        </button>
-                        <button onclick="window.despacharPublicidadPubliTasa('GRUPOS')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-black text-xs px-3 py-2 rounded-xl uppercase tracking-wider hover:border-amber-500/40 transition-all flex items-center gap-1.5 btn-interactive">
-                            <i class="fa-solid fa-users"></i> Pub. Grupos
-                        </button>
-                        <button onclick="window.despacharCotizacionProWhatsApp()" class="bg-gradient-to-r from-amber-400 to-amber-600 text-neutral-950 font-black text-xs px-3 py-2 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 btn-interactive">
-                            <i class="fa-solid fa-paper-plane"></i> Cotización Pro
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CONTROL OFICIAL COLOMBIA (TRM & EURO SFC) -->
-                <div class="bg-neutral-950 border-2 border-sky-500/50 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl w-full">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-gradient-to-br from-sky-400 to-blue-600 rounded-xl flex items-center justify-center text-neutral-950 text-lg font-black">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-white font-extrabold uppercase text-xs sm:text-sm">Control Oficial Colombia (TRM & Euro SFC)</h3>
-                            <p class="text-[9.5px] text-slate-400 uppercase">Superfinanciera de Colombia • Sincronización o Ajuste Manual</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Dólar TRM Oficial (COP)</label>
-                            <input type="number" id="pt-adm-trm-cop" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-sky-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-sky-500" placeholder="Ej: 3850">
-                        </div>
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Euro Colombia Oficial (COP)</label>
-                            <input type="number" id="pt-adm-eur-cop" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-sky-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-sky-500" placeholder="Ej: 4150">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
-                        <button onclick="window.sincronizarAutonomaTrmEnVivo()" class="bg-gradient-to-r from-sky-400 via-sky-500 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                            ⚡ Sincronizar TRM Oficial En Vivo
-                        </button>
-                        <button onclick="window.guardarTasaTrmManualPubliTasa()" class="bg-neutral-900 border border-sky-500/50 hover:bg-neutral-800 text-sky-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] transition-all btn-interactive">
-                            💾 Guardar Ajuste Manual TRM
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-neutral-950 border-2 border-amber-500/60 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl w-full">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center text-neutral-950 text-lg font-black">
-                            <i class="fa-solid fa-building-columns"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-white font-extrabold uppercase text-xs sm:text-sm">Control Banco Central de Venezuela (BCV)</h3>
-                            <p class="text-[9.5px] text-slate-400 uppercase">Sincronización Automática o Edición Manual Directa</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Dólar BCV (Bs)</label>
-                            <input type="number" id="pt-adm-bcv-usd" step="0.01" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 36.50">
-                        </div>
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Euro BCV (Bs)</label>
-                            <input type="number" id="pt-adm-bcv-eur" step="0.01" class="w-full bg-neutral-900 border border-neutral-800 text-amber-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 39.80">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
-                        <button onclick="window.sincronizarAutonomaBcvEnVivo()" class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                            ⚡ Sincronizar Tasa BCV Oficial
-                        </button>
-                        <button onclick="window.guardarTasaBcvManualPubliTasa()" class="bg-neutral-900 border border-amber-500/50 hover:bg-neutral-800 text-amber-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] transition-all btn-interactive">
-                            💾 Guardar Ajuste Manual BCV
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-neutral-950 border-2 border-emerald-500/40 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl w-full">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-emerald-500 rounded-xl flex items-center justify-center text-neutral-950 text-lg font-black">
-                            <i class="fa-solid fa-coins"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-white font-extrabold uppercase text-xs sm:text-sm">Ajuste Manual / En Vivo Binance USDT (P2P)</h3>
-                            <p class="text-[9.5px] text-slate-400 uppercase">SE COTIZA ENTRE LA BASE Y EL ESTIMADO SUPERIOR (+12 BS)</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Base USDT (Bs)</label>
-                            <input type="number" id="pt-adm-usdt-compra" value="800" step="1" oninput="window.calcularVentaBinanceAuto()" class="w-full bg-neutral-900 border border-neutral-800 text-emerald-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-emerald-500" placeholder="Ej: 800">
-                        </div>
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">TASA ESTIMADA SUPERIOR (+12 BS AUTO)</label>
-                            <input type="number" id="pt-adm-usdt-venta" value="812" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 812">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
-                        <button onclick="window.sincronizarBinanceUsdtEnVivoP2P()" class="bg-gradient-to-r from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                            ⚡ Sincronizar Binance P2P En Vivo
-                        </button>
-                        <button onclick="window.guardarTasaBinanceManualPubliTasa(false)" class="bg-neutral-900 border border-emerald-500/50 hover:bg-neutral-800 text-emerald-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] transition-all btn-interactive">
-                            💾 Publicar Tasa Manual
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-neutral-950 border-2 border-amber-500/40 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl w-full">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-amber-500 rounded-xl flex items-center justify-center text-neutral-950 text-lg font-black">
-                            <i class="fa-solid fa-building-columns"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-white font-extrabold uppercase text-xs sm:text-sm">Control de Casas de Cambio (Frontera)</h3>
-                            <p class="text-[9.5px] text-slate-400 uppercase">Actualización Manual Instantánea &bull; PubliTasaMK Pro</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Compran Dólar Efectivo (COP)</label>
-                            <input type="number" id="pt-adm-compra" value="3320" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Venden Dólar Efectivo (COP)</label>
-                            <input type="number" id="pt-adm-venta" value="3370" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
-                        </div>
-                    </div>
-                    <button onclick="window.guardarTasaFronteraPubliTasa()" class="w-full bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                        🚀 Publicar Tasas en App en Vivo
-                    </button>
-                </div>
-
-                <div class="bg-neutral-950 border-2 border-amber-500/60 rounded-3xl overflow-hidden shadow-xl w-full">
-                    <button onclick="window.toggleModuloAcordeon('acc-publitasa-tarifador')" class="w-full flex justify-between items-center px-4 py-3.5 font-black text-xs sm:text-sm uppercase tracking-wide text-white bg-neutral-900/80 hover:bg-neutral-900 transition-all border-b border-amber-500/20 btn-interactive">
-                        <span class="flex items-center gap-2">
-                            <span class="w-7 h-7 bg-amber-500/20 border border-amber-500/40 rounded-xl flex items-center justify-center text-amber-400 text-xs">
-                                <i class="fa-solid fa-sliders"></i>
-                            </span>
-                            <span class="text-left">
-                                <span class="block text-white">Regulador Dinámico de Tarifas Pro</span>
-                                <span class="block text-[8.5px] text-slate-400 font-normal">Pulsar para desplegar o recoger el panel de precios</span>
-                            </span>
+                        <span class="text-amber-400 font-black text-xs uppercase flex items-center justify-center sm:justify-start gap-1.5">
+                            <i class="fa-solid fa-bullhorn"></i> Difusión y Vista Previa del Monitor
                         </span>
-                        <i class="fa-solid fa-chevron-down text-amber-400 text-xs"></i>
-                    </button>
-
-                    <div id="acc-publitasa-tarifador" class="hidden p-4 sm:p-5 space-y-3.5 bg-neutral-950/90 border-t border-neutral-900 w-full">
-                        <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
-                            <p class="text-[9.5px] text-slate-400 font-medium">Edita los precios globales en USDT para actualizar la vitrina y los mensajes automáticos.</p>
-                            <button onclick="window.despacharCotizacionProWhatsApp()" class="bg-neutral-900 border border-amber-500/40 hover:border-amber-400 text-amber-400 text-[9px] font-black px-2.5 py-1 rounded-xl uppercase tracking-wider hidden sm:flex items-center gap-1 btn-interactive">
-                                <i class="fa-solid fa-paper-plane"></i> Probar Cotización
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold w-full">
-                            <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱 Plan 1 Equipo</span>
-                                <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
-                                    <span class="text-slate-500">Actual en Web:</span>
-                                    <strong id="lbl-tarifa-act-p1" class="text-amber-400 font-mono text-xs">5,00 USDT</strong>
-                                </div>
-                                <div>
-                                    <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
-                                    <input type="number" id="pt-cfg-p1" value="5.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
-                                </div>
-                            </div>
-
-                            <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱📱 Plan 2 Equipos</span>
-                                <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
-                                    <span class="text-slate-500">Actual en Web:</span>
-                                    <strong id="lbl-tarifa-act-p2" class="text-amber-400 font-mono text-xs">8,00 USDT</strong>
-                                </div>
-                                <div>
-                                    <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
-                                    <input type="number" id="pt-cfg-p2" value="8.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
-                                </div>
-                            </div>
-
-                            <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱📱📱 Plan 3 Equipos</span>
-                                <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
-                                    <span class="text-slate-500">Actual en Web:</span>
-                                    <strong id="lbl-tarifa-act-p3" class="text-amber-400 font-mono text-xs">12,00 USDT</strong>
-                                </div>
-                                <div>
-                                    <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
-                                    <input type="number" id="pt-cfg-p3" value="12.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-2 pt-1 w-full">
-                            <button onclick="window.salvarTarifasPubliTasaPro()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                                🚀 Guardar y Actualizar Precios Pro en Web
-                            </button>
-                            <button onclick="window.despacharCotizacionProWhatsApp()" class="sm:hidden bg-neutral-900 border border-amber-500/40 text-amber-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] btn-interactive">
-                                📲 Enviar Cotización al WhatsApp
-                            </button>
-                        </div>
+                        <p class="text-[10px] text-slate-400">Generar Flyer HD para estados, enviar reportes diarios o mandar cotización comercial.</p>
                     </div>
-                </div>
-
-                <div class="bg-neutral-900 border border-neutral-800 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl w-full">
-                    <div class="flex items-center gap-2 border-b border-neutral-800 pb-2.5">
-                        <i class="fa-solid fa-user-plus text-amber-400 text-base"></i>
-                        <h3 class="text-white font-black uppercase text-xs tracking-wider">Crear Nueva Licencia / Suscriptor Pro</h3>
-                    </div>
-                    
-                    <div class="space-y-3 text-xs font-bold w-full">
-                        <div>
-                            <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Nombre Comercial / Cliente</label>
-                            <input type="text" id="pt-cli-nombre" placeholder="Ej: Comercial La 5ta C.A." class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2 rounded-xl uppercase focus:outline-none focus:border-amber-500">
-                        </div>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
-                            <div>
-                                <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">WhatsApp (Con Código País)</label>
-                                <input type="text" id="pt-cli-tlf" placeholder="Ej: 584147357549" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
-                            </div>
-                            <div>
-                                <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Ubicación / Sector</label>
-                                <input type="text" id="pt-cli-dir" placeholder="Ej: Táriba / Cordero" class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2 rounded-xl uppercase focus:outline-none focus:border-amber-500">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
-                            <div>
-                                <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Ciclo de Suscripción (Meses)</label>
-                                <select id="pt-cli-meses" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 px-3.5 py-2 rounded-xl uppercase focus:outline-none">
-                                    <option value="1">1 Mes (Calendario)</option>
-                                    <option value="2">2 Meses (Calendario)</option>
-                                    <option value="3">3 Meses (Calendario)</option>
-                                    <option value="6">6 Meses (Calendario)</option>
-                                    <option value="12">12 Meses (Año Completo)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Límite Dispositivos (Anti-Share)</label>
-                                <select id="pt-cli-limite-equipos" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 px-3.5 py-2 rounded-xl uppercase focus:outline-none">
-                                    <option value="1">1 Teléfono Autorizado</option>
-                                    <option value="2">2 Teléfonos Autorizados</option>
-                                    <option value="3">3 Teléfonos Autorizados</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-[8.5px] text-amber-400 font-black uppercase mb-1 block">📅 Fecha Activación (Calendario)</label>
-                                <input type="date" id="pt-cli-fecha-activacion-str" class="w-full bg-neutral-950 border border-amber-500/40 text-amber-400 font-mono px-3.5 py-2 rounded-xl focus:outline-none">
-                            </div>
-                        </div>
-
-                        <button onclick="window.crearSuscriptorPubliTasaPro()" class="w-full bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-lg transition-all mt-1 btn-interactive">
-                            ➕ Generar Licencia e Inyectar a Firebase 🔒
+                    <div class="space-y-2 w-full">
+                        <button onclick="window.abrirModalSeleccionEstado()" class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 btn-interactive">
+                            <i class="fa-solid fa-camera"></i> Flyer Estado (HD)
                         </button>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
+                            <button onclick="window.despacharReporteDiarioWhatsApp('APERTURA')" title="Publicar apertura de la mañana" class="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-[10.5px] sm:text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-sun text-amber-300"></i> Apertura
+                            </button>
+                            <button onclick="window.despacharReporteDiarioWhatsApp('CIERRE')" title="Publicar cierre de la tarde/noche" class="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-[10.5px] sm:text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-moon text-amber-200"></i> Cierre
+                            </button>
+                            <button onclick="window.despacharPublicidadPubliTasa('GRUPOS')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-black text-[10.5px] sm:text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider hover:border-amber-500/40 transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-users"></i> Pub. Grupos
+                            </button>
+                            <button onclick="window.despacharCotizacionProWhatsApp()" class="bg-neutral-900 border border-amber-500/50 text-amber-300 font-black text-[10.5px] sm:text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider hover:bg-amber-950/30 transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-paper-plane"></i> Cotización
+                            </button>
+                        </div>
                     </div>
                 </div>
 
+                <!-- ACORDEONES COMPACTOS DE TASAS Y GESTIÓN (MUESTRAN VALOR EN VIVO EN CABECERA) -->
+                <div class="space-y-2 w-full">
+
+                    <!-- 1. CONTROL OFICIAL COLOMBIA (TRM & EURO SFC) -->
+                    <div class="bg-neutral-950 border border-sky-500/45 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-pt-trm')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/70 hover:bg-neutral-900 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-gradient-to-br from-sky-400 to-blue-600 rounded-xl flex items-center justify-center text-neutral-950 text-sm font-black shrink-0">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Colombia Oficial (TRM / Euro)</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Superfinanciera SFC</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="pt-badge-trm-live" class="text-[9.5px] sm:text-[10.5px] font-mono font-black text-sky-300 bg-sky-950/70 border border-sky-500/40 px-2 py-0.5 rounded-lg whitespace-nowrap">-- COP</span>
+                                <i class="fa-solid fa-chevron-down text-sky-400 text-[10px] acc-chevron"></i>
+                            </div>
+                        </button>
+                        <div id="acc-pt-trm" class="hidden p-4 border-t border-neutral-800 space-y-3 bg-neutral-950/90 w-full">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Dólar TRM Oficial (COP)</label>
+                                    <input type="number" id="pt-adm-trm-cop" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-sky-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-sky-500" placeholder="Ej: 3850">
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Euro Colombia Oficial (COP)</label>
+                                    <input type="number" id="pt-adm-eur-cop" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-sky-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-sky-500" placeholder="Ej: 4150">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
+                                <button onclick="window.sincronizarAutonomaTrmEnVivo()" class="bg-gradient-to-r from-sky-400 via-sky-500 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-bolt"></i> Sincronizar TRM En Vivo
+                                </button>
+                                <button onclick="window.guardarTasaTrmManualPubliTasa()" class="bg-neutral-900 border border-sky-500/50 hover:bg-neutral-800 text-sky-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar Ajuste Manual
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. CONTROL BCV VENEZUELA -->
+                    <div class="bg-neutral-950 border border-amber-500/50 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-pt-bcv')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/70 hover:bg-neutral-900 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center text-neutral-950 text-sm font-black shrink-0">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Banco Central (BCV)</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Dólar y Euro oficial</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="pt-badge-bcv-live" class="text-[9.5px] sm:text-[10.5px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded-lg whitespace-nowrap">-- Bs</span>
+                                <i class="fa-solid fa-chevron-down text-amber-400 text-[10px] acc-chevron"></i>
+                            </div>
+                        </button>
+                        <div id="acc-pt-bcv" class="hidden p-4 border-t border-neutral-800 space-y-3 bg-neutral-950/90 w-full">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Dólar BCV (Bs)</label>
+                                    <input type="number" id="pt-adm-bcv-usd" step="0.01" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 36.50">
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Euro BCV (Bs)</label>
+                                    <input type="number" id="pt-adm-bcv-eur" step="0.01" class="w-full bg-neutral-900 border border-neutral-800 text-amber-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 39.80">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
+                                <button onclick="window.sincronizarAutonomaBcvEnVivo()" class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-bolt"></i> Sincronizar Tasa BCV
+                                </button>
+                                <button onclick="window.guardarTasaBcvManualPubliTasa()" class="bg-neutral-900 border border-amber-500/50 hover:bg-neutral-800 text-amber-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar Ajuste Manual
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. BINANCE USDT (P2P) -->
+                    <div class="bg-neutral-950 border border-emerald-500/45 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-pt-binance')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/70 hover:bg-neutral-900 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-emerald-500 rounded-xl flex items-center justify-center text-neutral-950 text-sm font-black shrink-0">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Binance USDT (P2P)</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Rango base y estimado (+12 Bs)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="pt-badge-usdt-live" class="text-[9.5px] sm:text-[10.5px] font-mono font-black text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded-lg whitespace-nowrap">-- / -- Bs</span>
+                                <i class="fa-solid fa-chevron-down text-emerald-400 text-[10px] acc-chevron"></i>
+                            </div>
+                        </button>
+                        <div id="acc-pt-binance" class="hidden p-4 border-t border-neutral-800 space-y-3 bg-neutral-950/90 w-full">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Tasa Base USDT (Bs)</label>
+                                    <input type="number" id="pt-adm-usdt-compra" value="800" step="1" oninput="window.calcularVentaBinanceAuto()" class="w-full bg-neutral-900 border border-neutral-800 text-emerald-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-emerald-500" placeholder="Ej: 800">
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Estimado Superior (+12 Bs auto)</label>
+                                    <input type="number" id="pt-adm-usdt-venta" value="812" step="1" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500" placeholder="Ej: 812">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
+                                <button onclick="window.sincronizarBinanceUsdtEnVivoP2P()" class="bg-gradient-to-r from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-bolt"></i> Sincronizar P2P En Vivo
+                                </button>
+                                <button onclick="window.guardarTasaBinanceManualPubliTasa(false)" class="bg-neutral-900 border border-emerald-500/50 hover:bg-neutral-800 text-emerald-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-floppy-disk"></i> Publicar Tasa Manual
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. CASAS DE CAMBIO (FRONTERA CÚCUTA) -->
+                    <div class="bg-neutral-950 border border-amber-500/45 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-pt-frontera')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/70 hover:bg-neutral-900 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-amber-500 rounded-xl flex items-center justify-center text-neutral-950 text-sm font-black shrink-0">
+                                    <i class="fa-solid fa-right-left"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Casas de Cambio (Frontera)</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Cúcuta / La Parada (COP)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="pt-badge-frontera-live" class="text-[9.5px] sm:text-[10.5px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded-lg whitespace-nowrap">-- / --</span>
+                                <i class="fa-solid fa-chevron-down text-amber-400 text-[10px] acc-chevron"></i>
+                            </div>
+                        </button>
+                        <div id="acc-pt-frontera" class="hidden p-4 border-t border-neutral-800 space-y-3 bg-neutral-950/90 w-full">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Compran Dólar Efectivo (COP)</label>
+                                    <input type="number" id="pt-adm-compra" value="3320" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Venden Dólar Efectivo (COP)</label>
+                                    <input type="number" id="pt-adm-venta" value="3370" class="w-full bg-neutral-900 border border-neutral-800 text-amber-400 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
+                                </div>
+                            </div>
+                            <button onclick="window.guardarTasaFronteraPubliTasa()" class="w-full bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-paper-plane"></i> Publicar Tasas en App en Vivo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. REGULADOR DINÁMICO DE TARIFAS PRO -->
+                    <div class="bg-neutral-950 border border-amber-500/50 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-publitasa-tarifador')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/70 hover:bg-neutral-900 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-amber-500/20 border border-amber-500/40 rounded-xl flex items-center justify-center text-amber-400 text-sm shrink-0">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Regulador de Tarifas Pro</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Planes 1, 2 y 3 equipos</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="pt-badge-tarifa-live" class="text-[9.5px] sm:text-[10.5px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded-lg whitespace-nowrap">5.00 USDT</span>
+                                <i class="fa-solid fa-chevron-down text-amber-400 text-[10px] acc-chevron"></i>
+                            </div>
+                        </button>
+
+                        <div id="acc-publitasa-tarifador" class="hidden p-4 space-y-3.5 bg-neutral-950/90 border-t border-neutral-800 w-full">
+                            <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
+                                <p class="text-[9.5px] text-slate-400 font-medium">Edita los precios globales en USDT para actualizar la vitrina y las cotizaciones.</p>
+                                <button onclick="window.despacharCotizacionProWhatsApp()" class="bg-neutral-900 border border-amber-500/40 hover:border-amber-400 text-amber-400 text-[9px] font-black px-2.5 py-1 rounded-xl uppercase tracking-wider hidden sm:flex items-center gap-1 btn-interactive">
+                                    <i class="fa-solid fa-paper-plane"></i> Probar
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold w-full">
+                                <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
+                                    <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-mobile-screen"></i> Plan 1 Equipo</span>
+                                    <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
+                                        <span class="text-slate-500">Actual en Web:</span>
+                                        <strong id="lbl-tarifa-act-p1" class="text-amber-400 font-mono text-xs">5,00 USDT</strong>
+                                    </div>
+                                    <div>
+                                        <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
+                                        <input type="number" id="pt-cfg-p1" value="5.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
+                                    </div>
+                                </div>
+
+                                <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
+                                    <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-tablet-screen-button"></i> Plan 2 Equipos</span>
+                                    <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
+                                        <span class="text-slate-500">Actual en Web:</span>
+                                        <strong id="lbl-tarifa-act-p2" class="text-amber-400 font-mono text-xs">8,00 USDT</strong>
+                                    </div>
+                                    <div>
+                                        <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
+                                        <input type="number" id="pt-cfg-p2" value="8.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
+                                    </div>
+                                </div>
+
+                                <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
+                                    <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-laptop"></i> Plan 3 Equipos</span>
+                                    <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
+                                        <span class="text-slate-500">Actual en Web:</span>
+                                        <strong id="lbl-tarifa-act-p3" class="text-amber-400 font-mono text-xs">12,00 USDT</strong>
+                                    </div>
+                                    <div>
+                                        <label class="text-[8px] text-slate-500 uppercase block mb-0.5">Nuevo Precio (USDT):</label>
+                                        <input type="number" id="pt-cfg-p3" value="12.00" step="0.5" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono text-xs px-2.5 py-1 rounded-xl focus:outline-none focus:border-amber-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-2 pt-1 w-full">
+                                <button onclick="window.salvarTarifasPubliTasaPro()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg transition-all flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar Precios Pro en Web
+                                </button>
+                                <button onclick="window.despacharCotizacionProWhatsApp()" class="sm:hidden bg-neutral-900 border border-amber-500/40 text-amber-400 font-black py-2.5 rounded-xl uppercase tracking-wider text-[10.5px] flex items-center justify-center gap-1.5 btn-interactive">
+                                    <i class="fa-solid fa-paper-plane"></i> Enviar Cotización
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. CREAR NUEVA LICENCIA / SUSCRIPTOR PRO (PLEGABLE) -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-lg w-full">
+                        <button type="button" onclick="window.toggleModuloAcordeon('acc-pt-crear-licencia')" class="w-full flex justify-between items-center gap-2 px-3.5 py-3 text-left bg-neutral-900/90 hover:bg-neutral-800/80 transition-all btn-interactive">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 bg-amber-500/15 border border-amber-500/40 rounded-xl flex items-center justify-center text-amber-400 text-sm shrink-0">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-white font-black uppercase text-[10.5px] sm:text-xs truncate">Crear Nueva Licencia / Suscriptor Pro</h3>
+                                    <p class="text-[8.5px] text-slate-400 uppercase truncate">Generar token e inyectar en Firebase</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-amber-400 text-[10px] acc-chevron"></i>
+                        </button>
+                        <div id="acc-pt-crear-licencia" class="hidden p-4 border-t border-neutral-800 space-y-3 text-xs font-bold bg-neutral-950/60 w-full">
+                            <div>
+                                <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Nombre Comercial / Cliente</label>
+                                <input type="text" id="pt-cli-nombre" placeholder="Ej: Comercial La 5ta C.A." class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2 rounded-xl uppercase focus:outline-none focus:border-amber-500">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">WhatsApp (Con Código País)</label>
+                                    <input type="text" id="pt-cli-tlf" placeholder="Ej: 584147357549" class="w-full bg-neutral-950 border border-neutral-800 text-white font-mono px-3.5 py-2 rounded-xl focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Ubicación / Sector</label>
+                                    <input type="text" id="pt-cli-dir" placeholder="Ej: Táriba / Cordero" class="w-full bg-neutral-950 border border-neutral-800 text-white px-3.5 py-2 rounded-xl uppercase focus:outline-none focus:border-amber-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Ciclo de Suscripción (Meses)</label>
+                                    <select id="pt-cli-meses" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 px-3.5 py-2 rounded-xl uppercase focus:outline-none">
+                                        <option value="1">1 Mes (Calendario)</option>
+                                        <option value="2">2 Meses (Calendario)</option>
+                                        <option value="3">3 Meses (Calendario)</option>
+                                        <option value="6">6 Meses (Calendario)</option>
+                                        <option value="12">12 Meses (Año Completo)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-slate-400 font-black uppercase mb-1 block">Límite Dispositivos (Anti-Share)</label>
+                                    <select id="pt-cli-limite-equipos" class="w-full bg-neutral-950 border border-neutral-800 text-amber-400 px-3.5 py-2 rounded-xl uppercase focus:outline-none">
+                                        <option value="1">1 Teléfono Autorizado</option>
+                                        <option value="2">2 Teléfonos Autorizados</option>
+                                        <option value="3">3 Teléfonos Autorizados</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[8.5px] text-amber-400 font-black uppercase flex items-center gap-1 mb-1"><i class="fa-regular fa-calendar-days"></i> Fecha Activación</label>
+                                    <input type="date" id="pt-cli-fecha-activacion-str" class="w-full bg-neutral-950 border border-amber-500/40 text-amber-400 font-mono px-3.5 py-2 rounded-xl focus:outline-none">
+                                </div>
+                            </div>
+
+                            <button onclick="window.crearSuscriptorPubliTasaPro()" class="w-full bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-lg transition-all mt-1 flex items-center justify-center gap-1.5 btn-interactive">
+                                <i class="fa-solid fa-plus"></i> Generar Licencia e Inyectar a Firebase
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BÓVEDA LICENCIAS PUBLITASA PRO (ENCABEZADO LIMPIO SIN APRETARSE) -->
                 <div class="space-y-2.5 w-full">
                     <div class="bg-neutral-900 border border-neutral-800 p-3.5 sm:p-4 rounded-3xl space-y-2.5 w-full">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] font-black tracking-widest text-amber-400 uppercase flex items-center gap-1">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-[10px] font-black tracking-wider text-amber-400 uppercase flex items-center gap-1.5 truncate">
                                 <i class="fa-solid fa-address-book"></i> Bóveda Licencias PubliTasa Pro
                             </span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="window.alternarVistaArchivadosPubliTasa()" id="btn-toggle-anulados-pt" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-amber-500/40 text-[8.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider btn-interactive">
-                                    📂 Ver Bóveda Anulados
-                                </button>
-                                <span id="lbl-total-publitasa" class="bg-neutral-950 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold">
-                                    0 Activos
-                                </span>
-                            </div>
+                            <span id="lbl-total-publitasa" class="bg-neutral-950 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold whitespace-nowrap shrink-0">
+                                0 Activos
+                            </span>
                         </div>
                         
                         <div class="relative w-full">
@@ -1725,10 +1805,16 @@
                             <input type="text" id="pt-buscar-input" onkeyup="window.renderizarBovedaPubliTasaPro()" placeholder="Buscar comercio o teléfono..." class="w-full bg-neutral-950 border border-neutral-800 text-white text-xs pl-9 pr-3.5 py-2.5 rounded-xl uppercase focus:outline-none focus:border-amber-500">
                         </div>
 
-                        <button onclick="window.toggleAcordeonPubliTasaPro()" id="btn-acordeon-publitasa-desplegar" class="w-full bg-neutral-950 border border-amber-500/50 hover:border-amber-400 text-amber-400 font-black text-[10px] py-2.5 rounded-2xl uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all btn-interactive">
-                            <span>📊 VER LICENCIAS ACTIVAS PUBLITASA PRO</span>
-                            <i id="ico-acordeon-pt" class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
+                        <div class="flex items-center gap-2 w-full">
+                            <button onclick="window.toggleAcordeonPubliTasaPro()" id="btn-acordeon-publitasa-desplegar" class="flex-1 bg-neutral-950 border border-amber-500/50 hover:border-amber-400 text-amber-400 font-black text-[10px] py-2.5 px-3 rounded-2xl uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all btn-interactive">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>Ver Licencias Activas</span>
+                                <i id="ico-acordeon-pt" class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                            <button onclick="window.alternarVistaArchivadosPubliTasa()" id="btn-toggle-anulados-pt" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-amber-500/40 text-[9.5px] font-black px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive">
+                                <i class="fa-solid fa-box-archive"></i> Anulados
+                            </button>
+                        </div>
                     </div>
 
                     <div id="mosaico-publitasa-clientes-box" class="space-y-3 max-h-[70vh] overflow-y-auto pr-1 no-scrollbar w-full"></div>
@@ -1741,7 +1827,7 @@
 
                 <div class="bg-neutral-950 border border-neutral-800 p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 w-full">
                     <div class="space-y-0.5 text-center sm:text-left">
-                        <span class="text-emerald-400 font-black text-xs uppercase block">🧮 Difusión Comercial Calculadora Master</span>
+                        <span class="text-emerald-400 font-black text-xs uppercase flex items-center justify-center sm:justify-start gap-1.5"><i class="fa-solid fa-calculator"></i> Difusión Comercial Calculadora Master</span>
                         <p class="text-[10px] text-slate-400">Enviar propuesta comercial de la calculadora para negocios a grupos o clientes.</p>
                     </div>
                     <div class="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -1772,7 +1858,7 @@
                     <div id="acc-calc-tarifador" class="hidden p-4 sm:p-5 space-y-3.5 bg-neutral-950/90 border-t border-neutral-900 w-full">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold w-full">
                             <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱 Plan 1 Caja / Teléfono</span>
+                                <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-mobile-screen"></i> Plan 1 Caja / Teléfono</span>
                                 <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
                                     <span class="text-slate-500">Actual en Web:</span>
                                     <strong id="lbl-tarifa-act-cm-p1" class="text-emerald-400 font-mono text-xs">5,00 USDT</strong>
@@ -1784,7 +1870,7 @@
                             </div>
 
                             <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱📱 Plan 2 Cajas / Puntos</span>
+                                <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-tablet-screen-button"></i> Plan 2 Cajas / Puntos</span>
                                 <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
                                     <span class="text-slate-500">Actual en Web:</span>
                                     <strong id="lbl-tarifa-act-cm-p2" class="text-emerald-400 font-mono text-xs">8,00 USDT</strong>
@@ -1796,7 +1882,7 @@
                             </div>
 
                             <div class="bg-neutral-900 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5">
-                                <span class="text-[8.5px] text-slate-400 font-black uppercase block">📱📱📱 Plan 3 Cajas (Multicaja)</span>
+                                <span class="text-[8.5px] text-slate-400 font-black uppercase flex items-center gap-1"><i class="fa-solid fa-laptop"></i> Plan 3 Cajas (Multicaja)</span>
                                 <div class="flex justify-between items-center text-[9.5px] bg-neutral-950 p-1.5 rounded-xl border border-neutral-800">
                                     <span class="text-slate-500">Actual en Web:</span>
                                     <strong id="lbl-tarifa-act-cm-p3" class="text-emerald-400 font-mono text-xs">12,00 USDT</strong>
@@ -1809,7 +1895,7 @@
                         </div>
 
                         <button onclick="window.salvarTarifasCalculadoraMaster()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black py-2.5 rounded-xl uppercase tracking-wider text-[11px] shadow-lg transition-all btn-interactive">
-                            🚀 Guardar y Actualizar Precios Calculadora en Web
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar y Actualizar Precios en Web
                         </button>
                     </div>
                 </div>
@@ -1858,13 +1944,13 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="text-[8.5px] text-emerald-400 font-black uppercase mb-1 block">📅 Fecha Activación (Calendario)</label>
+                                <label class="text-[8.5px] text-emerald-400 font-black uppercase flex items-center gap-1 mb-1"><i class="fa-regular fa-calendar-days"></i> Fecha Activación</label>
                                 <input type="date" id="cm-cli-fecha-activacion-str" class="w-full bg-neutral-950 border border-emerald-500/40 text-emerald-400 font-mono px-3.5 py-2 rounded-xl focus:outline-none">
                             </div>
                         </div>
 
                         <button onclick="window.crearSuscriptorCalculadoraMaster()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-lg transition-all mt-1 btn-interactive">
-                            ➕ Generar Licencia CALC-XXXX e Inyectar a Firebase 🔒
+                            <i class="fa-solid fa-plus mr-1"></i> Generar Licencia CALC-XXXX e Inyectar
                         </button>
                     </div>
                 </div>
@@ -1872,18 +1958,13 @@
                 <!-- BÓVEDA DE LICENCIAS CALCULADORA MASTER -->
                 <div class="space-y-2.5 w-full">
                     <div class="bg-neutral-900 border border-neutral-800 p-3.5 sm:p-4 rounded-3xl space-y-2.5 w-full">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] font-black tracking-widest text-emerald-400 uppercase flex items-center gap-1">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-[10px] font-black tracking-wider text-emerald-400 uppercase flex items-center gap-1.5 truncate">
                                 <i class="fa-solid fa-address-book"></i> Bóveda Licencias Calculadora Master
                             </span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="window.alternarVistaArchivadosCalculadora()" id="btn-toggle-anulados-cm" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-emerald-500/40 text-[8.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider btn-interactive">
-                                    📂 Ver Bóveda Anulados
-                                </button>
-                                <span id="lbl-total-calculadora" class="bg-neutral-950 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold">
-                                    0 Activos
-                                </span>
-                            </div>
+                            <span id="lbl-total-calculadora" class="bg-neutral-950 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold whitespace-nowrap shrink-0">
+                                0 Activos
+                            </span>
                         </div>
                         
                         <div class="relative w-full">
@@ -1891,10 +1972,16 @@
                             <input type="text" id="cm-buscar-input" onkeyup="window.renderizarBovedaCalculadoraMaster()" placeholder="Buscar negocio o teléfono..." class="w-full bg-neutral-950 border border-neutral-800 text-white text-xs pl-9 pr-3.5 py-2.5 rounded-xl uppercase focus:outline-none focus:border-emerald-500">
                         </div>
 
-                        <button onclick="window.toggleAcordeonCalculadoraMaster()" id="btn-acordeon-calc-desplegar" class="w-full bg-neutral-950 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 font-black text-[10px] py-2.5 rounded-2xl uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all btn-interactive">
-                            <span>🧮 VER LICENCIAS ACTIVAS CALCULADORA MASTER</span>
-                            <i id="ico-acordeon-cm" class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
+                        <div class="flex items-center gap-2 w-full">
+                            <button onclick="window.toggleAcordeonCalculadoraMaster()" id="btn-acordeon-calc-desplegar" class="flex-1 bg-neutral-950 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 font-black text-[10px] py-2.5 px-3 rounded-2xl uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all btn-interactive">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Ver Licencias Activas</span>
+                                <i id="ico-acordeon-cm" class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                            <button onclick="window.alternarVistaArchivadosCalculadora()" id="btn-toggle-anulados-cm" class="bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-emerald-500/40 text-[9.5px] font-black px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive">
+                                <i class="fa-solid fa-box-archive"></i> Anulados
+                            </button>
+                        </div>
                     </div>
 
                     <div id="mosaico-calculadora-clientes-box" class="space-y-3 max-h-[70vh] overflow-y-auto pr-1 no-scrollbar w-full"></div>
@@ -2372,8 +2459,8 @@
 <footer id="footer-general-streaming" class="footer-glow border-t border-neutral-900/80 mt-12 py-5 px-3 text-center space-y-3 relative z-40 w-full">
         <div class="max-w-4xl mx-auto flex flex-wrap justify-center items-center gap-4 sm:gap-8 glow-white">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="h-4 w-auto object-contain">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+" class="h-5 w-auto object-contain">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg" alt="Max" class="h-3.5 w-auto object-contain">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+" class="h-5 w-auto object-contain logo-invert-light">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg" alt="Max" class="h-3.5 w-auto object-contain logo-invert-light">
             <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Amazon_Prime_Video_logo.svg" alt="Prime Video" class="h-3 w-auto object-contain">
             <span class="text-[9px] text-white font-extrabold font-mono tracking-widest bg-gradient-to-r from-red-600 to-amber-600 px-2 py-0.5 rounded shadow">CANVA</span>
             <span class="text-[9px] text-white font-extrabold font-mono tracking-widest bg-neutral-800 px-2 py-0.5 rounded border border-neutral-700 shadow">YOUTUBE</span>
@@ -2529,7 +2616,7 @@
 
                 <div>
                     <label class="text-[9px] text-slate-400 font-black uppercase ml-1 block mb-1">Vista Previa del Mensaje Actualizado:</label>
-                    <textarea id="lista-precios-textarea-preview" rows="8" class="w-full bg-neutral-950 border border-neutral-800 text-slate-200 p-3 rounded-2xl font-mono text-[10.5px] focus:outline-none focus:border-neutral-700 resize-y leading-relaxed select-all no-scrollbar"></textarea>
+                    <textarea id="lista-precios-textarea-preview" rows="10" class="w-full bg-neutral-950 border border-neutral-800 text-slate-200 p-3 rounded-2xl font-sans text-[11px] focus:outline-none focus:border-neutral-700 resize-y leading-snug select-all no-scrollbar"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -2537,7 +2624,7 @@
                         <i class="fa-solid fa-copy text-amber-400"></i> Copiar Mensaje
                     </button>
                     <button type="button" onclick="window.despacharListaPreciosWhatsApp()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black py-3 rounded-xl uppercase tracking-wider text-[10.5px] shadow-lg flex items-center justify-center gap-1.5 transition-all btn-interactive">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> Enviar a WhatsApp 📲
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Enviar a WhatsApp
                     </button>
                 </div>
             </div>
@@ -3010,6 +3097,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                     histTasas.prevUsdtCompra = prevBaseVal;
                     histTasas.timeBinance = timeTxt;
                     localStorage.setItem('tcl_hist_tasas', JSON.stringify(histTasas));
+                    if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
                     // Tasa de Streaming desacoplada para mantener fijada la tasa establecida por el administrador
 
@@ -3122,6 +3210,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 const inEur = document.getElementById('pt-adm-bcv-eur');
                 if(inUsd) inUsd.value = valUsd.toFixed(2);
                 if(inEur) inEur.value = valEur.toFixed(2);
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
                 return true;
             } catch(e) {
@@ -3327,6 +3416,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
                 const inEur = document.getElementById('pt-adm-eur-cop');
                 if (inTrm && document.activeElement !== inTrm) inTrm.value = Math.round(valTrm);
                 if (inEur && document.activeElement !== inEur) inEur.value = Math.round(valEur);
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
                 return true;
             } catch(e) {
@@ -3759,6 +3849,7 @@ El incumplimiento de estas reglas causará la pérdida de la garantía sin derec
             } catch(e) {}
 
             localStorage.setItem('tcl_hist_tasas', JSON.stringify(histTasas));
+            if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
         }
 
         // BUCLE DE ACTUALIZACIÓN AUTOMÁTICA EN SEGUNDO PLANO (CADA 5 MINUTOS)
@@ -4768,14 +4859,23 @@ ${LINK_COMUNIDAD_WHATSAPP}
             const footerGen = document.getElementById('footer-general-streaming');
             const btnVisitarVit = document.getElementById('btn-nav-visitar-vitrina');
             const btnConsola = document.getElementById('btn-mando-abrir-login');
+            const navFilaPublica = document.getElementById('nav-fila-accesos-publicos');
+            const bannerReglaOro = document.getElementById('banner-regla-oro-publico');
+            const bannerMetodosPago = document.getElementById('banner-metodos-pago-publico');
 
             if (vistaId === 'vista-streaming-admin') {
                 if (footerGen) footerGen.classList.add('hidden');
                 if (btnVisitarVit) btnVisitarVit.classList.add('hidden');
+                if (navFilaPublica) navFilaPublica.classList.add('hidden');
+                if (bannerReglaOro) bannerReglaOro.classList.add('hidden');
+                if (bannerMetodosPago) bannerMetodosPago.classList.add('hidden');
                 if (btnConsola) btnConsola.innerHTML = `<i class="fa-solid fa-store text-amber-400"></i> <span>Vitrina</span>`;
             } else if (vistaId === 'vista-vitrina-publica') {
                 if (footerGen) footerGen.classList.remove('hidden');
                 if (btnVisitarVit) btnVisitarVit.classList.add('hidden');
+                if (navFilaPublica) navFilaPublica.classList.remove('hidden');
+                if (bannerReglaOro) bannerReglaOro.classList.remove('hidden');
+                if (bannerMetodosPago) bannerMetodosPago.classList.remove('hidden');
                 if (btnConsola) {
                     btnConsola.innerHTML = `<i class="fa-solid fa-lock text-red-500"></i> <span>Consola</span>`;
                 }
@@ -4783,6 +4883,9 @@ ${LINK_COMUNIDAD_WHATSAPP}
                 // Vistas secundarias (Monitor Pro o Calculadora Master)
                 if (footerGen) footerGen.classList.add('hidden');
                 if (btnVisitarVit) btnVisitarVit.classList.remove('hidden');
+                if (navFilaPublica) navFilaPublica.classList.remove('hidden');
+                if (bannerReglaOro) bannerReglaOro.classList.remove('hidden');
+                if (bannerMetodosPago) bannerMetodosPago.classList.remove('hidden');
                 if (btnConsola) {
                     btnConsola.innerHTML = `<i class="fa-solid fa-lock text-red-500"></i> <span>Consola</span>`;
                 }
@@ -5027,6 +5130,7 @@ ${LINK_COMUNIDAD_WHATSAPP}
             if (inFronteraVenta && hist.cucutaVenta) inFronteraVenta.value = Math.round(hist.cucutaVenta);
             if (inTrm && hist.trmCop) inTrm.value = Math.round(hist.trmCop);
             if (inEurCop && hist.eurCop) inEurCop.value = Math.round(hist.eurCop);
+            if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
         };
 
 window.cambiarParticionAdmin = function(particion) {
@@ -5044,36 +5148,71 @@ window.cambiarParticionAdmin = function(particion) {
             if (blockCalc) blockCalc.classList.add('hidden');
             if (blockNequi) blockNequi.classList.add('hidden');
 
-            if (btnStreaming) btnStreaming.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-slate-400 border border-neutral-800 hover:border-slate-700 transition-all btn-interactive";
-            if (btnPubliTasa) btnPubliTasa.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-amber-400 border border-neutral-800 hover:border-amber-500/50 transition-all btn-interactive";
-            if (btnCalc) btnCalc.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-emerald-400 border border-neutral-800 hover:border-emerald-500/50 transition-all btn-interactive";
-            if (btnNequi) btnNequi.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-neutral-900 text-purple-400 border border-neutral-800 hover:border-purple-500/50 transition-all btn-interactive";
+            const clsBase = "px-3 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 whitespace-nowrap btn-interactive ";
+            if (btnStreaming) btnStreaming.className = clsBase + "bg-neutral-900 text-slate-400 border border-neutral-800 hover:border-slate-700";
+            if (btnPubliTasa) btnPubliTasa.className = clsBase + "bg-neutral-900 text-amber-400 border border-neutral-800 hover:border-amber-500/50";
+            if (btnCalc) btnCalc.className = clsBase + "bg-neutral-900 text-emerald-400 border border-neutral-800 hover:border-emerald-500/50";
+            if (btnNequi) btnNequi.className = clsBase + "bg-neutral-900 text-purple-400 border border-neutral-800 hover:border-purple-500/50";
 
             localStorage.setItem('tcl_admin_last_partition', particion);
             if(particion === 'publitasa') {
                 if (blockPubliTasa) blockPubliTasa.classList.remove('hidden');
-                if (btnPubliTasa) btnPubliTasa.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-amber-500 text-neutral-950 transition-all btn-interactive";
+                if (btnPubliTasa) btnPubliTasa.className = clsBase + "bg-amber-500 text-neutral-950 border border-amber-400";
                 window.precargarTasasAdminPubliTasa();
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
                 window.descargarBasePubliTasaFirebaseCompleta();
             } else if(particion === 'calculadora') {
                 if (blockCalc) blockCalc.classList.remove('hidden');
-                if (btnCalc) btnCalc.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-emerald-500 text-neutral-950 transition-all btn-interactive";
+                if (btnCalc) btnCalc.className = clsBase + "bg-emerald-500 text-neutral-950 border border-emerald-400";
                 window.descargarBaseCalculadoraFirebaseCompleta();
             } else if(particion === 'nequi') {
                 if (blockNequi) blockNequi.classList.remove('hidden');
-                if (btnNequi) btnNequi.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-purple-600 text-white transition-all btn-interactive";
+                if (btnNequi) btnNequi.className = clsBase + "bg-purple-600 text-white border border-purple-400";
                 window.renderizarCajaNequiAdmin();
                 window.descargarBaseNequiFirebaseCompleta();
             } else {
                 if (blockStreaming) blockStreaming.classList.remove('hidden');
-                if (btnStreaming) btnStreaming.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-[9.5px] font-black uppercase tracking-wider bg-red-600 text-white transition-all btn-interactive";
+                if (btnStreaming) btnStreaming.className = clsBase + "bg-red-600 text-white border border-red-500";
             }
         };
 
         window.toggleModuloAcordeon = function(id) {
             const el = document.getElementById(id);
-            if(el.classList.contains('hidden')) { el.classList.remove('hidden'); }
+            if (!el) return;
+            const abrira = el.classList.contains('hidden');
+            if (abrira) { el.classList.remove('hidden'); }
             else { el.classList.add('hidden'); }
+            const btn = el.previousElementSibling;
+            if (btn) {
+                const chev = btn.querySelector('.fa-chevron-down, .fa-chevron-up');
+                if (chev) {
+                    chev.classList.toggle('fa-chevron-up', abrira);
+                    chev.classList.toggle('fa-chevron-down', !abrira);
+                }
+            }
+        };
+
+        window.actualizarBadgesAcordeonesPubliTasa = function() {
+            const hist = JSON.parse(localStorage.getItem('tcl_hist_tasas')) || {};
+            const elTrm = document.getElementById('pt-badge-trm-live');
+            const elBcv = document.getElementById('pt-badge-bcv-live');
+            const elUsdt = document.getElementById('pt-badge-usdt-live');
+            const elFront = document.getElementById('pt-badge-frontera-live');
+            const elTar = document.getElementById('pt-badge-tarifa-live');
+
+            const vTrm = parseFloat(document.getElementById('pt-adm-trm-cop')?.value) || parseFloat(hist.trmCop) || 0;
+            const vBcv = parseFloat(document.getElementById('pt-adm-bcv-usd')?.value) || parseFloat(hist.bcvUsd) || 0;
+            const vUc = parseFloat(document.getElementById('pt-adm-usdt-compra')?.value) || parseFloat(hist.usdtCompra) || 0;
+            const vUv = parseFloat(document.getElementById('pt-adm-usdt-venta')?.value) || parseFloat(hist.usdtVenta) || (vUc > 0 ? vUc + 12 : 0);
+            const vFc = parseFloat(document.getElementById('pt-adm-compra')?.value) || parseFloat(hist.cucutaCompra) || 0;
+            const vFv = parseFloat(document.getElementById('pt-adm-venta')?.value) || parseFloat(hist.cucutaVenta) || 0;
+            const vP1 = (tarifasPubliTasaEstructura && tarifasPubliTasaEstructura.plan1) ? parseFloat(tarifasPubliTasaEstructura.plan1) : 5.00;
+
+            if (elTrm) elTrm.innerText = vTrm > 0 ? `${Math.round(vTrm).toLocaleString('es-CO')} COP` : '-- COP';
+            if (elBcv) elBcv.innerText = vBcv > 0 ? `${vBcv.toFixed(2)} Bs` : '-- Bs';
+            if (elUsdt) elUsdt.innerText = vUc > 0 ? `${Math.round(vUc)} / ${Math.round(vUv)} Bs` : '-- / -- Bs';
+            if (elFront) elFront.innerText = vFc > 0 ? `${Math.round(vFc).toLocaleString('es-CO')} / ${Math.round(vFv).toLocaleString('es-CO')}` : '-- / --';
+            if (elTar) elTar.innerText = `${vP1.toFixed(2)} USDT`;
         };
 
         window.toggleAcordeonPubliTasaPro = function() {
@@ -5671,16 +5810,23 @@ window.construirEstructurasDinamicasInterfaces = function() {
             const vitrina = document.getElementById('mosaico-vitrina-publica-productos');
             const selectForm = document.getElementById('field-plataforma');
             const tarifador = document.getElementById('wrapper-inputs-tarifador-dinamico');
+            const tarifadorPro = document.getElementById('wrapper-inputs-tarifador-sistemas-pro');
 
-            if(vitrina) vitrina.innerHTML = ""; if(selectForm) selectForm.innerHTML = ""; if(tarifador) tarifador.innerHTML = "";
+            if(vitrina) vitrina.innerHTML = ""; if(selectForm) selectForm.innerHTML = ""; if(tarifador) tarifador.innerHTML = ""; if(tarifadorPro) tarifadorPro.innerHTML = "";
 
             // Helper para renderizar tarjeta de vitrina con USDT, COP y Bs.
                         const renderTarjetaVitrina = (k, item) => {
                 const precioBs = item.precio * tasaUsdtActualSincro;
                 const precioCop = Math.round(item.precio * tasaUsdtCopActualSincro);
 
-                let imgLogo = (item.logo && (item.logo.trim().startsWith("http") || item.logo.trim().startsWith("data:image/"))) 
-                    ? `<img src="${item.logo}" alt="${item.nombre}" class="h-6 object-contain max-h-6" onerror="this.outerHTML=\'<span class=\\'text-white font-black text-xs bg-gradient-to-r from-red-600 to-neutral-800 px-2.5 py-1 rounded-lg uppercase truncate max-w-full inline-block\\'>${item.nombre}</span>\'">` 
+                const logoUrlLimpia = (item.logo || '').trim();
+                const kUpLogo = String(k || '').toUpperCase();
+                const esLogoOscuro = kUpLogo.includes('DISNEY') || kUpLogo.includes('HBO') || kUpLogo === 'MAX' ||
+                                     logoUrlLimpia.includes('Disney%2B_logo') || logoUrlLimpia.includes('Max_logo');
+                const clsLogoContraste = esLogoOscuro ? ' logo-invert-light' : '';
+
+                let imgLogo = (logoUrlLimpia && (logoUrlLimpia.startsWith("http") || logoUrlLimpia.startsWith("data:image/"))) 
+                    ? `<img src="${logoUrlLimpia}" alt="${item.nombre}" class="h-6 object-contain max-h-6${clsLogoContraste}" onerror="this.outerHTML=\'<span class=\\'text-white font-black text-xs bg-gradient-to-r from-red-600 to-neutral-800 px-2.5 py-1 rounded-lg uppercase truncate max-w-full inline-block\\'>${item.nombre}</span>\'">` 
                     : `<span class="text-white font-black text-xs bg-gradient-to-r from-red-600 to-neutral-800 px-2.5 py-1 rounded-lg uppercase truncate max-w-full inline-block">${item.nombre}</span>`;
 
                 const verU = configMonedasVisibles.usdt ?? true;
@@ -5732,7 +5878,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 const badgeMesesHtml = `<span class="bg-neutral-900 border border-amber-500/40 text-amber-300 text-[8px] sm:text-[8.5px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider font-mono shrink-0 shadow-sm" title="Duración del servicio: ${mesesPlan} ${mesesPlan === 1 ? 'Mes' : 'Meses'}"><i class="fa-regular fa-clock text-[7.5px] mr-0.5"></i> ${mesesPlan} ${mesesPlan === 1 ? 'Mes' : 'Meses'}</span>`;
 
                 return `
-                    <div class="cinema-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[265px] sm:min-h-[280px] w-full">
+                    <div class="cinema-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[245px] sm:min-h-[260px] w-full">
                         <div class="space-y-1.5 sm:space-y-2">
                             <div class="h-10 sm:h-11 flex items-center justify-start logo-container w-full overflow-hidden">
                                 <div class="flex items-center justify-start overflow-hidden w-full">${imgLogo}</div>
@@ -5747,9 +5893,6 @@ window.construirEstructurasDinamicasInterfaces = function() {
                             <div class="bg-neutral-950/80 border border-neutral-850 rounded-xl p-2 space-y-1 shadow-inner">
                                 ${filasPreciosHtml}
                             </div>
-                            <span class="text-[8px] sm:text-[8.5px] text-amber-400/90 font-bold block text-center leading-tight font-sans">
-                                📌 Tasa oficial del día. Pagos en pesos solo por Nequi.
-                            </span>
                             <button onclick="window.abrirModalSolicitudStreaming('${item.nombre}')" class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-[9px] py-2.5 rounded-xl uppercase tracking-wider transition-all text-center btn-interactive shadow-md">Adquirir</button>
                         </div>
                     </div>`;
@@ -5760,7 +5903,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 const numMeses = item.meses || 1;
                 const txtMeses = numMeses === 1 ? '1 Mes' : `${numMeses} Meses`;
                 return `
-                <div class="bg-neutral-950 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5 shadow-sm flex flex-col justify-between">
+                <div class="bg-neutral-950 p-2.5 rounded-2xl border border-neutral-800 space-y-1.5 shadow-sm flex flex-col justify-between h-full">
                     <div class="space-y-1">
                         <div class="flex justify-between items-center gap-1">
                             <span class="block text-[8.5px] text-slate-300 font-bold uppercase truncate" title="${item.nombre}">${item.nombre}</span>
@@ -5821,8 +5964,13 @@ window.construirEstructurasDinamicasInterfaces = function() {
                     if (faltaEnPC === 2) claseSpanPC = "md:col-span-2";
                     if (faltaEnPC === 3) claseSpanPC = "md:col-span-3";
 
+                    const nombresExistentes = Object.keys(catalogoPlataformasEstructura).map(k => (k + ' ' + (catalogoPlataformasEstructura[k]?.nombre || '')).toUpperCase()).join(' ');
+                    const candidatosProx = ['Spotify', 'Canva Pro', 'YouTube Premium', 'Crunchyroll', 'CapCut Pro', 'Vix Premium'];
+                    const sugerenciasProx = candidatosProx.filter(n => !nombresExistentes.includes(n.split(' ')[0].toUpperCase())).slice(0, 3);
+                    const textoProxDinamico = sugerenciasProx.length > 0 ? `${sugerenciasProx.join(', ')} y más` : 'Nuevas plataformas cada mes';
+
                     vitrina.innerHTML += `
-                        <div class="cinema-card rounded-2xl p-3.5 sm:p-4 ${claseVisibilidadMovil} ${claseSpanPC} flex-col justify-between min-h-[265px] sm:min-h-[280px] w-full border border-dashed border-amber-500/40 bg-gradient-to-b from-neutral-900/60 via-[#0a0a14] to-neutral-950/90 shadow-xl">
+                        <div class="cinema-card rounded-2xl p-3.5 sm:p-4 ${claseVisibilidadMovil} ${claseSpanPC} flex-col justify-between min-h-[245px] sm:min-h-[260px] w-full border border-dashed border-amber-500/40 bg-gradient-to-b from-neutral-900/60 via-[#0a0a14] to-neutral-950/90 shadow-xl">
                             <div class="space-y-1.5 sm:space-y-2">
                                 <div class="h-9 sm:h-10 flex items-center justify-start">
                                     <span class="text-amber-300 border border-amber-500/50 bg-amber-950/40 font-black text-xs px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
@@ -5840,7 +5988,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                             <div class="border-t border-neutral-900/60 pt-2 mt-1.5 flex flex-col justify-end space-y-2">
                                 <div class="bg-neutral-950/90 border border-neutral-800 rounded-xl p-2 text-center shadow-inner">
                                     <span class="text-[9px] font-black text-amber-400 uppercase tracking-wider block">Integración Continua</span>
-                                    <span class="text-[8px] text-slate-400 font-sans block mt-0.5">Spotify, Canva, Magis, Max y más</span>
+                                    <span class="text-[8px] text-slate-400 font-sans block mt-0.5">${textoProxDinamico}</span>
                                 </div>
                                 <button onclick="window.abrirModalConsultaDisponibilidad()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-[9px] py-2.5 rounded-xl uppercase tracking-wider transition-all text-center btn-interactive shadow-md flex items-center justify-center gap-1.5">
                                     <i class="fa-brands fa-whatsapp text-xs"></i> Consultar Disponibilidad
@@ -5850,8 +5998,8 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 }
             }
 
-            // 3. CASILLAS ESPECIALES PUBLITASA PRO Y CALCULADORA MASTER EN EL TARIFADOR
-            if(tarifador) {
+            // 3. CASILLAS ESPECIALES PUBLITASA PRO Y CALCULADORA MASTER EN FILA SEPARADA (SISTEMAS PRO)
+            if(tarifadorPro) {
                 const ptP = tarifasPubliTasaEstructura.plan1 || 5.00;
                 const ptBs = ptP * tasaUsdtActualSincro;
                 const ptCop = Math.round(ptP * tasaUsdtCopActualSincro);
@@ -5860,16 +6008,28 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 const cmBs = cmP * tasaUsdtActualSincro;
                 const cmCop = Math.round(cmP * tasaUsdtCopActualSincro);
 
-                tarifador.innerHTML += `
-                    <div class="bg-neutral-950 p-2 rounded-xl border border-amber-500/60 shadow-sm">
-                        <span class="block text-[8.5px] text-amber-400 font-black uppercase truncate">PUBLITASA PRO</span>
-                        <input type="number" id="cfg-p-PUBLITASA_PRO" value="${ptP}" step="0.5" class="w-full bg-transparent font-bold text-xs text-amber-300 focus:outline-none" onkeyup="window.recalcularTasasBolivaresAdmin()">
-                        <span class="block text-[8px] text-emerald-400 font-mono mt-0.5" id="bs-p-PUBLITASA_PRO">${ptBs.toFixed(2)} Bs | ${ptCop.toLocaleString('es-CO')} COP</span>
+                tarifadorPro.innerHTML = `
+                    <div class="bg-neutral-950 p-2.5 rounded-2xl border border-amber-500/60 shadow-sm flex flex-col justify-between space-y-1.5 h-full">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="text-[8.5px] text-amber-400 font-black uppercase truncate"><i class="fa-solid fa-chart-line mr-1"></i>PubliTasa Pro</span>
+                            <span class="bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-[7.5px] font-black px-1.5 py-0.5 rounded-md shrink-0">1 Mes</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-neutral-900 px-2 py-0.5 rounded-xl border border-neutral-800 focus-within:border-amber-500">
+                            <input type="number" id="cfg-p-PUBLITASA_PRO" value="${ptP}" step="0.5" class="w-full bg-transparent font-bold text-xs text-amber-300 focus:outline-none font-mono" onkeyup="window.recalcularTasasBolivaresAdmin()">
+                            <span class="text-[8px] text-slate-400 font-mono font-bold">USDT</span>
+                        </div>
+                        <span class="block text-[8px] text-emerald-400 font-mono" id="bs-p-PUBLITASA_PRO">${ptBs.toFixed(2)} Bs | ${ptCop.toLocaleString('es-CO')} COP</span>
                     </div>
-                    <div class="bg-neutral-950 p-2 rounded-xl border border-emerald-500/60 shadow-sm">
-                        <span class="block text-[8.5px] text-emerald-400 font-black uppercase truncate">CALCULADORA MASTER</span>
-                        <input type="number" id="cfg-p-CALCULADORA_MASTER" value="${cmP}" step="0.5" class="w-full bg-transparent font-bold text-xs text-emerald-300 focus:outline-none" onkeyup="window.recalcularTasasBolivaresAdmin()">
-                        <span class="block text-[8px] text-emerald-400 font-mono mt-0.5" id="bs-p-CALCULADORA_MASTER">${cmBs.toFixed(2)} Bs | ${cmCop.toLocaleString('es-CO')} COP</span>
+                    <div class="bg-neutral-950 p-2.5 rounded-2xl border border-emerald-500/60 shadow-sm flex flex-col justify-between space-y-1.5 h-full">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="text-[8.5px] text-emerald-400 font-black uppercase truncate"><i class="fa-solid fa-calculator mr-1"></i>Calculadora Master</span>
+                            <span class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-[7.5px] font-black px-1.5 py-0.5 rounded-md shrink-0">1 Mes</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-neutral-900 px-2 py-0.5 rounded-xl border border-neutral-800 focus-within:border-emerald-500">
+                            <input type="number" id="cfg-p-CALCULADORA_MASTER" value="${cmP}" step="0.5" class="w-full bg-transparent font-bold text-xs text-emerald-300 focus:outline-none font-mono" onkeyup="window.recalcularTasasBolivaresAdmin()">
+                            <span class="text-[8px] text-slate-400 font-mono font-bold">USDT</span>
+                        </div>
+                        <span class="block text-[8px] text-emerald-400 font-mono" id="bs-p-CALCULADORA_MASTER">${cmBs.toFixed(2)} Bs | ${cmCop.toLocaleString('es-CO')} COP</span>
                     </div>`;
             }
 
@@ -5912,35 +6072,40 @@ window.construirEstructurasDinamicasInterfaces = function() {
             if(!burbujasBox || !carpetasBox) return;
 
             burbujasBox.innerHTML = "";
-            let htmlCarpetas = `<button onclick="window.filtrarCarpetaStreamingAdmin('TODOS')" class="w-full py-2 rounded-xl font-black text-[9.5px] uppercase transition-all text-center btn-interactive ${carpetaFiltroSeleccionadaStr === 'TODOS' ? 'bg-red-600 text-white' : 'bg-neutral-950 text-slate-400 border border-neutral-800'}">📁 VER TODOS</button>`;
+            let htmlCarpetas = `<button onclick="window.filtrarCarpetaStreamingAdmin('TODOS')" class="w-full py-2 px-2 rounded-xl font-black text-[9.5px] uppercase transition-all text-center flex items-center justify-center gap-1.5 btn-interactive ${carpetaFiltroSeleccionadaStr === 'TODOS' ? 'bg-red-600 text-white border border-red-500' : 'bg-neutral-950 text-slate-200 border border-neutral-700 hover:border-neutral-500'}"><i class="fa-solid fa-folder-open text-[9px]"></i> VER TODOS</button>`;
+
+            const clsBurbujaOk = 'border-neutral-800 bg-neutral-950/50 text-slate-400';
+            const clsBurbujaAlerta = 'border-amber-500 bg-amber-950/35 text-amber-300 animate-pulse font-black shadow-md shadow-amber-500/10';
+            const badgeHtmlOk = '<i class="fa-solid fa-circle-check text-emerald-500/80 mr-0.5"></i> Al Día';
 
             const activosPubliTasa = localPubliTasaClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO');
             const vencidosPubliTasa = activosPubliTasa.filter(c => c.diasRestantes <= 5).length;
-            
-            let colorBurbujaPT = vencidosPubliTasa > 0 ? 'border-amber-500 bg-amber-950/30 text-amber-400 animate-pulse font-black' : 'border-amber-500/40 bg-neutral-950/60 text-amber-400';
-            
+            let colorBurbujaPT = vencidosPubliTasa > 0 ? clsBurbujaAlerta : clsBurbujaOk;
             burbujasBox.innerHTML += `
-                <div onclick="window.filtrarAlertasDirectasDesdeTablero('PUBLITASA_PRO', ${vencidosPubliTasa})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-amber-400 transition-all btn-interactive ${colorBurbujaPT}">
-                    <span class="block text-[8.5px] font-black uppercase truncate">PubliTasa Pro</span>
-                    <span class="text-[9.5px] font-mono block mt-0.5">${vencidosPubliTasa > 0 ? `⚠️ ${vencidosPubliTasa} Alerta` : '✅ Al Día'}</span>
+                <div onclick="window.filtrarAlertasDirectasDesdeTablero('PUBLITASA_PRO', ${vencidosPubliTasa})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbujaPT}">
+                    <span class="block text-[8px] font-black uppercase truncate">PubliTasa Pro</span>
+                    <span class="text-[9px] font-mono block mt-0.5 whitespace-nowrap">${vencidosPubliTasa > 0 ? `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-0.5"></i> ${vencidosPubliTasa} Alerta` : badgeHtmlOk}</span>
                 </div>`;
 
             // BURBUJA CALCULADORA MASTER
             const activosCalc = localCalculadoraClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO');
             const vencidosCalc = activosCalc.filter(c => c.diasRestantes <= 5).length;
-            let colorBurbujaCM = vencidosCalc > 0 ? 'border-emerald-500 bg-emerald-950/30 text-emerald-400 animate-pulse font-black' : 'border-emerald-500/40 bg-neutral-950/60 text-emerald-400';
-            
+            let colorBurbujaCM = vencidosCalc > 0 ? clsBurbujaAlerta : clsBurbujaOk;
             burbujasBox.innerHTML += `
-                <div onclick="window.filtrarAlertasDirectasDesdeTablero('CALCULADORA_MASTER', ${vencidosCalc})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-emerald-400 transition-all btn-interactive ${colorBurbujaCM}">
-                    <span class="block text-[8.5px] font-black uppercase truncate">Calculadora</span>
-                    <span class="text-[9.5px] font-mono block mt-0.5">${vencidosCalc > 0 ? `⚠️ ${vencidosCalc} Alerta` : '✅ Al Día'}</span>
+                <div onclick="window.filtrarAlertasDirectasDesdeTablero('CALCULADORA_MASTER', ${vencidosCalc})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbujaCM}">
+                    <span class="block text-[8px] font-black uppercase truncate">Calculadora</span>
+                    <span class="text-[9px] font-mono block mt-0.5 whitespace-nowrap">${vencidosCalc > 0 ? `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-0.5"></i> ${vencidosCalc} Alerta` : badgeHtmlOk}</span>
                 </div>`;
 
-            let estiloBotonPT = carpetaFiltroSeleccionadaStr === 'PUBLITASA_PRO' ? 'bg-amber-500 text-neutral-950 font-black' : 'bg-neutral-950 text-amber-400 border border-amber-500/40 hover:border-amber-400';
-            htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('PUBLITASA_PRO')" class="w-full py-2 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center btn-interactive ${estiloBotonPT}">📊 PUBLITASA PRO (${activosPubliTasa.length})</button>`;
+            let estiloBotonPT = carpetaFiltroSeleccionadaStr === 'PUBLITASA_PRO'
+                ? 'bg-amber-500 text-neutral-950 font-black border border-amber-400'
+                : (activosPubliTasa.length === 0 ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100' : 'bg-neutral-950 text-amber-400 border border-amber-500/40 hover:border-amber-400');
+            htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('PUBLITASA_PRO')" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center flex items-center justify-center gap-1 truncate btn-interactive ${estiloBotonPT}"><i class="fa-solid fa-chart-line text-[8.5px]"></i> <span class="truncate">PubliTasa (${activosPubliTasa.length})</span></button>`;
 
-            let estiloBotonCM = carpetaFiltroSeleccionadaStr === 'CALCULADORA_MASTER' ? 'bg-emerald-500 text-neutral-950 font-black' : 'bg-neutral-950 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400';
-            htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('CALCULADORA_MASTER')" class="w-full py-2 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center btn-interactive ${estiloBotonCM}">🧮 CALCULADORA MASTER (${activosCalc.length})</button>`;
+            let estiloBotonCM = carpetaFiltroSeleccionadaStr === 'CALCULADORA_MASTER'
+                ? 'bg-emerald-500 text-neutral-950 font-black border border-emerald-400'
+                : (activosCalc.length === 0 ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100' : 'bg-neutral-950 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400');
+            htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('CALCULADORA_MASTER')" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center flex items-center justify-center gap-1 truncate btn-interactive ${estiloBotonCM}"><i class="fa-solid fa-calculator text-[8.5px]"></i> <span class="truncate">Calculadora (${activosCalc.length})</span></button>`;
 
             // Obtener lista completa de plataformas (estáticas + dinámicas)
             const todasPlataformasKeys = [...ORDEN_PLATAFORMAS_ESTATICO];
@@ -5954,15 +6119,19 @@ window.construirEstructurasDinamicasInterfaces = function() {
                     const clientesDeEstaPlat = localStreamingClientesArr.filter(c => (c.estado || 'ACTIVO') === 'ACTIVO' && c.plataforma === k);
                     const vencidosLote = clientesDeEstaPlat.filter(c => c.diasRestantes <= 4).length;
 
-                    let colorBurbuja = vencidosLote > 0 ? 'border-amber-500 bg-amber-950/20 text-amber-400 animate-pulse font-black' : 'border-neutral-800 bg-neutral-950/40 text-slate-500';
+                    let colorBurbuja = vencidosLote > 0 ? clsBurbujaAlerta : clsBurbujaOk;
                     burbujasBox.innerHTML += `
-                        <div onclick="window.filtrarAlertasDirectasDesdeTablero('${k}', ${vencidosLote})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-600 transition-all btn-interactive ${colorBurbuja}">
-                            <span class="block text-[8.5px] font-black uppercase truncate">${nombrePlat}</span>
-                            <span class="text-[9.5px] font-mono block mt-0.5">${vencidosLote > 0 ? `⚠️ ${vencidosLote} Alerta` : '✅ Al Día'}</span>
+                        <div onclick="window.filtrarAlertasDirectasDesdeTablero('${k}', ${vencidosLote})" title="Toca para ir directamente a cuentas en alerta" class="border rounded-xl p-2 text-center cursor-pointer hover:border-neutral-500 transition-all btn-interactive ${colorBurbuja}">
+                            <span class="block text-[8px] font-black uppercase truncate">${nombrePlat}</span>
+                            <span class="text-[9px] font-mono block mt-0.5 whitespace-nowrap">${vencidosLote > 0 ? `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-0.5"></i> ${vencidosLote} Alerta` : badgeHtmlOk}</span>
                         </div>`;
 
-                    let estiloCarpetaBoton = carpetaFiltroSeleccionadaStr === k ? 'bg-red-600 text-white font-black' : 'bg-neutral-950 text-slate-400 border border-neutral-800';
-                    htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('${k}')" class="w-full py-2 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center btn-interactive ${estiloCarpetaBoton}">${nombrePlat} (${clientesDeEstaPlat.length})</button>`;
+                    let estiloCarpetaBoton = carpetaFiltroSeleccionadaStr === k
+                        ? 'bg-red-600 text-white font-black border border-red-500'
+                        : (clientesDeEstaPlat.length === 0
+                            ? 'bg-neutral-950/30 text-slate-600 border border-neutral-900 opacity-60 hover:opacity-100'
+                            : 'bg-neutral-950 text-slate-200 border border-neutral-700/80 hover:border-neutral-500');
+                    htmlCarpetas += `<button onclick="window.filtrarCarpetaStreamingAdmin('${k}')" class="w-full py-2 px-1.5 rounded-xl font-bold text-[9.5px] uppercase transition-all text-center truncate btn-interactive ${estiloCarpetaBoton}">${nombrePlat} (${clientesDeEstaPlat.length})</button>`;
                 }
             });
 
@@ -5984,11 +6153,11 @@ window.construirEstructurasDinamicasInterfaces = function() {
             verArchivadosStreamingBool = !verArchivadosStreamingBool;
             const btn = document.getElementById('btn-toggle-anulados-str');
             if(verArchivadosStreamingBool) {
-                btn.className = "bg-red-600 text-white text-[8.5px] sm:text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "🟢 Ver Clientes Activos";
+                btn.className = "bg-red-600 text-white text-[8.5px] sm:text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Ver Activos';
             } else {
-                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-red-900 text-[8.5px] sm:text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "📂 Ver Bóveda Anulados";
+                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-red-900 text-[8.5px] sm:text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-box-archive"></i> Ver Anulados';
             }
             window.renderizarMonitorMembresiasAdmin();
         };
@@ -5997,11 +6166,11 @@ window.construirEstructurasDinamicasInterfaces = function() {
             verArchivadosPubliTasaBool = !verArchivadosPubliTasaBool;
             const btn = document.getElementById('btn-toggle-anulados-pt');
             if(verArchivadosPubliTasaBool) {
-                btn.className = "bg-amber-500 text-neutral-950 font-black text-[8.5px] sm:text-[9px] px-3 py-1 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "🟢 Ver Licencias Activas";
+                btn.className = "bg-amber-500 text-neutral-950 font-black text-[9.5px] px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Activas';
             } else {
-                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-amber-500/40 text-[8.5px] sm:text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "📂 Ver Bóveda Anulados";
+                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-amber-500/40 text-[9.5px] font-black px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-box-archive"></i> Anulados';
             }
             mostrarListaPubliTasaBool = true;
             window.renderizarBovedaPubliTasaPro();
@@ -6307,7 +6476,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
             const box = document.getElementById('mosaico-streaming-clientes-box'); if(!box) return;
             
             if(carpetaFiltroSeleccionadaStr === "NINGUNA") {
-                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl">📁 Panel de suscriptores plegado. Presiona una carpeta para desplegar.</p>`;
+                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl"><i class="fa-regular fa-folder-open mr-1"></i> Panel de suscriptores plegado. Presiona una carpeta para desplegar.</p>`;
                 return;
             }
 
@@ -6369,17 +6538,17 @@ window.construirEstructurasDinamicasInterfaces = function() {
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                                 ${!esInactivo ? `
-                                    <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⚡ +1 Mes</button>
-                                    <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
-                                    <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
-                                    <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
-                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
-                                    <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
-                                    <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
+                                    <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                    <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
+                                    <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
+                                    <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-hourglass-half mr-0.5"></i> Demora</button>
+                                    <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-rotate mr-0.5"></i> Reset</button>
+                                    <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-pen mr-0.5"></i> Editar</button>
                                     <button onclick="window.abrirChatDirectoWhatsApp('${c.telefono}')" title="Abrir WhatsApp del cliente directamente sin escribir texto" class="bg-emerald-950/80 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 font-black text-[9px] py-1.5 rounded-lg uppercase flex items-center justify-center gap-1 btn-interactive"><i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp</button>
-                                    <button onclick="window.anularSuscriptorPubliTasa('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive">🚫 Anular Licencia</button>
+                                    <button onclick="window.anularSuscriptorPubliTasa('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive"><i class="fa-solid fa-ban mr-0.5"></i> Anular Licencia</button>
                                 ` : `
-                                    <button onclick="window.reactivarSuscriptorPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive">♻️ Reactivar Licencia Pro</button>
+                                    <button onclick="window.reactivarSuscriptorPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive"><i class="fa-solid fa-rotate-right mr-0.5"></i> Reactivar Licencia Pro</button>
                                 `}
                             </div>
                         </div>`;
@@ -6432,16 +6601,16 @@ window.construirEstructurasDinamicasInterfaces = function() {
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                                 ${!esInactivo ? `
-                                    <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⚡ +1 Mes</button>
-                                    <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
-                                    <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
-                                    <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
-                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
-                                    <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
-                                    <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
-                                    <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 btn-interactive">🚫 Anular Licencia</button>
+                                    <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                    <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
+                                    <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
+                                    <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-hourglass-half mr-0.5"></i> Demora</button>
+                                    <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-rotate mr-0.5"></i> Reset</button>
+                                    <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-pen mr-0.5"></i> Editar</button>
+                                    <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 btn-interactive"><i class="fa-solid fa-ban mr-0.5"></i> Anular Licencia</button>
                                 ` : `
-                                    <button onclick="window.reactivarSuscriptorCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 btn-interactive">♻️ Reactivar Licencia</button>
+                                    <button onclick="window.reactivarSuscriptorCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 btn-interactive"><i class="fa-solid fa-rotate-right mr-0.5"></i> Reactivar Licencia</button>
                                 `}
                             </div>
                         </div>`;
@@ -6528,17 +6697,17 @@ window.construirEstructurasDinamicasInterfaces = function() {
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⚡ +1 Mes</button>
+                                <button onclick="window.renovarExpresStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'ACTIVACION')" class="bg-red-600 hover:bg-red-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Activación</button>
-                                <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'NOTIFICAR')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
-                                <button onclick="window.abrirModalCobroCliente('STREAMING', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
-                                <button onclick="window.despacharAvisoDemoraCliente('STREAMING', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
+                                <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'NOTIFICAR')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
+                                <button onclick="window.abrirModalCobroCliente('STREAMING', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
+                                <button onclick="window.despacharAvisoDemoraCliente('STREAMING', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-hourglass-half mr-0.5"></i> Demora</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'RENOVACION')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Comprobante</button>
                                 <button onclick="window.abrirEditorPlanillaRapida('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Editar</button>
                                 <button onclick="window.anularPerfilStreaming('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase btn-interactive">Anular</button>
                                 <button onclick="window.abrirChatDirectoWhatsApp('${c.telefono}')" title="Abrir WhatsApp del cliente directamente sin escribir texto" class="bg-emerald-950/80 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 font-black text-[9px] py-1.5 rounded-lg uppercase flex items-center justify-center gap-1 btn-interactive"><i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp</button>
                             ` : `
-                                <button onclick="window.reactivarPerfilStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-8 btn-interactive">♻️ Reactivar Cliente en Sistema</button>
+                                <button onclick="window.reactivarPerfilStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-8 btn-interactive"><i class="fa-solid fa-rotate-right mr-0.5"></i> Reactivar Cliente en Sistema</button>
                             `}
                         </div>
                     </div>`;
@@ -7350,6 +7519,7 @@ window.recalcularTasasBolivaresAdmin = function() {
             document.getElementById('pt-cfg-p1').value = tarifasPubliTasaEstructura.plan1;
             document.getElementById('pt-cfg-p2').value = tarifasPubliTasaEstructura.plan2;
             document.getElementById('pt-cfg-p3').value = tarifasPubliTasaEstructura.plan3;
+            if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
             const selectEquipos = document.getElementById('sol-pt-equipos');
             if(selectEquipos) {
@@ -7419,6 +7589,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 document.getElementById('val-usdt-rango').innerText = `${Math.round(compra)} / ${Math.round(venta)} Bs.`;
                 document.getElementById('trend-usdt-binance').innerHTML = htmlTrend;
                 document.getElementById('time-binance').innerText = `⚡ Última actualización: Hoy a las ${timeStampConsola}`;
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
                 alert(esSoloMantener ? `– Tasa marcada como 'Se Mantiene' (Hora: ${timeStampConsola})` : `🚀 Nueva Tasa de USDT guardada y publicada (Hora: ${timeStampConsola})`);
             } catch(e) { 
@@ -7472,6 +7643,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 document.getElementById('val-frontera-compra').innerText = compra.toLocaleString('es-CO');
                 document.getElementById('val-frontera-venta').innerText = venta.toLocaleString('es-CO');
                 document.getElementById('time-frontera').innerText = `Última actualización en consola: Hoy a las ${timeStampConsola}`;
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
 
                 // Tasa USDT COP en Streaming se mantiene independiente y fijada por el administrador
             } catch(e) {
@@ -7539,11 +7711,11 @@ window.recalcularTasasBolivaresAdmin = function() {
             }
 
             if (btnAcordeon) {
-                btnAcordeon.innerHTML = `<span>📊 VER LICENCIAS ACTIVAS PUBLITASA PRO (${activosTotales.length})</span> <i id="ico-acordeon-pt" class="fa-solid fa-chevron-${mostrarListaPubliTasaBool ? 'up' : 'down'} text-xs"></i>`;
+                btnAcordeon.innerHTML = `<i class="fa-solid fa-chart-line"></i> <span>Ver Licencias (${activosTotales.length})</span> <i id="ico-acordeon-pt" class="fa-solid fa-chevron-${mostrarListaPubliTasaBool ? 'up' : 'down'} text-xs"></i>`;
             }
 
             if (!mostrarListaPubliTasaBool) {
-                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl">📁 Panel de licencias plegado. Presiona el botón de arriba para desplegar o escribe un nombre.</p>`;
+                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl"><i class="fa-regular fa-folder-open mr-1"></i> Panel de licencias plegado. Presiona el botón de arriba para desplegar o escribe un nombre.</p>`;
                 return;
             }
 
@@ -7579,17 +7751,17 @@ window.recalcularTasasBolivaresAdmin = function() {
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⚡ +1 Mes</button>
-                                <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
-                                <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
-                                <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
-                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
-                                <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
-                                <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
+                                <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
+                                <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
+                                <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('PUBLITASA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-hourglass-half mr-0.5"></i> Demora</button>
+                                <button onclick="window.resetearEquiposPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-rotate mr-0.5"></i> Reset</button>
+                                <button onclick="window.abrirEditorPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-pen mr-0.5"></i> Editar</button>
                                 <button onclick="window.abrirChatDirectoWhatsApp('${c.telefono}')" title="Abrir WhatsApp del cliente directamente sin escribir texto" class="bg-emerald-950/80 border border-emerald-500/50 hover:bg-emerald-900/60 text-emerald-400 font-black text-[9px] py-1.5 rounded-lg uppercase flex items-center justify-center gap-1 btn-interactive"><i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp</button>
-                                <button onclick="window.anularSuscriptorPubliTasa('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive">🚫 Anular Licencia</button>
+                                <button onclick="window.anularSuscriptorPubliTasa('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive"><i class="fa-solid fa-ban mr-0.5"></i> Anular Licencia</button>
                             ` : `
-                                <button onclick="window.reactivarSuscriptorPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive">♻️ Reactivar Licencia Pro</button>
+                                <button onclick="window.reactivarSuscriptorPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-4 md:col-span-7 btn-interactive"><i class="fa-solid fa-rotate-right mr-0.5"></i> Reactivar Licencia Pro</button>
                             `}
                         </div>
                     </div>`;
@@ -7832,6 +8004,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 }
                 window.renderizarBovedaPubliTasaPro();
                 window.recalcularCarpetasYChismoseadorDinamico();
+                if (window.actualizarBadgesAcordeonesPubliTasa) window.actualizarBadgesAcordeonesPubliTasa();
             } catch(e) {
                 console.warn("Fallo en sincronización remota PubliTasa, cargando desde caché", e);
                 const cachePt = localStorage.getItem('tcl_pt_cache');
@@ -8124,11 +8297,11 @@ window.recalcularTasasBolivaresAdmin = function() {
             }
 
             if (btnAcordeon) {
-                btnAcordeon.innerHTML = `<span>🧮 VER LICENCIAS ACTIVAS CALCULADORA MASTER (${activosTotales.length})</span> <i id="ico-acordeon-cm" class="fa-solid fa-chevron-${mostrarListaCalculadoraBool ? 'up' : 'down'} text-xs"></i>`;
+                btnAcordeon.innerHTML = `<i class="fa-solid fa-calculator"></i> <span>Ver Licencias (${activosTotales.length})</span> <i id="ico-acordeon-cm" class="fa-solid fa-chevron-${mostrarListaCalculadoraBool ? 'up' : 'down'} text-xs"></i>`;
             }
 
             if (!mostrarListaCalculadoraBool) {
-                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl">📁 Panel de licencias plegado. Presiona el botón de arriba para desplegar o escribe un nombre.</p>`;
+                box.innerHTML = `<p class="text-center text-slate-500 italic py-6 text-xs bg-neutral-950/40 border border-neutral-900 rounded-2xl"><i class="fa-regular fa-folder-open mr-1"></i> Panel de licencias plegado. Presiona el botón de arriba para desplegar o escribe un nombre.</p>`;
                 return;
             }
 
@@ -8164,16 +8337,16 @@ window.recalcularTasasBolivaresAdmin = function() {
 
                         <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⚡ +1 Mes</button>
-                                <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">📲 Acceso</button>
-                                <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔔 Notificar</button>
-                                <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">💰 Cobro</button>
-                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">⏳ Demora</button>
-                                <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">🔄 Reset</button>
-                                <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive">✏️ Editar</button>
-                                <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-6 btn-interactive">🚫 Anular Licencia</button>
+                                <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
+                                <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
+                                <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
+                                    <button onclick="window.despacharAvisoDemoraCliente('CALCULADORA', '${c.id}')" class="bg-rose-950/80 border border-rose-500/60 hover:bg-rose-900 text-rose-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-hourglass-half mr-0.5"></i> Demora</button>
+                                <button onclick="window.resetearEquiposCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-300 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-rotate mr-0.5"></i> Reset</button>
+                                <button onclick="window.abrirEditorCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-slate-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-pen mr-0.5"></i> Editar</button>
+                                <button onclick="window.anularSuscriptorCalculadora('${c.id}')" class="bg-neutral-950 text-red-500 border border-red-950 text-[9px] font-black py-1.5 rounded-lg uppercase col-span-2 sm:col-span-6 btn-interactive"><i class="fa-solid fa-ban mr-0.5"></i> Anular Licencia</button>
                             ` : `
-                                <button onclick="window.reactivarSuscriptorCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-5 btn-interactive">♻️ Reactivar Licencia</button>
+                                <button onclick="window.reactivarSuscriptorCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase col-span-2 sm:col-span-5 btn-interactive"><i class="fa-solid fa-rotate-right mr-0.5"></i> Reactivar Licencia</button>
                             `}
                         </div>
                     </div>`;
@@ -8189,11 +8362,11 @@ window.recalcularTasasBolivaresAdmin = function() {
             verArchivadosCalculadoraBool = !verArchivadosCalculadoraBool;
             const btn = document.getElementById('btn-toggle-anulados-cm');
             if(verArchivadosCalculadoraBool) {
-                btn.className = "bg-emerald-500 text-neutral-950 font-black text-[8.5px] sm:text-[9px] px-3 py-1 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "🟢 Ver Licencias Activas";
+                btn.className = "bg-emerald-500 text-neutral-950 font-black text-[9.5px] px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Activas';
             } else {
-                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-emerald-500/40 text-[8.5px] sm:text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider btn-interactive";
-                btn.innerHTML = "📂 Ver Bóveda Anulados";
+                btn.className = "bg-neutral-950 text-slate-400 border border-neutral-800 hover:border-emerald-500/40 text-[9.5px] font-black px-3 py-2.5 rounded-2xl uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1 shrink-0 btn-interactive";
+                btn.innerHTML = '<i class="fa-solid fa-box-archive"></i> Anulados';
             }
             mostrarListaCalculadoraBool = true;
             window.renderizarBovedaCalculadoraMaster();
@@ -8539,10 +8712,10 @@ window.recalcularTasasBolivaresAdmin = function() {
                                 <i class="fa-solid fa-arrow-up"></i> Retiro
                             </button>
                             <button onclick="window.despacharComoVamosNequi('${cli.id}')" class="bg-purple-950/80 border border-purple-500/50 hover:bg-purple-900 text-purple-300 py-2 rounded-xl flex items-center justify-center gap-1 transition-all btn-interactive">
-                                📊 ¿Cómo vamos?
+                                <i class="fa-solid fa-chart-pie"></i> ¿Cómo vamos?
                             </button>
                             <button onclick="window.liquidarCuentaNequi('${cli.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 py-2 rounded-xl flex items-center justify-center gap-1 shadow-md transition-all btn-interactive">
-                                🧾 Liquidar
+                                <i class="fa-solid fa-file-invoice-dollar"></i> Liquidar
                             </button>
                         </div>
 
@@ -9792,8 +9965,9 @@ ${nomPlat} quedó configurado para ${numMeses} ${numMeses === 1 ? 'Mes' : 'Meses
                     const pBs = (item.precio * tasaUsdtActualSincro).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     const duracionM = item.meses || 1;
                     const duracionTxt = duracionM === 1 ? '1 Mes' : `${duracionM} Meses`;
-                    msg += `▪️ *${item.nombre}* (${duracionTxt}):\n` +
-                           `   💵 *${pUsdt} USDT* | 🇨🇴 *${pCop} COP* | 🇻🇪 *${pBs} Bs*\n\n`;
+                    msg += `▪️ *${item.nombre}* (${duracionTxt})\n` +
+                           `💵\u00A0*${pUsdt}\u00A0USDT* | 🇨🇴\u00A0*${pCop}\u00A0COP*\n` +
+                           `🇻🇪\u00A0*${pBs}\u00A0Bs*\n\n`;
                 }
             });
 
