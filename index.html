@@ -2072,7 +2072,19 @@
             </div>
 
             <div class="space-y-3 text-xs font-bold text-slate-300">
-                <span class="text-[9px] text-slate-400 font-black uppercase tracking-wider block">Coloca los montos a cobrar:</span>
+                <div>
+                    <label class="text-[8.5px] text-sky-400 uppercase block mb-1">Período / Meses a Cobrar (Auto-cálculo)</label>
+                    <select id="cobro-in-meses" onchange="window.alCambiarMesesCobro()" class="w-full bg-neutral-950 border border-sky-500/50 text-sky-300 font-bold p-2.5 rounded-xl focus:outline-none focus:border-sky-400 uppercase">
+                        <option value="1">1 Mes</option>
+                        <option value="2">2 Meses</option>
+                        <option value="3">3 Meses</option>
+                        <option value="4">4 Meses</option>
+                        <option value="5">5 Meses</option>
+                        <option value="6">6 Meses</option>
+                        <option value="12">12 Meses (Año)</option>
+                    </select>
+                </div>
+                <span class="text-[9px] text-slate-400 font-black uppercase tracking-wider block">Montos a cobrar:</span>
                 
                 <div>
                     <label class="text-[8.5px] text-amber-400 uppercase block mb-1">Monto en USDT (Dólares) — Auto-conversión ⚡</label>
@@ -2999,16 +3011,15 @@
         let leyendaCustomGrupos = "";
         let leyendaCustomEstados = "";
 
-        const REGLAS_DE_ORO_TEXTO = `REGLAS DE ORO Y CONDICIONES:
-✅ Suscripción: Esta membresía es un alquiler mensual. Para garantizar la continuidad de tu pantalla, debes realizar el pago un día antes del vencimiento.
-✅ No cambiar el correo ni la contraseña de la cuenta.
-✅ No crear ni borrar perfiles adicionales.
-✅ Entrar únicamente al perfil asignado.
-✅ Su acceso está vinculado a su dispositivo. Si cambia de teléfono, notifique al administrador.
+        const REGLAS_DE_ORO_TEXTO = `*CONDICIONES DE USO DEL SERVICIO:*
+• *Vigencia:* Esta suscripción corresponde al alquiler mensual del acceso. Para mantener el servicio sin interrupciones, la renovación debe gestionarse un (1) día antes de la fecha de corte.
+• *Credenciales:* No modifique el correo electrónico ni la contraseña de la cuenta.
+• *Perfiles:* No cree, edite ni elimine perfiles adicionales; ingrese únicamente al perfil asignado.
+• *Dispositivo:* El acceso está vinculado a su dispositivo registrado. Si cambia de equipo, notifíquelo al administrador.
 
-El incumplimiento de estas reglas causará la pérdida de la garantía sin derecho a reembolso. Disfruta tu servicio. 🍿🎬`;
+El incumplimiento de estas condiciones anula la garantía del servicio sin derecho a reembolso.`;
 
-        const RESPALDO_FIRMA_WHATSAPP = `\n\n🏛️ CON EL RESPALDO ABSOLUTO DE TUCOCEL C.A.\n💻 Desarrollado corporativamente por nuestra agencia @publionlinemk.`;
+        const RESPALDO_FIRMA_WHATSAPP = `\n\n—\nSistema con el respaldo de *Tucocel C.A.*\nDesarrollado corporativamente por *@publionlinemk*, agencia de publicidad de Tucocel C.A.`;
 
         function calcularFechaRenovacionExacta(fechaOrigenStr, mesesASumar) {
             let fechaObj = convertirCualquierFechaADateObj(fechaOrigenStr);
@@ -6605,25 +6616,29 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 listaPT.forEach(c => {
                     const esAlerta = c.diasRestantes <= 5;
                     const esInactivo = c.estado === 'INACTIVO';
+                    const fCulminaPTAdm = c.fechaActivacion ? calcularFechaRenovacionExacta(c.fechaActivacion, c.meses || 1) : 'N/A';
                     box.innerHTML += `
                         <div class="border-2 border-amber-500/60 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between ${esInactivo ? 'border-red-900/40 bg-red-950/10' : (esAlerta ? 'bg-amber-950/20' : 'bg-[#00112b]/80')} shadow-xl w-full">
                             <div class="flex justify-between items-start gap-2 w-full">
-                                <div class="flex-1 min-w-0 pr-2 space-y-0.5">
-                                    <span class="text-amber-400 text-[9px] font-black uppercase tracking-wider block truncate">LICENCIA PRO: ${c.tokenLicencia}</span>
-                                    <h4 class="text-white text-xs sm:text-sm font-black uppercase truncate">${c.cliente}</h4>
-                                    <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-phone text-slate-500"></i> ${c.telefono}</p>
-                                    <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-location-dot text-slate-500"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
-                                    <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-calendar text-slate-500"></i> Inicio: ${c.fechaActivacion || 'N/A'}</p>
-                                    <p class="text-[9.5px] text-emerald-400 font-bold mt-0.5 truncate"><i class="fa-solid fa-mobile-screen"></i> Equipos: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                                <div class="flex-1 min-w-0 pr-2">
+                                    <span class="text-amber-400 text-[9px] font-black uppercase tracking-wider block break-all">LICENCIA PRO: ${c.tokenLicencia}</span>
+                                    <h4 class="text-white text-xs sm:text-sm font-black uppercase break-words leading-tight mt-0.5">${c.cliente}</h4>
                                 </div>
                                 <div class="shrink-0 text-right">
                                     ${renderBadgeVencimientoHtml(c, esInactivo, esAlerta, 'text-amber-400')}
                                     <span class="text-[8px] text-slate-500 block uppercase font-bold">${esInactivo ? 'ANULADO' : 'Plan: ' + c.meses + ' Mes(es)'}</span>
                                 </div>
                             </div>
+                            <div class="mt-1.5 space-y-0.5 w-full">
+                                <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-phone text-slate-500 w-3.5"></i> ${c.telefono}</p>
+                                <p class="text-[10px] text-slate-400 font-mono break-words"><i class="fa-solid fa-location-dot text-slate-500 w-3.5"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
+                                <p class="text-[10px] text-emerald-400 font-bold"><i class="fa-solid fa-mobile-screen w-3.5"></i> Equipos: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                                <p class="text-[10px] text-amber-400/90 font-mono mt-0.5"><i class="fa-solid fa-calendar text-amber-500 w-3.5"></i> Activado: ${c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : 'N/A'}</p>
+                                <p class="text-[10px] text-amber-300 font-mono font-bold"><i class="fa-solid fa-hourglass-end text-amber-500 w-3.5"></i> Culmina: ${fCulminaPTAdm}</p>
+                            </div>
                             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                                 ${!esInactivo ? `
-                                    <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                    <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}</button>
                                     <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
                                     <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
                                     <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
@@ -6668,25 +6683,29 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 listaCM.forEach(c => {
                     const esAlerta = c.diasRestantes <= 5;
                     const esInactivo = c.estado === 'INACTIVO';
+                    const fCulminaCMAdm = c.fechaActivacion ? calcularFechaRenovacionExacta(c.fechaActivacion, c.meses || 1) : 'N/A';
                     box.innerHTML += `
                         <div class="border-2 border-emerald-500/60 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between ${esInactivo ? 'border-red-900/40 bg-red-950/10' : (esAlerta ? 'bg-emerald-950/30' : 'bg-[#00112b]/80')} shadow-xl w-full">
                             <div class="flex justify-between items-start gap-2 w-full">
-                                <div class="flex-1 min-w-0 pr-2 space-y-0.5">
-                                    <span class="text-emerald-400 text-[9px] font-black uppercase tracking-wider block truncate">LICENCIA CAJA: ${c.tokenLicencia}</span>
-                                    <h4 class="text-white text-xs sm:text-sm font-black uppercase truncate">${c.cliente}</h4>
-                                    <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-phone text-slate-500"></i> ${c.telefono}</p>
-                                    <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-location-dot text-slate-500"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
-                                    <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-calendar text-slate-500"></i> Inicio: ${c.fechaActivacion || 'N/A'}</p>
-                                    <p class="text-[9.5px] text-emerald-400 font-bold mt-0.5 truncate"><i class="fa-solid fa-mobile-screen"></i> Cajas Autorizadas: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                                <div class="flex-1 min-w-0 pr-2">
+                                    <span class="text-emerald-400 text-[9px] font-black uppercase tracking-wider block break-all">LICENCIA CAJA: ${c.tokenLicencia}</span>
+                                    <h4 class="text-white text-xs sm:text-sm font-black uppercase break-words leading-tight mt-0.5">${c.cliente}</h4>
                                 </div>
                                 <div class="shrink-0 text-right">
                                     ${renderBadgeVencimientoHtml(c, esInactivo, esAlerta, 'text-emerald-400')}
                                     <span class="text-[8px] text-slate-500 block uppercase font-bold">${esInactivo ? 'ANULADO' : 'Plan: ' + c.meses + ' Mes(es)'}</span>
                                 </div>
                             </div>
+                            <div class="mt-1.5 space-y-0.5 w-full">
+                                <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-phone text-slate-500 w-3.5"></i> ${c.telefono}</p>
+                                <p class="text-[10px] text-slate-400 font-mono break-words"><i class="fa-solid fa-location-dot text-slate-500 w-3.5"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
+                                <p class="text-[10px] text-emerald-400 font-bold"><i class="fa-solid fa-mobile-screen w-3.5"></i> Cajas Autorizadas: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                                <p class="text-[10px] text-amber-400/90 font-mono mt-0.5"><i class="fa-solid fa-calendar text-amber-500 w-3.5"></i> Activado: ${c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : 'N/A'}</p>
+                                <p class="text-[10px] text-amber-300 font-mono font-bold"><i class="fa-solid fa-hourglass-end text-amber-500 w-3.5"></i> Culmina: ${fCulminaCMAdm}</p>
+                            </div>
                             <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                                 ${!esInactivo ? `
-                                    <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                    <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}</button>
                                     <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
                                     <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
                                     <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
@@ -6769,45 +6788,50 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 if (esEspecialPlat) {
                     if (esInvitacion) {
                         detallesCredencialesHtml = `
-                            <p class="text-[9.5px] text-emerald-400 font-black uppercase truncate"><i class="fa-solid fa-envelope-open-text"></i> Servicio por Invitación</p>
-                            <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-envelope text-slate-500"></i> Correo: ${c.correo || 'N/A'}</p>
-                            <p class="text-[9.5px] text-sky-300 font-mono truncate"><i class="fa-solid fa-hourglass-half text-sky-400"></i> Tiempo Contratado: ${c.meses} ${c.meses === 1 ? 'Mes' : 'Meses'}</p>
+                            <p class="text-[10px] text-emerald-400 font-black uppercase break-words"><i class="fa-solid fa-envelope-open-text w-3.5"></i> Servicio por Invitación</p>
+                            <p class="text-[10px] text-slate-300 font-mono break-all"><i class="fa-solid fa-envelope text-slate-500 w-3.5"></i> Correo: ${c.correo || 'N/A'}</p>
+                            <p class="text-[10px] text-sky-300 font-mono"><i class="fa-solid fa-hourglass-half text-sky-400 w-3.5"></i> Tiempo Contratado: ${c.meses} ${c.meses === 1 ? 'Mes' : 'Meses'}</p>
                         `;
                     } else {
                         detallesCredencialesHtml = `
-                            <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-envelope text-slate-500"></i> Correo: ${c.correo || 'N/A'}</p>
-                            ${c.usuario ? `<p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-user text-slate-500"></i> Usuario: ${c.usuario}</p>` : ''}
-                            <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-key text-slate-500"></i> Clave: ${c.clave}</p>
-                            <p class="text-[9.5px] text-sky-300 font-mono truncate"><i class="fa-solid fa-hourglass-half text-sky-400"></i> Tiempo Contratado: ${c.meses} ${c.meses === 1 ? 'Mes' : 'Meses'}</p>
+                            <p class="text-[10px] text-slate-300 font-mono break-all"><i class="fa-solid fa-envelope text-slate-500 w-3.5"></i> Correo: ${c.correo || 'N/A'}</p>
+                            ${c.usuario ? `<p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-user text-slate-500 w-3.5"></i> Usuario: ${c.usuario}</p>` : ''}
+                            <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-key text-slate-500 w-3.5"></i> Clave: ${c.clave}</p>
+                            <p class="text-[10px] text-sky-300 font-mono"><i class="fa-solid fa-hourglass-half text-sky-400 w-3.5"></i> Tiempo Contratado: ${c.meses} ${c.meses === 1 ? 'Mes' : 'Meses'}</p>
                         `;
                     }
                 } else {
                     detallesCredencialesHtml = `
-                        <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-envelope text-slate-500"></i> Acceso: ${c.correo || 'ID'}</p>
-                        <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-key text-slate-500"></i> Clave: ${c.clave}</p>
-                        ${c.perfil ? `<p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-user text-slate-500"></i> Perfil: ${c.perfil}</p>` : ''}
-                        ${c.pin ? `<p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-lock text-slate-500"></i> PIN: ${c.pin}</p>` : ''}
+                        <p class="text-[10px] text-slate-300 font-mono break-all"><i class="fa-solid fa-envelope text-slate-500 w-3.5"></i> Acceso: ${c.correo || 'ID'}</p>
+                        <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-key text-slate-500 w-3.5"></i> Clave: ${c.clave}</p>
+                        ${c.perfil ? `<p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-user text-slate-500 w-3.5"></i> Perfil: ${c.perfil}</p>` : ''}
+                        ${c.pin ? `<p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-lock text-slate-500 w-3.5"></i> PIN: ${c.pin}</p>` : ''}
                     `;
                 }
+
+                const fCulminaStr = c.fechaActivacion ? calcularFechaRenovacionExacta(c.fechaActivacion, c.meses || 1) : 'N/A';
 
                 box.innerHTML += `
                     <div class="border rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between ${esInactivo ? 'border-red-900/40 bg-red-950/10' : (esAlertaCritica ? 'border-amber-500 bg-amber-950/10' : 'border-neutral-800 bg-neutral-950/40')} w-full">
                         <div class="flex justify-between items-start gap-2 w-full">
-                            <div class="flex-1 min-w-0 pr-2 space-y-0.5">
-                                <span class="text-red-500 text-[9px] font-black uppercase font-mono block truncate">${catalogoPlataformasEstructura[c.plataforma]?.nombre || c.plataforma}${esInvitacion ? ' • SERVICIO POR INVITACIÓN' : ''}</span>
-                                <h4 class="text-white text-xs sm:text-sm font-black uppercase truncate">${c.cliente}</h4>
-                                <p class="text-[9.5px] text-slate-300 font-mono truncate"><i class="fa-solid fa-phone text-slate-500"></i> ${c.telefono}</p>
-                                ${detallesCredencialesHtml}
-                                <p class="text-[9.5px] text-amber-400/90 font-mono mt-0.5 truncate"><i class="fa-solid fa-calendar text-amber-500"></i> Activado: ${c.fechaActivacion || 'N/A'}</p>
+                            <div class="flex-1 min-w-0 pr-2">
+                                <span class="text-red-500 text-[9px] font-black uppercase font-mono block break-words">${catalogoPlataformasEstructura[c.plataforma]?.nombre || c.plataforma}${esInvitacion ? ' • SERVICIO POR INVITACIÓN' : ''}</span>
+                                <h4 class="text-white text-xs sm:text-sm font-black uppercase break-words leading-tight mt-0.5">${c.cliente}</h4>
                             </div>
                             <div class="shrink-0 text-right">
                                 ${renderBadgeVencimientoHtml(c, esInactivo, esAlertaCritica, 'text-amber-400')}
                                 <span class="text-[8px] text-slate-500 block uppercase font-bold">${esInactivo ? 'ANULADO' : (esEspecialPlat ? c.meses + ' Mes(es)' : 'Lote: ' + c.meses + ' Mes(es)')}</span>
                             </div>
                         </div>
+                        <div class="mt-1.5 space-y-0.5 w-full">
+                            <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-phone text-slate-500 w-3.5"></i> ${c.telefono}</p>
+                            ${detallesCredencialesHtml}
+                            <p class="text-[10px] text-amber-400/90 font-mono mt-0.5"><i class="fa-solid fa-calendar text-amber-500 w-3.5"></i> Activado: ${c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : 'N/A'}</p>
+                            <p class="text-[10px] text-amber-300 font-mono font-bold"><i class="fa-solid fa-hourglass-end text-amber-500 w-3.5"></i> Culmina: ${fCulminaStr}</p>
+                        </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                <button onclick="window.renovarExpresStreaming('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'ACTIVACION')" class="bg-red-600 hover:bg-red-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive">Activación</button>
                                 <button onclick="window.despacharMensajeWhatsAppStreaming('${c.id}', 'NOTIFICAR')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('STREAMING', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
@@ -6827,12 +6851,11 @@ window.construirEstructurasDinamicasInterfaces = function() {
         window.renovarExpresStreaming = async function(id) {
             let match = localStreamingClientesArr.find(c => c.id === id);
             if(!match) return;
-            
-            // CONSERVA ESTRICTAMENTE EL DÍA FIJO DE CORTE DEL CLIENTE (Ej: si corta los 5, sigue cortando los 5)
-            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, match.meses || 1);
+            const mesesCiclo = Math.max(1, parseInt(match.meses || 1) || 1);
+            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, mesesCiclo);
             match.fechaActivacion = nuevaFechaCicloStr;
-            match.meses = 1;
-            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, 1);
+            match.meses = mesesCiclo;
+            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, mesesCiclo);
             match.estado = 'ACTIVO';
 
             await window.sincronizarBaseStreamingNube();
@@ -6843,17 +6866,16 @@ window.construirEstructurasDinamicasInterfaces = function() {
         window.renovarExpresPubliTasa = async function(id) {
             let match = localPubliTasaClientesArr.find(c => c.id === id);
             if(!match) return;
-
-            // CONSERVA ESTRICTAMENTE EL DÍA FIJO DE CORTE DEL CLIENTE
-            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, match.meses || 1);
+            const mesesCiclo = Math.max(1, parseInt(match.meses || 1) || 1);
+            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, mesesCiclo);
             match.fechaActivacion = nuevaFechaCicloStr;
-            match.meses = 1;
-            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, 1);
+            match.meses = mesesCiclo;
+            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, mesesCiclo);
             match.estado = 'ACTIVO';
 
             await window.sincronizarPubliTasaNube();
             window.renderizarBovedaPubliTasaPro();
-            alert(`⚡ Licencia Pro de ${match.cliente} renovada con éxito por 1 Mes (Corte fijado al día ${convertirCualquierFechaADateObj(nuevaFechaCicloStr).getDate()}).`);
+            alert(`⚡ Licencia Pro de ${match.cliente} renovada con éxito por ${mesesCiclo} ${'Mes'} (Corte fijado al día ${convertirCualquierFechaADateObj(nuevaFechaCicloStr).getDate()}).`);
         };
 
                 window.despacharMensajeWhatsAppStreaming = function(id, tipo) {
@@ -6869,98 +6891,96 @@ window.construirEstructurasDinamicasInterfaces = function() {
 
             const armarBloqueCredencialesEspecial = () => {
                 if (esInvitacion) {
-                    return `🎟️ *Modalidad:* *Servicio por Invitación*\n` +
-                           `📧 *Correo:* \`${match.correo || ''}\`\n` +
-                           `⏳ *Tiempo contratado:* *${duracionMesesTxt}*\n`;
+                    return `• *Modalidad:* Servicio por Invitación\n` +
+                           `• *Correo:* \`${match.correo || ''}\`\n` +
+                           `• *Período contratado:* ${duracionMesesTxt}\n`;
                 }
-                let b = `📧 *Correo:* \`${match.correo || ''}\`\n`;
-                if (match.usuario) b += `👤 *Usuario:* \`${match.usuario}\`\n`;
-                b += `🔑 *Clave:* \`${match.clave || ''}\`\n` +
-                     `⏳ *Tiempo contratado:* *${duracionMesesTxt}*\n`;
+                let b = `• *Correo:* \`${match.correo || ''}\`\n`;
+                if (match.usuario) b += `• *Usuario:* \`${match.usuario}\`\n`;
+                b += `• *Clave:* \`${match.clave || ''}\`\n` +
+                     `• *Período contratado:* ${duracionMesesTxt}\n`;
                 return b;
             };
 
             if(tipo === 'ACTIVACION') {
-                text = `🛍️ *SERVICIOS STREAMING CORDERO MK*\n` +
-                       `🧾 *COMPROBANTE DE ENTREGA Y ACTIVACIÓN*\n\n` +
-                       `👤 *Cliente:* ${match.cliente}\n` +
-                       `📺 *Plataforma:* ${nombrePlat}\n\n` +
-                       `🔐 *DATOS DEL SERVICIO:*\n`;
+                text = `*COMPROBANTE DE ACTIVACIÓN — STREAMING CORDERO MK*\n\n` +
+                       `Estimado(a) *${match.cliente}*,\n\n` +
+                       `Se ha activado su suscripción de *${nombrePlat}*. A continuación, los datos de acceso correspondientes:\n\n` +
+                       `*DATOS DEL SERVICIO:*\n`;
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.correo) text += `📧 *Correo / Cuenta ID:* \`${match.correo}\`\n`;
-                    text += `🔑 *Contraseña / Clave:* \`${match.clave}\`\n`;
-                    if(match.perfil) text += `👤 *Perfil Asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `📌 *PIN Perfil:* *${match.pin}*\n`;
+                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
+                    text += `• *Clave:* \`${match.clave}\`\n`;
+                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
                 }
-                text += `\n📅 *Fecha de Activación:* ${fAct}\n` +
-                        `✂️ *Fecha de Renovación:* ${fVencExacta}\n\n` +
+                text += `\n• *Fecha de activación:* ${fAct}\n` +
+                        `• *Fecha de corte:* ${fVencExacta}\n\n` +
                         `${REGLAS_DE_ORO_TEXTO}\n\n` +
-                        `🍿 ¿Deseas adquirir otra pantalla o consultar nuestros indicadores en vivo?\n` +
-                        `🔗 Visita nuestra Vitrina Digital Oficial:\n${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
+                        `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
             }
             if(tipo === 'NOTIFICAR') {
                 const difDias = calcularDiferenciaDiasVencimiento(match.fechaActivacion || new Date().toLocaleDateString('es-ES'), match.meses || 1);
                 if (difDias < 0) {
                     const diasVencidos = Math.abs(difDias);
                     const txtDiasVenc = diasVencidos === 1 ? '1 día' : `${diasVencidos} días`;
-                    text = `🔔 *AVISO DE SUSCRIPCIÓN VENCIDA — STREAMING CORDERO MK* 🎞️📺\n\n` +
-                           `¡Saludos, *${match.cliente}*! 👋✨\n\n` +
-                           `Le informamos cordialmente que su suscripción de *${nombrePlat}* se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*). 📅\n\n` +
-                           `⚠️ *Nota importante:* Por favor gestionar su pago a la brevedad posible para que su servicio no sea interrumpido o suspendido. 🙏🎬\n\n` +
-                           `🔗 Visita nuestra Vitrina Digital Oficial:\n${URL_VITRINA_OFICIAL}\n\n` +
-                           `¡Estamos a su entera orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                    text = `*AVISO DE SUSCRIPCIÓN VENCIDA — STREAMING CORDERO MK*\n\n` +
+                           `Estimado(a) *${match.cliente}*,\n\n` +
+                           `Se le informa que su suscripción de *${nombrePlat}* se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
+                           `Para evitar la suspensión del acceso, corresponde regularizar el pago y remitir el comprobante por este medio para su verificación.\n\n` +
+                           `En caso de haber efectuado el pago recientemente, desestime este aviso.\n\n` +
+                           `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
                 } else if (difDias === 0) {
-                    text = `🔔 *RECORDATORIO DE VENCIMIENTO — STREAMING CORDERO MK* 🎞️📺\n\n` +
-                           `¡Saludos, *${match.cliente}*! 👋✨\n\n` +
-                           `Le recordamos cordialmente que su suscripción de *${nombrePlat}* vence el día de *HOY (${fVencExacta})*. 📅\n\n` +
-                           `⚠️ *Nota importante:* Para garantizar que su servicio continúe activo y no sufra interrupción, le invitamos a gestionar su renovación hoy mismo. 🍿🎬\n\n` +
-                           `🔗 Visita nuestra Vitrina Digital Oficial:\n${URL_VITRINA_OFICIAL}\n\n` +
-                           `¡Estamos a su entera orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                    text = `*AVISO DE VENCIMIENTO — STREAMING CORDERO MK*\n\n` +
+                           `Estimado(a) *${match.cliente}*,\n\n` +
+                           `Se le notifica que su suscripción de *${nombrePlat}* tiene fecha de corte programada para *HOY (${fVencExacta})*.\n\n` +
+                           `Con el fin de mantener la continuidad del servicio y evitar la suspensión automática, corresponde gestionar la renovación antes del cierre de la jornada y remitir el comprobante de pago por este medio.\n\n` +
+                           `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
                 } else {
-                    const txtTiempo = difDias === 1 ? `MAÑANA (*${fVencExacta}*)` : `en *${difDias} días* (*${fVencExacta}*)`;
-                    text = `🔔 *RECORDATORIO DE VENCIMIENTO — STREAMING CORDERO MK* 🎞️📺\n\n` +
-                           `¡Saludos, *${match.cliente}*! 👋✨\n\n` +
-                           `Le recordamos cordialmente que su suscripción de *${nombrePlat}* vence ${txtTiempo}. 📅\n\n` +
-                           `⚠️ *Nota importante:* Para garantizar que su servicio continúe activo y no sufra interrupción, le recordamos gestionar su renovación con anticipación. 🍿🎬\n\n` +
-                           `🔗 Visita nuestra Vitrina Digital Oficial:\n${URL_VITRINA_OFICIAL}\n\n` +
-                           `¡Estamos a su entera orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                    const txtTiempo = difDias === 1 ? `el día de *MAÑANA (${fVencExacta})*` : `en *${difDias} días* (*${fVencExacta}*)`;
+                    text = `*AVISO DE PRÓXIMO VENCIMIENTO — STREAMING CORDERO MK*\n\n` +
+                           `Estimado(a) *${match.cliente}*,\n\n` +
+                           `Se le notifica que su suscripción de *${nombrePlat}* tiene fecha de corte programada ${txtTiempo}.\n\n` +
+                           `Para asegurar la continuidad del acceso sin interrupciones, la renovación debe gestionarse con anterioridad a la fecha indicada y remitirse el comprobante por este medio.\n\n` +
+                           `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
                 }
             }
             if(tipo === 'RENOVACION') {
-                text = `🔄 *RENOVACIÓN EXITOSA — STREAMING CORDERO MK* 🍿\n\n` +
-                       `Hola *${match.cliente}*, su membresía de *${nombrePlat}* ha sido renovada con total éxito.\n\n` +
-                       `📅 *Fecha de Activación:* ${fAct}\n` +
-                       `✂️ *Nueva Fecha de Renovación:* ${fVencExacta}\n`;
+                text = `*COMPROBANTE DE RENOVACIÓN — STREAMING CORDERO MK*\n\n` +
+                       `Estimado(a) *${match.cliente}*,\n\n` +
+                       `Se confirma la renovación de su suscripción de *${nombrePlat}* por un período de *${duracionMesesTxt}*.\n\n` +
+                       `• *Fecha de activación:* ${fAct}\n` +
+                       `• *Nueva fecha de corte:* ${fVencExacta}\n`;
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.perfil) text += `👤 *Perfil Asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `📌 *PIN:* *${match.pin}*\n`;
-                    if(match.correo) text += `📧 *Acceso / Correo:* \`${match.correo}\`\n`;
-                    text += `🔑 *Clave:* \`${match.clave}\`\n`;
+                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
+                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
+                    text += `• *Clave:* \`${match.clave}\`\n`;
                 }
-                text += `\n🍿 ¡Gracias por mantener su servicio al día y preferirnos! Disfrute su entretenimiento.\n` +
-                        `🔗 ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
+                text += `\nConserve este comprobante como respaldo de su vigencia.\n` +
+                        `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
             }
             if(tipo === 'MODIFICACION') {
-                text = `🔄 *ACTUALIZACIÓN DE DATOS DEL SERVICIO — STREAMING CORDERO MK* 🛠️\n\n` +
-                       `Hola *${match.cliente}*, te informamos que se ha realizado una *actualización en los datos de acceso* de tu membresía de *${nombrePlat}* para mantener la estabilidad de tu servicio. ✨\n\n` +
-                       `🔐 *NUEVOS DATOS DEL SERVICIO:*\n`;
+                text = `*ACTUALIZACIÓN DE DATOS DE ACCESO — STREAMING CORDERO MK*\n\n` +
+                       `Estimado(a) *${match.cliente}*,\n\n` +
+                       `Se le notifica que se ha realizado una actualización operativa en las credenciales de su suscripción de *${nombrePlat}*.\n\n` +
+                       `*NUEVOS DATOS DEL SERVICIO:*\n`;
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.correo) text += `📧 *Correo / Cuenta ID:* \`${match.correo}\`\n`;
-                    text += `🔑 *Contraseña / Clave:* \`${match.clave}\`\n`;
-                    if(match.perfil) text += `👤 *Perfil Asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `📌 *PIN Perfil:* *${match.pin}*\n`;
+                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
+                    text += `• *Clave:* \`${match.clave}\`\n`;
+                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
                 }
-                text += `\n📅 *Fecha de Activación:* ${fAct}\n` +
-                        `✂️ *Fecha de Renovación:* ${fVencExacta} *(tu tiempo vigente se mantiene intacto)*\n\n` +
-                        `⚠️ *Nota:* Por favor verifica estos nuevos datos.\n\n` +
+                text += `\n• *Fecha de activación:* ${fAct}\n` +
+                        `• *Fecha de corte:* ${fVencExacta} _(su vigencia se mantiene sin cambios)_\n\n` +
+                        `Le indicamos validar el ingreso con los nuevos datos e informar cualquier novedad por este medio.\n\n` +
                         `${REGLAS_DE_ORO_TEXTO}\n\n` +
-                        `🔗 Vitrina Digital Oficial:\n${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
+                        `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
             }
 
             abrirWhatsAppPersonal(match.telefono, text);
@@ -7881,26 +7901,30 @@ window.recalcularTasasBolivaresAdmin = function() {
                 const esAlerta = c.diasRestantes <= 5;
                 const esInactivo = c.estado === 'INACTIVO';
 
+                const fCulminaPTBov = c.fechaActivacion ? calcularFechaRenovacionExacta(c.fechaActivacion, c.meses || 1) : 'N/A';
                 box.innerHTML += `
                     <div class="border rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between ${esInactivo ? 'border-red-900/40 bg-red-950/10' : (esAlerta ? 'border-amber-500 bg-amber-950/20' : 'border-neutral-800 bg-neutral-950/60')} shadow-lg w-full">
                         <div class="flex justify-between items-start gap-2 w-full">
-                            <div class="flex-1 min-w-0 pr-2 space-y-0.5">
-                                <span class="text-amber-400 text-[9px] font-black uppercase tracking-wider block truncate">LICENCIA: ${c.tokenLicencia}</span>
-                                <h4 class="text-white text-xs sm:text-sm font-black uppercase truncate">${c.cliente}</h4>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-phone text-slate-500"></i> ${c.telefono}</p>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-location-dot text-slate-500"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-calendar text-slate-500"></i> Inicio: ${c.fechaActivacion || 'N/A'}</p>
-                                <p class="text-[9.5px] text-emerald-400 font-bold mt-0.5 truncate"><i class="fa-solid fa-mobile-screen"></i> Equipos: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                            <div class="flex-1 min-w-0 pr-2">
+                                <span class="text-amber-400 text-[9px] font-black uppercase tracking-wider block break-all">LICENCIA: ${c.tokenLicencia}</span>
+                                <h4 class="text-white text-xs sm:text-sm font-black uppercase break-words leading-tight mt-0.5">${c.cliente}</h4>
                             </div>
                             <div class="shrink-0 text-right">
                                 ${renderBadgeVencimientoHtml(c, esInactivo, esAlerta, 'text-amber-400')}
                                 <span class="text-[8px] text-slate-500 block uppercase font-bold">${esInactivo ? 'ANULADO' : 'Plan: ' + c.meses + ' Mes(es)'}</span>
                             </div>
                         </div>
+                        <div class="mt-1.5 space-y-0.5 w-full">
+                            <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-phone text-slate-500 w-3.5"></i> ${c.telefono}</p>
+                            <p class="text-[10px] text-slate-400 font-mono break-words"><i class="fa-solid fa-location-dot text-slate-500 w-3.5"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
+                            <p class="text-[10px] text-emerald-400 font-bold"><i class="fa-solid fa-mobile-screen w-3.5"></i> Equipos: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                            <p class="text-[10px] text-amber-400/90 font-mono mt-0.5"><i class="fa-solid fa-calendar text-amber-500 w-3.5"></i> Activado: ${c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : 'N/A'}</p>
+                            <p class="text-[10px] text-amber-300 font-mono font-bold"><i class="fa-solid fa-hourglass-end text-amber-500 w-3.5"></i> Culmina: ${fCulminaPTBov}</p>
+                        </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                <button onclick="window.renovarExpresPubliTasa('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}</button>
                                 <button onclick="window.enviarBienvenidaPubliTasa('${c.id}')" class="bg-amber-500 hover:bg-amber-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
                                 <button onclick="window.notificarPagoPubliTasa('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('PUBLITASA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
@@ -7966,7 +7990,22 @@ window.recalcularTasasBolivaresAdmin = function() {
         window.enviarBienvenidaPubliTasa = function(id) {
             const c = localPubliTasaClientesArr.find(x => x.id === id); if(!c) return;
             const linkApp = (linkServidorGitHubGuardado || URL_VITRINA_OFICIAL).split('#')[0] + '#publitasa';
-            const msg = `📊 BIENVENIDO A PUBLI-TASA-MK PRO\n\nHola ${c.cliente},\nSe ha activado con éxito tu suscripción ejecutiva al monitor financiero.\n\n🔑 TU LICENCIA / AKEY: ${c.tokenLicencia}\n📱 Equipos Autorizados: ${c.maxEquipos} Dispositivo(s)\n📅 Período Contratado: ${c.diasRestantes} Días\n\n📌 REGLAS Y AVISO IMPORTANTE DE USO:\n• Esta suscripción es el alquiler de una membresía mensual, no constituye la compra del software.\n• Para garantizar la continuidad de tu pantalla, debes realizar la renovación un día antes del vencimiento.\n• Su licencia está vinculada a su dispositivo. Si cambia de teléfono, notifique al administrador.\n\n👇 INGRESA A TU PLATAFORMA PRO AQUÍ:\n🔗 ${linkApp}\n\n🏛️ CON EL RESPALDO DE TUCOCEL C.A.`;
+            const fAct = c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : new Date().toLocaleDateString('es-ES');
+            const fVencExacta = calcularFechaRenovacionExacta(c.fechaActivacion || new Date().toLocaleDateString('es-ES'), c.meses || 1);
+            const durTxt = `${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}`;
+            const msg = `*COMPROBANTE DE ACTIVACIÓN — PUBLI-TASA-MK PRO*\n\n` +
+                        `Estimado(a) *${c.cliente}*,\n\n` +
+                        `Se ha activado su suscripción al monitor financiero *PubliTasaMK Pro*. A continuación, sus credenciales de acceso:\n\n` +
+                        `• *Licencia de Acceso:* \`${c.tokenLicencia}\`\n` +
+                        `• *Equipos autorizados:* ${c.maxEquipos} dispositivo(s)\n` +
+                        `• *Período contratado:* ${durTxt}\n` +
+                        `• *Fecha de activación:* ${fAct}\n` +
+                        `• *Fecha de corte:* ${fVencExacta}\n\n` +
+                        `*CONDICIONES DE USO:*\n` +
+                        `• Esta suscripción corresponde al alquiler mensual del servicio; no constituye la compra del software.\n` +
+                        `• Para mantener la continuidad del acceso, la renovación debe gestionarse un (1) día antes de la fecha de corte.\n` +
+                        `• La licencia queda vinculada a su dispositivo. En caso de cambio de equipo, notifíquelo al administrador.\n\n` +
+                        `*Acceso directo:* ${linkApp}${RESPALDO_FIRMA_WHATSAPP}`;
             abrirWhatsAppPersonal(c.telefono, msg);
         };
 
@@ -7979,12 +8018,22 @@ window.recalcularTasasBolivaresAdmin = function() {
             if (difDias < 0) {
                 const diasVencidos = Math.abs(difDias);
                 const txtDiasVenc = diasVencidos === 1 ? '1 día' : `${diasVencidos} días`;
-                msg = `🔔 *Aviso de Membresía Vencida — PubliTasa Pro* 📊\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe informamos cordialmente que tu membresía ejecutiva (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*). 📅\n\n⚠️ *Nota importante:* Por favor cancelar a la brevedad posible para que tu servicio no sea interrumpido o suspendido. 🙏📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*AVISO DE MEMBRESÍA VENCIDA — PUBLI-TASA-MK PRO*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le informa que su membresía (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
+                      `Para restablecer o evitar la suspensión definitiva del acceso al monitor, corresponde regularizar el pago y remitir el comprobante por este medio.\n\n` +
+                      `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
-                msg = `🔔 *Recordatorio de Vencimiento — PubliTasa Pro* 📊\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe saludamos de PubliTasa Pro para recordarte que tu membresía ejecutiva (Licencia: *${c.tokenLicencia}*) vence el día de *HOY (${fVencExacta})*. 📅\n\n⚠️ *Nota importante:* Para garantizar la continuidad de tus indicadores financieros y evitar el bloqueo automático del monitor, te recordamos gestionar tu renovación hoy mismo. 📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*AVISO DE VENCIMIENTO — PUBLI-TASA-MK PRO*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le notifica que su membresía (Licencia: *${c.tokenLicencia}*) tiene fecha de corte programada para *HOY (${fVencExacta})*.\n\n` +
+                      `Con el fin de mantener la continuidad de los indicadores y evitar el bloqueo automático del acceso, corresponde gestionar la renovación antes del cierre de la jornada y remitir el comprobante de pago por este medio.${RESPALDO_FIRMA_WHATSAPP}`;
             } else {
-                const txtTiempo = difDias === 1 ? `MAÑANA (*${fVencExacta}*)` : `en *${difDias} días* (*${fVencExacta}*)`;
-                msg = `🔔 *Recordatorio de Vencimiento — PubliTasa Pro* 📊\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe saludamos de PubliTasa Pro. Pasamos por aquí para recordarte que tu membresía ejecutiva (Licencia: *${c.tokenLicencia}*) vence ${txtTiempo}. 📅\n\n⚠️ *Nota importante:* Para garantizar la continuidad de tus indicadores financieros y evitar el bloqueo automático del monitor, te recordamos realizar tu pago de renovación con anticipación. 📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                const txtTiempo = difDias === 1 ? `el día de *MAÑANA (${fVencExacta})*` : `en *${difDias} días* (*${fVencExacta}*)`;
+                msg = `*AVISO DE PRÓXIMO VENCIMIENTO — PUBLI-TASA-MK PRO*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le notifica que su membresía (Licencia: *${c.tokenLicencia}*) tiene fecha de corte programada ${txtTiempo}.\n\n` +
+                      `Para mantener activos los indicadores financieros y evitar el bloqueo automático del monitor, la renovación debe gestionarse con anterioridad a la fecha indicada y remitirse el comprobante por este medio.${RESPALDO_FIRMA_WHATSAPP}`;
             }
             abrirWhatsAppPersonal(c.telefono, msg);
         };
@@ -8467,26 +8516,30 @@ window.recalcularTasasBolivaresAdmin = function() {
                 const esAlerta = c.diasRestantes <= 5;
                 const esInactivo = c.estado === 'INACTIVO';
 
+                const fCulminaCMBov = c.fechaActivacion ? calcularFechaRenovacionExacta(c.fechaActivacion, c.meses || 1) : 'N/A';
                 box.innerHTML += `
                     <div class="border rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between ${esInactivo ? 'border-red-900/40 bg-red-950/10' : (esAlerta ? 'border-emerald-500 bg-emerald-950/20' : 'border-neutral-800 bg-neutral-950/60')} shadow-lg w-full">
                         <div class="flex justify-between items-start gap-2 w-full">
-                            <div class="flex-1 min-w-0 pr-2 space-y-0.5">
-                                <span class="text-emerald-400 text-[9px] font-black uppercase tracking-wider block truncate">LICENCIA: ${c.tokenLicencia}</span>
-                                <h4 class="text-white text-xs sm:text-sm font-black uppercase truncate">${c.cliente}</h4>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-phone text-slate-500"></i> ${c.telefono}</p>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-location-dot text-slate-500"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
-                                <p class="text-[9.5px] text-slate-400 font-mono truncate"><i class="fa-solid fa-calendar text-slate-500"></i> Inicio: ${c.fechaActivacion || 'N/A'}</p>
-                                <p class="text-[9.5px] text-emerald-400 font-bold mt-0.5 truncate"><i class="fa-solid fa-mobile-screen"></i> Cajas: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                            <div class="flex-1 min-w-0 pr-2">
+                                <span class="text-emerald-400 text-[9px] font-black uppercase tracking-wider block break-all">LICENCIA: ${c.tokenLicencia}</span>
+                                <h4 class="text-white text-xs sm:text-sm font-black uppercase break-words leading-tight mt-0.5">${c.cliente}</h4>
                             </div>
                             <div class="shrink-0 text-right">
                                 ${renderBadgeVencimientoHtml(c, esInactivo, esAlerta, 'text-emerald-400')}
                                 <span class="text-[8px] text-slate-500 block uppercase font-bold">${esInactivo ? 'ANULADO' : 'Plan: ' + c.meses + ' Mes(es)'}</span>
                             </div>
                         </div>
+                        <div class="mt-1.5 space-y-0.5 w-full">
+                            <p class="text-[10px] text-slate-300 font-mono break-words"><i class="fa-solid fa-phone text-slate-500 w-3.5"></i> ${c.telefono}</p>
+                            <p class="text-[10px] text-slate-400 font-mono break-words"><i class="fa-solid fa-location-dot text-slate-500 w-3.5"></i> Ubicación: ${c.direccion || 'TÁCHIRA'}</p>
+                            <p class="text-[10px] text-emerald-400 font-bold"><i class="fa-solid fa-mobile-screen w-3.5"></i> Cajas: ${c.equiposRegistrados ? c.equiposRegistrados.length : 0} / ${c.maxEquipos} Máx</p>
+                            <p class="text-[10px] text-amber-400/90 font-mono mt-0.5"><i class="fa-solid fa-calendar text-amber-500 w-3.5"></i> Activado: ${c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : 'N/A'}</p>
+                            <p class="text-[10px] text-amber-300 font-mono font-bold"><i class="fa-solid fa-hourglass-end text-amber-500 w-3.5"></i> Culmina: ${fCulminaCMBov}</p>
+                        </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 mt-3 border-t border-neutral-900 pt-2.5 w-full">
                             ${!esInactivo ? `
-                                <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +1 Mes</button>
+                                <button onclick="window.renovarExpresCalculadora('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bolt mr-0.5"></i> +${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}</button>
                                 <button onclick="window.enviarBienvenidaCalculadora('${c.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-mobile-screen mr-0.5"></i> Acceso</button>
                                 <button onclick="window.notificarPagoCalculadora('${c.id}')" class="bg-neutral-900 border border-neutral-800 text-amber-400 font-bold text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-bell mr-0.5"></i> Notificar</button>
                                 <button onclick="window.abrirModalCobroCliente('CALCULADORA', '${c.id}')" class="bg-emerald-950/80 border border-emerald-500/60 hover:bg-emerald-900 text-emerald-300 font-black text-[9px] py-1.5 rounded-lg uppercase btn-interactive"><i class="fa-solid fa-coins mr-0.5"></i> Cobro</button>
@@ -8524,23 +8577,38 @@ window.recalcularTasasBolivaresAdmin = function() {
         window.renovarExpresCalculadora = async function(id) {
             let match = localCalculadoraClientesArr.find(c => c.id === id);
             if(!match) return;
-
-            // CONSERVA ESTRICTAMENTE EL DÍA FIJO DE CORTE DEL CLIENTE
-            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, match.meses || 1);
+            const mesesCiclo = Math.max(1, parseInt(match.meses || 1) || 1);
+            const nuevaFechaCicloStr = calcularNuevaFechaActivacionRenovacion(match.fechaActivacion, mesesCiclo);
             match.fechaActivacion = nuevaFechaCicloStr;
-            match.meses = 1;
-            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, 1);
+            match.meses = mesesCiclo;
+            match.diasRestantes = calcularDiasRestantesReales(nuevaFechaCicloStr, mesesCiclo);
             match.estado = 'ACTIVO';
 
             await window.sincronizarCalculadoraNube();
             window.renderizarBovedaCalculadoraMaster();
-            alert(`⚡ Licencia de ${match.cliente} renovada con éxito por 1 Mes (Corte fijado al día ${convertirCualquierFechaADateObj(nuevaFechaCicloStr).getDate()}).`);
+            alert(`⚡ Licencia de ${match.cliente} renovada con éxito por ${mesesCiclo} ${'Mes'} (Corte fijado al día ${convertirCualquierFechaADateObj(nuevaFechaCicloStr).getDate()}).`);
         };
 
         window.enviarBienvenidaCalculadora = function(id) {
             const c = localCalculadoraClientesArr.find(x => x.id === id); if(!c) return;
             const linkApp = (linkServidorGitHubGuardado || URL_VITRINA_OFICIAL).split('#')[0] + '#calculadora';
-            const msg = `🧮 BIENVENIDO A PUBLI-TASA-MK CALCULADORA MASTER\n\nHola ${c.cliente},\nSe ha activado con éxito tu suscripción comercial a la calculadora multimoneda de caja.\n\n🔑 TU LICENCIA / TOKEN: ${c.tokenLicencia}\n📱 Cajas Autorizadas: ${c.maxEquipos} Dispositivo(s)\n📅 Período Contratado: ${c.diasRestantes} Días\n\n📌 INSTRUCCIONES RÁPIDAS DE USO:\n• Ingresa al enlace con tu licencia.\n• Ajusta las tasas de tu jornada (Dólar, Factor Bs Frontera y BCV).\n• Escribe la cuenta en cualquier moneda y calcula tus vueltos al instante.\n\n👇 INGRESA A TU CALCULADORA AQUÍ:\n🔗 ${linkApp}\n\n🏛️ CON EL RESPALDO DE TUCOCEL C.A.`;
+            const fAct = c.fechaActivacion ? convertirISOaES(c.fechaActivacion) : new Date().toLocaleDateString('es-ES');
+            const fVencExacta = calcularFechaRenovacionExacta(c.fechaActivacion || new Date().toLocaleDateString('es-ES'), c.meses || 1);
+            const durTxt = `${c.meses || 1} ${(c.meses || 1) === 1 ? 'Mes' : 'Meses'}`;
+            const msg = `*COMPROBANTE DE ACTIVACIÓN — CALCULADORA MASTER*\n\n` +
+                        `Estimado(a) *${c.cliente}*,\n\n` +
+                        `Se ha activado su suscripción comercial a *PubliTasaMK Calculadora Master*. A continuación, sus credenciales de acceso:\n\n` +
+                        `• *Licencia de Acceso:* \`${c.tokenLicencia}\`\n` +
+                        `• *Cajas autorizadas:* ${c.maxEquipos} dispositivo(s)\n` +
+                        `• *Período contratado:* ${durTxt}\n` +
+                        `• *Fecha de activación:* ${fAct}\n` +
+                        `• *Fecha de corte:* ${fVencExacta}\n\n` +
+                        `*INSTRUCCIONES DE USO:*\n` +
+                        `• Ingrese al enlace e introduzca su licencia de acceso.\n` +
+                        `• Configure las tasas de la jornada (Dólar, Factor Bs Frontera y BCV).\n` +
+                        `• Registre la cuenta en cualquier moneda para calcular el cambio exacto.\n\n` +
+                        `*CONDICIONES:* Esta suscripción corresponde al alquiler mensual del servicio; la licencia queda vinculada al dispositivo autorizado.\n\n` +
+                        `*Acceso directo:* ${linkApp}${RESPALDO_FIRMA_WHATSAPP}`;
             abrirWhatsAppPersonal(c.telefono, msg);
         };
 
@@ -8553,12 +8621,22 @@ window.recalcularTasasBolivaresAdmin = function() {
             if (difDias < 0) {
                 const diasVencidos = Math.abs(difDias);
                 const txtDiasVenc = diasVencidos === 1 ? '1 día' : `${diasVencidos} días`;
-                msg = `🔔 *Aviso de Membresía Vencida — Calculadora Master* 🧮\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe informamos cordialmente que tu membresía de caja (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*). 📅\n\n⚠️ *Nota importante:* Por favor cancelar a la brevedad posible para que tu servicio no sea interrumpido o suspendido. 🙏📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*AVISO DE MEMBRESÍA VENCIDA — CALCULADORA MASTER*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le informa que su membresía de caja (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
+                      `Para evitar la suspensión del sistema en su caja registradora, corresponde regularizar el pago y remitir el comprobante por este medio.\n\n` +
+                      `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
-                msg = `🔔 *Recordatorio de Vencimiento — Calculadora Master* 🧮\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe saludamos de PubliTasaMK para recordarte que tu membresía de caja (Licencia: *${c.tokenLicencia}*) vence el día de *HOY (${fVencExacta})*. 📅\n\n⚠️ *Nota importante:* Para garantizar la continuidad del sistema en tu caja registradora y evitar interrupciones, te recordamos gestionar tu renovación hoy mismo. 📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*AVISO DE VENCIMIENTO — CALCULADORA MASTER*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le notifica que su membresía de caja (Licencia: *${c.tokenLicencia}*) tiene fecha de corte programada para *HOY (${fVencExacta})*.\n\n` +
+                      `Con el fin de mantener operativo el sistema en su caja y evitar el bloqueo automático, corresponde gestionar la renovación antes del cierre de la jornada y remitir el comprobante de pago por este medio.${RESPALDO_FIRMA_WHATSAPP}`;
             } else {
-                const txtTiempo = difDias === 1 ? `MAÑANA (*${fVencExacta}*)` : `en *${difDias} días* (*${fVencExacta}*)`;
-                msg = `🔔 *Recordatorio de Vencimiento — Calculadora Master* 🧮\n\n¡Saludos, *${c.cliente}*! 👋✨\n\nTe saludamos de PubliTasaMK. Pasamos por aquí para recordarte que tu membresía de caja (Licencia: *${c.tokenLicencia}*) vence ${txtTiempo}. 📅\n\n⚠️ *Nota importante:* Para garantizar la continuidad del sistema en tu caja registradora y evitar interrupciones, te recordamos realizar tu pago de renovación con anticipación. 📈\n\n¡Estamos a tu orden! 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                const txtTiempo = difDias === 1 ? `el día de *MAÑANA (${fVencExacta})*` : `en *${difDias} días* (*${fVencExacta}*)`;
+                msg = `*AVISO DE PRÓXIMO VENCIMIENTO — CALCULADORA MASTER*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Se le notifica que su membresía de caja (Licencia: *${c.tokenLicencia}*) tiene fecha de corte programada ${txtTiempo}.\n\n` +
+                      `Para mantener operativo el sistema en su caja y evitar interrupciones, la renovación debe gestionarse con anterioridad a la fecha indicada y remitirse el comprobante por este medio.${RESPALDO_FIRMA_WHATSAPP}`;
             }
             abrirWhatsAppPersonal(c.telefono, msg);
         };
@@ -9789,49 +9867,80 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             }
         };
 
+        let cobroContextoActual = { servicioBase: '', precioMensualUnitario: 5.00 };
+
+        window.alCambiarMesesCobro = function() {
+            const selMeses = document.getElementById('cobro-in-meses');
+            const meses = Math.max(1, parseInt(selMeses ? selMeses.value : 1) || 1);
+            const txtMeses = meses === 1 ? '1 MES' : `${meses} MESES`;
+            const elSrv = document.getElementById('cobro-modal-servicio-nombre');
+            if (elSrv && cobroContextoActual.servicioBase) {
+                elSrv.innerText = `SERVICIO: ${cobroContextoActual.servicioBase.toUpperCase()} • ${txtMeses}`;
+            }
+
+            const totalUSDT = cobroContextoActual.precioMensualUnitario * meses;
+            const tasaCOP = tasaUsdtCopActualSincro || 3500;
+            const tasaBs = tasaUsdtActualSincro || 890;
+            const copCalculado = Math.round(totalUSDT * tasaCOP);
+            const bsCalculado = Math.round(totalUSDT * tasaBs);
+
+            document.getElementById('cobro-in-usdt').value = `${totalUSDT.toFixed(2)} USDT`;
+            document.getElementById('cobro-in-cop').value = `${copCalculado.toLocaleString('es-CO')} COP`;
+            document.getElementById('cobro-in-bs').value = `${bsCalculado.toLocaleString('es-CO')} Bs`;
+        };
+
         window.abrirModalCobroCliente = function(tipoModulo, id) {
             let clienteNombre = "";
             let clienteTlf = "";
             let servicioNombre = "";
-            let montoSugeridoUSD = 5.00;
+            let precioMensualUnitario = 5.00;
+            let mesesCliente = 1;
 
             if (tipoModulo === 'STREAMING') {
                 const c = localStreamingClientesArr.find(x => x.id === id);
                 if (!c) return;
                 clienteNombre = c.cliente;
                 clienteTlf = c.telefono;
-                servicioNombre = catalogoPlataformasEstructura[c.plataforma]?.nombre || c.plataforma;
-                montoSugeridoUSD = catalogoPlataformasEstructura[c.plataforma]?.precio || 5.00;
+                mesesCliente = Math.max(1, parseInt(c.meses || 1) || 1);
+                const itemCat = catalogoPlataformasEstructura[c.plataforma];
+                servicioNombre = itemCat?.nombre || c.plataforma;
+                const precioCat = parseFloat(itemCat?.precio) || 5.00;
+                const mesesBaseCat = Math.max(1, parseInt(itemCat?.meses || 1) || 1);
+                precioMensualUnitario = precioCat / mesesBaseCat;
             } else if (tipoModulo === 'PUBLITASA') {
                 const c = localPubliTasaClientesArr.find(x => x.id === id);
                 if (!c) return;
                 clienteNombre = c.cliente;
                 clienteTlf = c.telefono;
+                mesesCliente = Math.max(1, parseInt(c.meses || 1) || 1);
                 servicioNombre = `PubliTasaMK Pro (${c.maxEquipos || 1} Disp.)`;
-                montoSugeridoUSD = (c.maxEquipos === 2 ? tarifasPubliTasaEstructura.plan2 : (c.maxEquipos === 3 ? tarifasPubliTasaEstructura.plan3 : tarifasPubliTasaEstructura.plan1)) || 5.00;
+                precioMensualUnitario = parseFloat(c.maxEquipos === 2 ? tarifasPubliTasaEstructura.plan2 : (c.maxEquipos === 3 ? tarifasPubliTasaEstructura.plan3 : tarifasPubliTasaEstructura.plan1)) || 5.00;
             } else if (tipoModulo === 'CALCULADORA') {
                 const c = localCalculadoraClientesArr.find(x => x.id === id);
                 if (!c) return;
                 clienteNombre = c.cliente;
                 clienteTlf = c.telefono;
+                mesesCliente = Math.max(1, parseInt(c.meses || 1) || 1);
                 servicioNombre = `Calculadora Master (${c.maxEquipos || 1} Caja)`;
-                montoSugeridoUSD = (c.maxEquipos === 2 ? tarifasCalculadoraEstructura.plan2 : (c.maxEquipos === 3 ? tarifasCalculadoraEstructura.plan3 : tarifasCalculadoraEstructura.plan1)) || 5.00;
+                precioMensualUnitario = parseFloat(c.maxEquipos === 2 ? tarifasCalculadoraEstructura.plan2 : (c.maxEquipos === 3 ? tarifasCalculadoraEstructura.plan3 : tarifasCalculadoraEstructura.plan1)) || 5.00;
             }
 
+            cobroContextoActual = { servicioBase: servicioNombre, precioMensualUnitario };
             document.getElementById('cobro-modal-cliente-nombre').innerText = clienteNombre;
-            document.getElementById('cobro-modal-servicio-nombre').innerText = `SERVICIO: ${servicioNombre.toUpperCase()}`;
             document.getElementById('cobro-modal-cliente-tlf').value = clienteTlf;
 
-            // Sugerir montos precalculados usando la tasa fija oficial de USDT fijada por el administrador
-            const tasaCOP = tasaUsdtCopActualSincro || 3500;
-            const tasaBs = tasaUsdtActualSincro || 890;
-            const copCalculado = Math.round(montoSugeridoUSD * tasaCOP);
-            const bsCalculado = Math.round(montoSugeridoUSD * tasaBs);
+            const selMeses = document.getElementById('cobro-in-meses');
+            if (selMeses) {
+                if (![...selMeses.options].some(o => parseInt(o.value) === mesesCliente)) {
+                    const opt = document.createElement('option');
+                    opt.value = String(mesesCliente);
+                    opt.textContent = `${mesesCliente} Meses`;
+                    selMeses.appendChild(opt);
+                }
+                selMeses.value = String(mesesCliente);
+            }
 
-            document.getElementById('cobro-in-usdt').value = `${montoSugeridoUSD.toFixed(2)} USDT`;
-            document.getElementById('cobro-in-cop').value = `${copCalculado.toLocaleString('es-CO')} COP`;
-            document.getElementById('cobro-in-bs').value = `${bsCalculado.toLocaleString('es-CO')} Bs`;
-
+            window.alCambiarMesesCobro();
             document.getElementById('modal-cobro-multimoneda-cliente').classList.remove('hidden');
         };
 
@@ -9839,26 +9948,22 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             let c = null;
             let moduloTitulo = '';
             let servicioNombre = '';
-            let iconoMod = '⏳';
 
             if (tipoModulo === 'STREAMING') {
                 c = localStreamingClientesArr.find(x => x.id === id);
                 if (!c) return;
                 moduloTitulo = 'STREAMING CORDERO MK';
                 servicioNombre = catalogoPlataformasEstructura[c.plataforma]?.nombre || c.plataforma;
-                iconoMod = '📺';
             } else if (tipoModulo === 'PUBLITASA') {
                 c = localPubliTasaClientesArr.find(x => x.id === id);
                 if (!c) return;
                 moduloTitulo = 'PUBLI-TASA-MK PRO';
                 servicioNombre = `PubliTasaMK Pro (Licencia: ${c.tokenLicencia})`;
-                iconoMod = '📊';
             } else if (tipoModulo === 'CALCULADORA') {
                 c = localCalculadoraClientesArr.find(x => x.id === id);
                 if (!c) return;
                 moduloTitulo = 'CALCULADORA MASTER';
                 servicioNombre = `PubliTasaMK Calculadora Master (Licencia: ${c.tokenLicencia})`;
-                iconoMod = '🧮';
             }
 
             if (!c) return;
@@ -9871,27 +9976,23 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             if (difDias < 0) {
                 const diasRetraso = Math.abs(difDias);
                 const txtRetraso = diasRetraso === 1 ? '1 día' : `${diasRetraso} días`;
-                msg = `⏳ *AVISO DE DEMORA EN PAGO — ${moduloTitulo}* ${iconoMod}\n\n` +
-                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
-                      `Le escribimos amablemente para informarle que su servicio de *${servicioNombre}* presenta *${txtRetraso} de retraso* desde su fecha de corte (*${fVencExacta}*). 📅\n\n` +
-                      `🙏 Con todo respeto, le agradecemos poder realizar el pago de su renovación *el día de hoy* para evitar el corte o suspensión automática del servicio y que pueda seguir disfrutándolo sin inconvenientes.\n\n` +
-                      `📸 Una vez realizado el pago, por favor compártanos su comprobante por este medio.\n\n` +
-                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*NOTIFICACIÓN DE PAGO VENCIDO — ${moduloTitulo}*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Le informamos que su suscripción de *${servicioNombre}* presenta *${txtRetraso} de retraso* desde su fecha de corte (*${fVencExacta}*).\n\n` +
+                      `Para evitar la suspensión automática del servicio, le indicamos regularizar el pago correspondiente el día de hoy y remitir el comprobante por este medio para su verificación.\n\n` +
+                      `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
-                msg = `⏳ *AVISO DE PAGO PARA HOY — ${moduloTitulo}* ${iconoMod}\n\n` +
-                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
-                      `Le escribimos amablemente para recordarle que su servicio de *${servicioNombre}* tiene fecha de corte el día de *HOY (${fVencExacta})*. 📅\n\n` +
-                      `🙏 Con todo respeto, le agradecemos poder realizar el pago *el día de hoy* para evitar el corte o suspensión automática y mantener su servicio activo sin interrupciones.\n\n` +
-                      `📸 Una vez realizado, por favor compártanos su comprobante por este medio.\n\n` +
-                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*NOTIFICACIÓN DE CORTE DE SERVICIO — ${moduloTitulo}*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Le informamos que su suscripción de *${servicioNombre}* cumple su fecha de corte el día de *HOY (${fVencExacta})*.\n\n` +
+                      `Para mantener el acceso activo y evitar la suspensión automática, corresponde gestionar el pago durante la jornada de hoy y remitir el comprobante por este medio para su confirmación.${RESPALDO_FIRMA_WHATSAPP}`;
             } else {
-                const confirmarAdelantado = confirm(`ℹ️ La cuenta de ${c.cliente} aún tiene ${difDias} día(s) vigentes (corte el ${fVencExacta}).\n\n¿Deseas enviarle un recordatorio cortés de pago de todas formas?`);
+                const confirmarAdelantado = confirm(`ℹ️ La cuenta de ${c.cliente} aún tiene ${difDias} día(s) vigentes (corte el ${fVencExacta}).\n\n¿Desea enviar la notificación de pago programado de todas formas?`);
                 if (!confirmarAdelantado) return;
-                msg = `⏳ *RECORDATORIO CORTÉS DE PAGO — ${moduloTitulo}* ${iconoMod}\n\n` +
-                      `Estimado(a) *${c.cliente}*, reciba un cordial saludo. 👋✨\n\n` +
-                      `Le escribimos amablemente para recordarle que su servicio de *${servicioNombre}* tiene fecha de corte el *${fVencExacta}*. 📅\n\n` +
-                      `🙏 Con todo respeto, le invitamos a gestionar su pago a tiempo para evitar cualquier interrupción o corte del servicio.\n\n` +
-                      `¡Muchas gracias por su atención y preferencia! Quedamos atentos a su orden. 🫡${RESPALDO_FIRMA_WHATSAPP}`;
+                msg = `*AVISO DE PAGO PROGRAMADO — ${moduloTitulo}*\n\n` +
+                      `Estimado(a) *${c.cliente}*,\n\n` +
+                      `Le informamos que su suscripción de *${servicioNombre}* tiene fecha de corte programada para el *${fVencExacta}*.\n\n` +
+                      `Para garantizar la continuidad del servicio sin interrupciones, la renovación debe realizarse antes de esa fecha y notificarse mediante el envío del comprobante por este medio.${RESPALDO_FIRMA_WHATSAPP}`;
             }
 
             abrirWhatsAppPersonal(c.telefono, msg);
@@ -9911,15 +10012,19 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             }
 
             let lineasMontos = "";
-            if (mUSDT) lineasMontos += `💵 *USDT (Binance):* ${mUSDT}\n`;
-            if (mCOP) lineasMontos += `💵 *Pesos (Solo Nequi):* ${mCOP} _(no efectivo)_\n`;
-            if (mBs) lineasMontos += `💵 *Bolívares (Pago Móvil):* ${mBs}\n`;
+            if (mUSDT) lineasMontos += `• *USDT (Binance):*\n${mUSDT}\n\n`;
+            if (mCOP) lineasMontos += `• *Pesos (Solo Nequi — no se recibe efectivo):*\n${mCOP}\n\n`;
+            if (mBs) lineasMontos += `• *Bolívares (Pago Móvil):*\n${mBs}\n\n`;
 
-            const msg = `🧾 *COBRO DE RENOVACIÓN — ${servicio.toUpperCase()}*\n\n` +
-                        `Estimado(a) *${nombre}*, su monto a cancelar este mes es:\n\n` +
-                        `${lineasMontos}\n` +
-                        `📸 _No olvide enviar su capture de pago para mantener su servicio activo._\n\n` +
-                        `🔗 Vitrina Oficial: ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
+            const meses = Math.max(1, parseInt(document.getElementById('cobro-in-meses')?.value || 1) || 1);
+            const periodoTxt = meses === 1 ? '1 mes' : `${meses} meses`;
+            const msg = `*DETALLE DE PAGO — RENOVACIÓN*\n\n` +
+                        `Estimado(a) *${nombre}*,\n` +
+                        `*Servicio:* ${servicio}\n\n` +
+                        `El importe correspondiente a la renovación de *${periodoTxt}* es el siguiente:\n\n` +
+                        `${lineasMontos}` +
+                        `Una vez realizado el pago, remita el comprobante por este medio para procesar la confirmación y mantener el servicio activo.\n\n` +
+                        `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
 
             document.getElementById('modal-cobro-multimoneda-cliente').classList.add('hidden');
             abrirWhatsAppPersonal(tlf, msg);
