@@ -3019,7 +3019,7 @@
 
 El incumplimiento de estas condiciones anula la garantía del servicio sin derecho a reembolso.`;
 
-        const RESPALDO_FIRMA_WHATSAPP = `\n\n—\nSistema con el respaldo de *Tucocel C.A.*\nDesarrollado corporativamente por *@publionlinemk*, agencia de publicidad de Tucocel C.A.`;
+        const RESPALDO_FIRMA_WHATSAPP = `\n\n—\nCon el respaldo de *Tucocel C.A.*\nDesarrollado por *@publionlinemk*\nAgencia de publicidad de Tucocel C.A.`;
 
         function calcularFechaRenovacionExacta(fechaOrigenStr, mesesASumar) {
             let fechaObj = convertirCualquierFechaADateObj(fechaOrigenStr);
@@ -6891,14 +6891,14 @@ window.construirEstructurasDinamicasInterfaces = function() {
 
             const armarBloqueCredencialesEspecial = () => {
                 if (esInvitacion) {
-                    return `• *Modalidad:* Servicio por Invitación\n` +
-                           `• *Correo:* \`${match.correo || ''}\`\n` +
-                           `• *Período contratado:* ${duracionMesesTxt}\n`;
+                    return `📩 *Modalidad:* Servicio por Invitación\n` +
+                           `📧 *Correo:* ${match.correo || ''}\n` +
+                           `⏳ *Período contratado:* ${duracionMesesTxt}\n`;
                 }
-                let b = `• *Correo:* \`${match.correo || ''}\`\n`;
-                if (match.usuario) b += `• *Usuario:* \`${match.usuario}\`\n`;
-                b += `• *Clave:* \`${match.clave || ''}\`\n` +
-                     `• *Período contratado:* ${duracionMesesTxt}\n`;
+                let b = `📧 *Correo:* ${match.correo || ''}\n`;
+                if (match.usuario) b += `👤 *Usuario:* ${match.usuario}\n`;
+                b += `🔑 *Clave:* ${match.clave || ''}\n` +
+                     `⏳ *Período contratado:* ${duracionMesesTxt}\n`;
                 return b;
             };
 
@@ -6910,13 +6910,13 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
-                    text += `• *Clave:* \`${match.clave}\`\n`;
-                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
+                    if(match.correo) text += `📧 *Acceso / Correo:* ${match.correo}\n`;
+                    text += `🔑 *Clave:* ${match.clave}\n`;
+                    if(match.perfil) text += `👤 *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `🔢 *PIN:* *${match.pin}*\n`;
                 }
-                text += `\n• *Fecha de activación:* ${fAct}\n` +
-                        `• *Fecha de corte:* ${fVencExacta}\n\n` +
+                text += `\n📅 *Fecha de activación:* ${fAct}\n` +
+                        `🗓️ *Fecha de corte:* ${fVencExacta}\n\n` +
                         `${REGLAS_DE_ORO_TEXTO}\n\n` +
                         `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
             }
@@ -6928,7 +6928,7 @@ window.construirEstructurasDinamicasInterfaces = function() {
                     text = `*AVISO DE SUSCRIPCIÓN VENCIDA — STREAMING CORDERO MK*\n\n` +
                            `Estimado(a) *${match.cliente}*,\n\n` +
                            `Se le informa que su suscripción de *${nombrePlat}* se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
-                           `Para evitar la suspensión del acceso, corresponde regularizar el pago y remitir el comprobante por este medio para su verificación.\n\n` +
+                           `Para evitar la suspensión del acceso, corresponde realizar el pago y remitir el comprobante por este medio para su verificación.\n\n` +
                            `En caso de haber efectuado el pago recientemente, desestime este aviso.\n\n` +
                            `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
                 } else if (difDias === 0) {
@@ -6950,15 +6950,15 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 text = `*COMPROBANTE DE RENOVACIÓN — STREAMING CORDERO MK*\n\n` +
                        `Estimado(a) *${match.cliente}*,\n\n` +
                        `Se confirma la renovación de su suscripción de *${nombrePlat}* por un período de *${duracionMesesTxt}*.\n\n` +
-                       `• *Fecha de activación:* ${fAct}\n` +
-                       `• *Nueva fecha de corte:* ${fVencExacta}\n`;
+                       `📅 *Fecha de activación:* ${fAct}\n` +
+                       `🗓️ *Nueva fecha de corte:* ${fVencExacta}\n`;
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
-                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
-                    text += `• *Clave:* \`${match.clave}\`\n`;
+                    if(match.perfil) text += `👤 *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `🔢 *PIN:* *${match.pin}*\n`;
+                    if(match.correo) text += `📧 *Acceso / Correo:* ${match.correo}\n`;
+                    text += `🔑 *Clave:* ${match.clave}\n`;
                 }
                 text += `\nConserve este comprobante como respaldo de su vigencia.\n` +
                         `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
@@ -6971,13 +6971,13 @@ window.construirEstructurasDinamicasInterfaces = function() {
                 if (esEspecialPlat) {
                     text += armarBloqueCredencialesEspecial();
                 } else {
-                    if(match.correo) text += `• *Acceso / Correo:* \`${match.correo}\`\n`;
-                    text += `• *Clave:* \`${match.clave}\`\n`;
-                    if(match.perfil) text += `• *Perfil asignado:* *${match.perfil}*\n`;
-                    if(match.pin && match.pin.trim()) text += `• *PIN:* *${match.pin}*\n`;
+                    if(match.correo) text += `📧 *Acceso / Correo:* ${match.correo}\n`;
+                    text += `🔑 *Clave:* ${match.clave}\n`;
+                    if(match.perfil) text += `👤 *Perfil asignado:* *${match.perfil}*\n`;
+                    if(match.pin && match.pin.trim()) text += `🔢 *PIN:* *${match.pin}*\n`;
                 }
-                text += `\n• *Fecha de activación:* ${fAct}\n` +
-                        `• *Fecha de corte:* ${fVencExacta} _(su vigencia se mantiene sin cambios)_\n\n` +
+                text += `\n📅 *Fecha de activación:* ${fAct}\n` +
+                        `🗓️ *Fecha de corte:* ${fVencExacta} _(su vigencia se mantiene sin cambios)_\n\n` +
                         `Le indicamos validar el ingreso con los nuevos datos e informar cualquier novedad por este medio.\n\n` +
                         `${REGLAS_DE_ORO_TEXTO}\n\n` +
                         `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
@@ -7996,7 +7996,7 @@ window.recalcularTasasBolivaresAdmin = function() {
             const msg = `*COMPROBANTE DE ACTIVACIÓN — PUBLI-TASA-MK PRO*\n\n` +
                         `Estimado(a) *${c.cliente}*,\n\n` +
                         `Se ha activado su suscripción al monitor financiero *PubliTasaMK Pro*. A continuación, sus credenciales de acceso:\n\n` +
-                        `• *Licencia de Acceso:* \`${c.tokenLicencia}\`\n` +
+                        `🔑 *Licencia de Acceso:* ${c.tokenLicencia}\n` +
                         `• *Equipos autorizados:* ${c.maxEquipos} dispositivo(s)\n` +
                         `• *Período contratado:* ${durTxt}\n` +
                         `• *Fecha de activación:* ${fAct}\n` +
@@ -8021,7 +8021,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 msg = `*AVISO DE MEMBRESÍA VENCIDA — PUBLI-TASA-MK PRO*\n\n` +
                       `Estimado(a) *${c.cliente}*,\n\n` +
                       `Se le informa que su membresía (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
-                      `Para restablecer o evitar la suspensión definitiva del acceso al monitor, corresponde regularizar el pago y remitir el comprobante por este medio.\n\n` +
+                      `Para restablecer o evitar la suspensión definitiva del acceso al monitor, corresponde realizar el pago y remitir el comprobante por este medio.\n\n` +
                       `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
                 msg = `*AVISO DE VENCIMIENTO — PUBLI-TASA-MK PRO*\n\n` +
@@ -8598,7 +8598,7 @@ window.recalcularTasasBolivaresAdmin = function() {
             const msg = `*COMPROBANTE DE ACTIVACIÓN — CALCULADORA MASTER*\n\n` +
                         `Estimado(a) *${c.cliente}*,\n\n` +
                         `Se ha activado su suscripción comercial a *PubliTasaMK Calculadora Master*. A continuación, sus credenciales de acceso:\n\n` +
-                        `• *Licencia de Acceso:* \`${c.tokenLicencia}\`\n` +
+                        `🔑 *Licencia de Acceso:* ${c.tokenLicencia}\n` +
                         `• *Cajas autorizadas:* ${c.maxEquipos} dispositivo(s)\n` +
                         `• *Período contratado:* ${durTxt}\n` +
                         `• *Fecha de activación:* ${fAct}\n` +
@@ -8624,7 +8624,7 @@ window.recalcularTasasBolivaresAdmin = function() {
                 msg = `*AVISO DE MEMBRESÍA VENCIDA — CALCULADORA MASTER*\n\n` +
                       `Estimado(a) *${c.cliente}*,\n\n` +
                       `Se le informa que su membresía de caja (Licencia: *${c.tokenLicencia}*) se encuentra *VENCIDA desde hace ${txtDiasVenc}* (fecha de corte: *${fVencExacta}*).\n\n` +
-                      `Para evitar la suspensión del sistema en su caja registradora, corresponde regularizar el pago y remitir el comprobante por este medio.\n\n` +
+                      `Para evitar la suspensión del sistema en su caja registradora, corresponde realizar el pago y remitir el comprobante por este medio.\n\n` +
                       `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
                 msg = `*AVISO DE VENCIMIENTO — CALCULADORA MASTER*\n\n` +
@@ -9979,7 +9979,7 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
                 msg = `*NOTIFICACIÓN DE PAGO VENCIDO — ${moduloTitulo}*\n\n` +
                       `Estimado(a) *${c.cliente}*,\n\n` +
                       `Le informamos que su suscripción de *${servicioNombre}* presenta *${txtRetraso} de retraso* desde su fecha de corte (*${fVencExacta}*).\n\n` +
-                      `Para evitar la suspensión automática del servicio, le indicamos regularizar el pago correspondiente el día de hoy y remitir el comprobante por este medio para su verificación.\n\n` +
+                      `Para evitar la suspensión automática del servicio, le indicamos realizar el pago correspondiente el día de hoy y remitir el comprobante por este medio para su verificación.\n\n` +
                       `En caso de haber efectuado el pago recientemente, desestime este aviso.${RESPALDO_FIRMA_WHATSAPP}`;
             } else if (difDias === 0) {
                 msg = `*NOTIFICACIÓN DE CORTE DE SERVICIO — ${moduloTitulo}*\n\n` +
@@ -10021,10 +10021,9 @@ function fusionarClientesNequiSinPerdida(listaNube, listaLocal) {
             const msg = `*DETALLE DE PAGO — RENOVACIÓN*\n\n` +
                         `Estimado(a) *${nombre}*,\n` +
                         `*Servicio:* ${servicio}\n\n` +
-                        `El importe correspondiente a la renovación de *${periodoTxt}* es el siguiente:\n\n` +
+                        `El monto correspondiente a la renovación de *${periodoTxt}* es el siguiente:\n\n` +
                         `${lineasMontos}` +
-                        `Una vez realizado el pago, remita el comprobante por este medio para procesar la confirmación y mantener el servicio activo.\n\n` +
-                        `*Vitrina Oficial:* ${URL_VITRINA_OFICIAL}${RESPALDO_FIRMA_WHATSAPP}`;
+                        `Una vez realizado el pago, remita el comprobante por este medio para procesar la confirmación y mantener el servicio activo.${RESPALDO_FIRMA_WHATSAPP}`;
 
             document.getElementById('modal-cobro-multimoneda-cliente').classList.add('hidden');
             abrirWhatsAppPersonal(tlf, msg);
